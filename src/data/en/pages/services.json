@@ -1,0 +1,48 @@
+{
+  "seo": {
+    "title": "Choose a starting point. We will discuss the rest.",
+    "description": "Manual therapy, rehabilitation, sport, pelvic health, massage and home visits. The first appointment is a chance to discuss your situation and whether the proposed service is appropriate."
+  },
+  "label": "Services",
+  "heroImage": {
+    "alt": "Female physiotherapist assessing the shoulder movement of a seated man in a T-shirt",
+    "src": "/images/motus/motus-manual.webp"
+  },
+  "tagline": "Services",
+  "title": "Choose a starting point. We will discuss the rest.",
+  "lead": "Manual therapy, rehabilitation, sport, pelvic health, massage and home visits. Start with a conversation about your needs. We discuss the scope, duration and cost with you before the appointment.",
+  "sections": [
+    {
+      "heading": "Manual therapy",
+      "body": "A consultation and individually selected hands-on work."
+    },
+    {
+      "heading": "Rehabilitation after injury or surgery",
+      "body": "A plan that considers your recovery stage and existing medical recommendations."
+    },
+    {
+      "heading": "Sports physiotherapy",
+      "body": "For amateur athletes discussing movement, training demands and a gradual return."
+    },
+    {
+      "heading": "Pelvic health physiotherapy",
+      "body": "A private conversation and an assessment agreed with you, including after childbirth."
+    },
+    {
+      "heading": "Massage",
+      "body": "The area and type of massage are discussed before the session."
+    },
+    {
+      "heading": "Home visits",
+      "body": "For people who find travel difficult and their families. Travel costs are agreed individually."
+    },
+    {
+      "heading": "How are costs agreed?",
+      "body": "Prices are shown in PLN per visit. We agree on the scope, duration and cost before starting. The number and frequency of further appointments depend on the assessment and are discussed individually."
+    }
+  ],
+  "cta": {
+    "label": "Ask about an appointment",
+    "href": "/contact/"
+  }
+}

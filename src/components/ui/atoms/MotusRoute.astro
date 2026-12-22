@@ -1,0 +1,66 @@
+---
+// Why: linia ruchu Motusa jako jedna trasa przez całą stronę, a nie osobne zawijasy w każdej sekcji.
+// Biegnie prosto w lewym marginesie od pierwszego do ostatniego nagłówka oznaczonego data-route-stop,
+// przy każdym nagłówku ma przystanek, a koralowy punkt pokazuje, jak daleko czytelnik już doszedł.
+// Pozycje liczy src/scripts/motus-route.ts, bo zależą od wysokości treści.
+---
+
+<div class="m-route" data-route aria-hidden="true">
+  <span class="m-route__track"></span>
+  <span class="m-route__fill" data-route-fill></span>
+  <span class="m-route__head" data-route-head></span>
+</div>
+
+<style is:global>
+  #main-content { position: relative; }
+  .m-route {
+    position: absolute;
+    z-index: 3;
+    left: var(--m-thread-x);
+    top: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .m-route.is-ready { visibility: visible; }
+  .m-route__track, .m-route__fill {
+    position: absolute;
+    left: -0.75px;
+    top: 0;
+    width: 1.5px;
+    border-radius: 1px;
+  }
+  .m-route__track { height: 100%; background: color-mix(in oklab, var(--color-brand-primary) 20%, transparent); }
+  .m-route__fill { height: 0; background: var(--color-brand-primary); }
+  /* Koralowy punkt na czele przebytej drogi: jedyny ruch zależny od przewijania na stronie. */
+  .m-route__head {
+    position: absolute;
+    left: -0.375rem;
+    top: -0.375rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-brand-accent);
+  }
+  /* Przystanek przy nagłówku sekcji: pusty przed nim, wypełniony po minięciu. */
+  .m-route__stop {
+    position: absolute;
+    left: -0.3125rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-top: -0.3125rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-brand-primary);
+    background: var(--ui-bg-page);
+    transition: background-color 0.4s var(--m-ease);
+  }
+  .m-route__stop.is-passed { background: var(--color-brand-primary); }
+  /* Poniżej 64rem etapy wizyty mają własną linię przy treści, a margines jest za wąski na trasę. */
+  @media (max-width: 63.99rem) {
+    .m-route { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .m-route__stop { transition: none; }
+  }
+</style>

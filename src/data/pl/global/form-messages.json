@@ -1,0 +1,66 @@
+{
+  "submitLabel": "Wyślij pytanie",
+  "submittingLabel": "Przetwarzanie...",
+  "loadingTitle": "Przetwarzamy formularz",
+  "loadingMessage": "Poczekaj na informację o stanie formularza.",
+  "successTitle": "Wiadomość przesłana",
+  "errorTitle": "Nie udało się przesłać wiadomości",
+  "resetLabel": "Wyślij kolejne pytanie",
+  "retryLabel": "Spróbuj ponownie",
+  "successMessage": "Dziękujemy za wiadomość. Oddzwonimy w ciągu jednego dnia roboczego i zaproponujemy termin wizyty.",
+  "errorMessage": "Nie udało się przesłać wiadomości. Spróbuj ponownie za chwilę albo zadzwoń do gabinetu.",
+  "networkError": "Błąd połączenia. Sprawdź dostęp do internetu i spróbuj ponownie.",
+  "privacyNote": "Dane z formularza wykorzystujemy wyłącznie do kontaktu w sprawie wizyty.",
+  "privacyLinkLabel": "polityką prywatności",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Zapytaj o pierwszą wizytę",
+  "intro": "Napisz, z czym przychodzisz i kiedy możesz przyjść. Oddzwonimy w ciągu jednego dnia roboczego i zaproponujemy termin. Nie wpisuj szczegółów leczenia, omówimy je na wizycie.",
+  "endpoint": "",
+  "demoMessage": "Formularz nie wysyła jeszcze wiadomości. Zadzwoń lub napisz do nas, a ustalimy termin.",
+  "validation": {
+    "required": "Uzupełnij to pole.",
+    "email": "Wpisz poprawny adres e-mail.",
+    "invalid": "Sprawdź wartość w tym polu."
+  },
+  "serviceField": {
+    "name": "service",
+    "label": "Rodzaj wizyty",
+    "placeholder": "Wybierz usługę",
+    "otherOption": "Potrzebuję pomocy w wyborze"
+  },
+  "rodoConsent": "Wysyłając formularz, potwierdzasz zapoznanie się z",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Imię i nazwisko",
+      "type": "text",
+      "required": true,
+      "placeholder": "Anna Kowalska",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Telefon",
+      "type": "tel",
+      "required": false,
+      "placeholder": "np. 600 123 456",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": "anna@poczta.pl",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Wiadomość",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Np. ból kolana po bieganiu, wolę wizyty po 16:00.",
+      "rows": 5
+    }
+  ]
+}

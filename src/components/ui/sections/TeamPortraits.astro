@@ -1,0 +1,79 @@
+---
+// Why: odpowiedź na pierwsze pytanie pacjenta „kto mnie przyjmie?”. Duże portrety w swobodnym,
+// asymetrycznym rytmie zamiast siatki kart. Kwalifikacje stoją przy każdej osobie.
+import MotusHead from '@components/ui/molecules/MotusHead.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+import { tieShortWords } from '@utils/typography';
+
+interface Props {
+  /** Na stronie O nas osoby są opisane w treści strony, więc sekcja pokazuje tylko portrety i nagłówek. */
+  showLink?: boolean;
+}
+const { showLink = true } = Astro.props;
+const locale = getLocale(Astro);
+const { team } = getContent(locale);
+---
+
+<section class="m-section mteam" id="team">
+  <div class="m-shell">
+    <MotusHead title={team.title}>
+      <p class="m-lead">{tieShortWords(team.description)}</p>
+      {team.note && <p class="m-small">{team.note}</p>}
+    </MotusHead>
+
+    <ul class="mteam__list m-grid">
+      {team.members.map((member, index) => (
+        <li class:list={['mteam__member', `mteam__member--${index + 1}`]}>
+          <div class="m-photo mteam__photo">
+            {member.image.src && <img src={member.image.src} alt={member.image.alt} loading="lazy" decoding="async" />}
+          </div>
+          <div class="mteam__text">
+            <h3 class="mteam__name">{member.name}</h3>
+            <p class="mteam__role">{member.role}</p>
+            <p class="mteam__focus">{member.focus}</p>
+            <p class="mteam__qual">{member.qualification}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    {showLink && (
+      <a class="m-link mteam__link" href={formatInternalLink(team.link.href)}>
+        {team.link.label}
+        <span class="m-arrow m-arrow--ghost" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+      </a>
+    )}
+  </div>
+</section>
+
+<style is:global>
+  .mteam { padding-top: clamp(7rem, 5rem + 5vw, 11rem); }
+  .mteam__list { row-gap: 2rem; margin: clamp(2.5rem, 2rem + 2vw, 4.5rem) 0 0; padding: 0; list-style: none; }
+  /* Telefon: portret obok opisu, żeby trzy osoby nie zajmowały trzech ekranów. */
+  .mteam__member { grid-column: 1 / -1; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .mteam__photo { aspect-ratio: 4 / 5; border-radius: var(--ui-radius-lg); }
+  .mteam__photo > img { object-position: 50% 20%; transition: transform 0.9s var(--m-ease); }
+  .mteam__member:hover .mteam__photo > img { transform: scale(1.03); }
+  .mteam__text { display: grid; gap: 0.375rem; max-width: 34ch; }
+  .mteam__name { margin: 0; font-size: 1.375rem; font-weight: 620; letter-spacing: -0.02em; }
+  .mteam__role { margin: 0; font-family: var(--font-serif); font-size: 1.0625rem; color: var(--color-brand-primary); }
+  .mteam__focus { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ui-text-on-light-subtle); }
+  .mteam__qual { margin: 0.5rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--color-outline-variant); font-size: 0.8125rem; line-height: 1.45; color: var(--ui-text-on-light-subtle); }
+  .mteam__link { margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); }
+
+  @media (min-width: 48rem) {
+    /* Trzy równe portrety schodzą o stały krok, tym samym ruchem co schodek nagłówków. Szerokość jest
+       ograniczona, bo portrety mają 375 px i większe wyglądałyby na rozmyte. */
+    .mteam__list { max-width: 64rem; }
+    .mteam__member { grid-column: span 4; display: flex; flex-direction: column; }
+    /* align-items: start z układu telefonu zwężał pusty kontener zdjęcia do zera. */
+    .mteam__photo { align-self: stretch; }
+    .mteam__member--2 { margin-top: clamp(2rem, 1rem + 3vw, 4rem); }
+    .mteam__member--3 { margin-top: clamp(4rem, 2rem + 6vw, 8rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mteam__photo > img { transition: none; }
+  }
+</style>

@@ -1,0 +1,47 @@
+{
+  "seo": {
+    "title": "Różne potrzeby. Rozmowa o kolejnym kroku.",
+    "description": "Trzy krótkie historie pacjentów pokazują pytania, od których może zacząć się konsultacja. Nie obiecujemy efektu terapii ani powrotu do pełnej sprawności."
+  },
+  "label": "Historie pacjentów",
+  "heroImage": {
+    "alt": "Spokojna rozmowa fizjoterapeuty z ubraną osobą",
+    "src": "/images/motus/motus-therapy-back.webp"
+  },
+  "tagline": "Historie pacjentów",
+  "title": "Różne potrzeby. Rozmowa o kolejnym kroku.",
+  "lead": "Trzy krótkie historie pokazują pytania, od których może zacząć się konsultacja. Każdy przypadek oceniamy osobno, a efekt zależy od wielu czynników. Nie obiecujemy wyleczenia.",
+  "sections": [
+    {
+      "heading": "Powrót do codziennych zajęć",
+      "body": "Pan Tomasz, 41 lat, pracuje przy biurku. Od kilku miesięcy odczuwa ból pleców po całym dniu siedzenia. Na pierwszej rozmowie omówił swoje nawyki i dojazdy, a wspólnie ustaliliśmy, od czego warto zacząć.",
+      "image": {
+        "alt": "Mężczyzna w ubraniu rozmawia z fizjoterapeutą o ruchu pleców",
+        "placeholder": "Spokojna rozmowa o ruchu i codziennych nawykach.",
+        "src": "/images/motus/motus-therapy-back.webp"
+      }
+    },
+    {
+      "heading": "Ruch po zabiegu",
+      "body": "Pan Krzysztof, 58 lat, przyszedł z zaleceniami chirurga po zabiegu kolana. Chciał wiedzieć, jak bezpiecznie wracać do spacerów. Plan ustalamy krok po kroku i przeglądamy go podczas kolejnych wizyt.",
+      "image": {
+        "alt": "Osoba w ubraniu podczas pracy nad ruchem kolana z fizjoterapeutą",
+        "placeholder": "Ćwiczenia ruchu kolana pod okiem fizjoterapeuty.",
+        "src": "/images/motus/motus-therapy-knee.webp"
+      }
+    },
+    {
+      "heading": "Samodzielność na co dzień",
+      "body": "Pan Edward, 72 lata, chciał znów sam wstawać z krzesła i bez obaw wychodzić na zakupy. Na pierwszej wizycie omówił, co jest dla niego najważniejsze, i ustaliliśmy, jak córka może go wspierać między wizytami.",
+      "image": {
+        "alt": "Senior ćwiczy wstawanie z krzesła z fizjoterapeutą w gabinecie",
+        "placeholder": "Ćwiczenie wstawania z krzesła w spokojnym tempie.",
+        "src": "/images/motus/motus-therapy-senior.webp"
+      }
+    }
+  ],
+  "cta": {
+    "label": "Poznaj usługi",
+    "href": "/services/"
+  }
+}

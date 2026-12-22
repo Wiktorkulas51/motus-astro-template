@@ -1,0 +1,96 @@
+---
+// Why: strona usługi odpowiada na pytania pacjenta w kolejności, w jakiej je zadaje. Obok treści stoi
+// przyklejony cennik pary usług z rezerwacją, a pod treścią przebieg pierwszej wizyty.
+import Layout from '@layouts/Layout.astro';
+import MotusPageHeader from '@components/ui/molecules/MotusPageHeader.astro';
+import MotusRows from '@components/ui/molecules/MotusRows.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import VisitSteps from '@components/ui/sections/VisitSteps.astro';
+import VisitBooking from '@components/ui/sections/VisitBooking.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+
+// Każda usługa ma własną stronę w treści, a wszystkie korzystają z jednego układu.
+const serviceViews = {
+  'service-one': 'servicesServiceOnePage',
+  'service-two': 'servicesServiceTwoPage',
+  'service-three': 'servicesServiceThreePage',
+} as const;
+
+interface Props {
+  service: keyof typeof serviceViews;
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const content = getContent(locale);
+const { services, breadcrumbs, servicesPage } = content;
+const page = content[serviceViews[Astro.props.service]];
+const here = routePath(Astro.props.service, locale);
+// Strona opisuje parę specjalizacji, więc cennik obok treści pokazuje obie pozycje.
+const pair = services.items.filter((item) => item.href === here);
+const others = (Object.keys(serviceViews) as (keyof typeof serviceViews)[])
+  .filter((id) => id !== Astro.props.service)
+  .map((id) => ({ href: routePath(id, locale), label: content[serviceViews[id]].label }));
+const action = page.cta ?? content.header.cta;
+const external = /^https?:\/\//.test(action.href);
+const arrow = '<svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>';
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <MotusPageHeader
+    title={page.title}
+    label={page.label}
+    lead={page.lead}
+    image={page.heroImage}
+    breadcrumbs={[{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, { label: servicesPage.label, href: routePath('services', locale) }, { label: page.label }]}
+  />
+  <section class="m-section mservice">
+    <div class="m-shell">
+      <div class="m-grid">
+        <aside class="mservice__aside">
+          <div class="mservice__prices">
+            {pair.map((item) => (
+              <div class="mservice__price">
+                <span class="mservice__name">{item.title}</span>
+                <span class="mservice__meta">{item.duration}<strong>{item.price}</strong></span>
+              </div>
+            ))}
+            {services.priceNote && <p class="m-small">{services.priceNote}</p>}
+            <Button href={action.href} variant="primary" class="m-button" target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+              {action.label}
+              <span class="m-arrow" slot="icon-right" aria-hidden="true" set:html={arrow} />
+            </Button>
+          </div>
+          <nav class="mservice__others" aria-label={t('serviceSidebar.navLabel')}>
+            <p>{t('serviceSidebar.title')}</p>
+            <ul>{others.map((item) => <li><a class="m-link" href={item.href}>{item.label}</a></li>)}</ul>
+          </nav>
+        </aside>
+        <div class="mservice__content"><MotusRows sections={page.sections} /></div>
+      </div>
+    </div>
+  </section>
+  <VisitSteps />
+  <VisitBooking action={action} />
+</Layout>
+
+<style is:global>
+  .mservice__aside { grid-column: 1 / -1; display: grid; gap: 2rem; align-content: start; margin-bottom: 2.5rem; }
+  .mservice__content { grid-column: 1 / -1; }
+  .mservice__content .mrows { border-bottom: 1px solid var(--color-outline-variant); }
+  .mservice__content .mrows__row { grid-template-columns: 1fr; gap: 0.75rem; }
+  .mservice__prices { display: grid; gap: 1rem; justify-items: start; padding: 1.5rem; border-radius: var(--ui-radius-lg); background: var(--color-surface); }
+  .mservice__price { display: grid; gap: 0.25rem; width: 100%; padding-bottom: 1rem; border-bottom: 1px solid var(--color-outline-variant); }
+  .mservice__name { font-weight: 620; }
+  .mservice__meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9375rem; color: var(--ui-text-on-light-subtle); }
+  .mservice__meta strong { font-family: var(--font-serif); font-size: 1.375rem; font-weight: 400; color: var(--color-brand-primary); }
+  .mservice__others p { margin: 0 0 0.75rem; font-size: 0.875rem; color: var(--ui-text-on-light-subtle); }
+  .mservice__others ul { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 64rem) {
+    .mservice__aside { grid-column: 1 / span 4; position: sticky; top: calc(var(--site-header-height) + 1.5rem); align-self: start; margin: 0; }
+    .mservice__content { grid-column: 6 / span 7; }
+  }
+</style>

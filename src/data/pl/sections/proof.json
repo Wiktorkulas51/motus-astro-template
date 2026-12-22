@@ -1,0 +1,23 @@
+{
+  "title": "Wiesz, z kim rozmawiasz.",
+  "description": "Zanim wybierzesz termin, poznaj obszary pracy i podejście zespołu. Stawiamy na zrozumiałą rozmowę, zgodę i prywatność.",
+  "image": {
+    "alt": "Portret zespołu Motus Fizjoterapia w jasnym gabinecie",
+    "placeholder": "Zespół gabinetu w jasnym wnętrzu.",
+    "src": "/images/motus/motus-team.webp"
+  },
+  "stats": [
+    {
+      "value": "6",
+      "label": "obszarów usług"
+    },
+    {
+      "value": "1:1",
+      "label": "indywidualna rozmowa i ocena"
+    },
+    {
+      "value": "186",
+      "label": "opinii pacjentów"
+    }
+  ]
+}

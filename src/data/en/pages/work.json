@@ -1,0 +1,47 @@
+{
+  "seo": {
+    "title": "Different needs. A conversation about the next step.",
+    "description": "Three short patient stories show the questions a consultation can start with. We do not promise a treatment outcome or a return to full fitness."
+  },
+  "label": "Patient stories",
+  "heroImage": {
+    "alt": "Calm physiotherapy conversation with a clothed adult",
+    "src": "/images/motus/motus-therapy-back.webp"
+  },
+  "tagline": "Patient stories",
+  "title": "Different needs. A conversation about the next step.",
+  "lead": "Three short patient stories show the questions a consultation can start with. Every case is different, so every plan starts with an assessment.",
+  "sections": [
+    {
+      "heading": "Back to everyday activities",
+      "body": "Mr Tomasz, 41, works at a desk. For several months he has had back pain after a full day of sitting. At the first conversation he talked through his habits and commute, and together we agreed where to start.",
+      "image": {
+        "alt": "Man in a T-shirt talking with a physiotherapist about back movement",
+        "placeholder": "Calm conversation about movement and everyday habits.",
+        "src": "/images/motus/motus-therapy-back.webp"
+      }
+    },
+    {
+      "heading": "Movement after surgery",
+      "body": "Mr Krzysztof, 58, came with recommendations from his surgeon after knee surgery. He wanted to know how to return to walks safely. We set the plan step by step and review it at each visit.",
+      "image": {
+        "alt": "Person in clothing working on knee movement with a physiotherapist",
+        "placeholder": "Knee movement exercises under a physiotherapist's supervision.",
+        "src": "/images/motus/motus-therapy-knee.webp"
+      }
+    },
+    {
+      "heading": "Everyday independence",
+      "body": "Mr Edward, 72, wanted to stand up from a chair on his own again and go shopping without worry. At the first visit he talked about what matters most to him, and we agreed how his daughter can support him between visits.",
+      "image": {
+        "alt": "Older adult practising standing up from a chair with a physiotherapist in the clinic",
+        "placeholder": "Standing up from a chair at a calm pace.",
+        "src": "/images/motus/motus-therapy-senior.webp"
+      }
+    }
+  ],
+  "cta": {
+    "label": "Explore the services",
+    "href": "/services/"
+  }
+}

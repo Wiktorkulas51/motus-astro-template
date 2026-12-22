@@ -1,0 +1,23 @@
+{
+  "title": "Know who you are meeting.",
+  "description": "Before choosing an appointment, get to know the team's areas of work and approach. We value clear explanations, consent and privacy.",
+  "image": {
+    "alt": "Group portrait of the Motus Physiotherapy team in a bright clinic",
+    "placeholder": "Team of the practice in a bright room.",
+    "src": "/images/motus/motus-team.webp"
+  },
+  "stats": [
+    {
+      "value": "6",
+      "label": "service areas"
+    },
+    {
+      "value": "1:1",
+      "label": "individual appointment format"
+    },
+    {
+      "value": "186",
+      "label": "patient reviews on Google"
+    }
+  ]
+}

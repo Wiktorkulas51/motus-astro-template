@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "People first. A plan you can understand.",
+    "description": "Meet the team at Motus Physiotherapy in Poznań. We explain each practitioner's role, qualifications and approach without promising results."
+  },
+  "label": "About us",
+  "heroImage": {
+    "alt": "Warm, tidy physiotherapy room with a treatment table",
+    "note": "Team of Motus Physiotherapy",
+    "src": "/images/motus/motus-clinic.webp"
+  },
+  "tagline": "About us",
+  "title": "People first. A plan you can understand.",
+  "lead": "Meet the people you can talk to about your first visit, assessment and next steps. We take time to explain the plan and answer your questions.",
+  "sections": [
+    {
+      "heading": "Who will welcome you?",
+      "body": "Anna Nowak focuses on manual therapy and rehabilitation. She values an unhurried conversation about everyday movement and what matters to you. Master's degree in physiotherapy, manual therapy course."
+    },
+    {
+      "heading": "Movement and everyday activity",
+      "body": "Piotr Zieliński focuses on sports physiotherapy, massage and home visits. His starting point is how you move at work, at home and during training. Master's degree in physiotherapy, further training in working with active adults."
+    },
+    {
+      "heading": "Privacy in pelvic health care",
+      "body": "Marta Wiśniewska focuses on pelvic health consultations, including after childbirth. She takes time to discuss the scope of the assessment, your comfort and consent. Master's degree in physiotherapy, pelvic health training."
+    },
+    {
+      "heading": "What can you expect during a visit?",
+      "body": "You have time to ask questions and hear what each proposed step involves. You can decline a procedure or ask to stop. We discuss further appointments with you, including their purpose and cost, without requiring a package."
+    },
+    {
+      "heading": "Who decides how the visit goes?",
+      "body": "You do. We explain each procedure before we do it. You can decline or ask for a break at any time."
+    }
+  ],
+  "cta": {
+    "label": "Contact and practical questions",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "label": "About us",
+      "href": "/about/"
+    },
+    {
+      "label": "Services",
+      "href": "/services/",
+      "children": [
+        {
+          "label": "Manual therapy and massage",
+          "href": "/services/manual-therapy-and-massage/"
+        },
+        {
+          "label": "Rehabilitation and sport",
+          "href": "/services/rehabilitation-and-sport/"
+        },
+        {
+          "label": "Pelvic health and home visits",
+          "href": "/services/pelvic-health-and-home-visits/"
+        }
+      ]
+    },
+    {
+      "label": "Patient stories",
+      "href": "/patient-stories/"
+    },
+    {
+      "label": "Contact and FAQ",
+      "href": "/contact/"
+    }
+  ],
+  "cta": {
+    "label": "Book a visit",
+    "href": "/contact/#contact-form",
+    "hoverLabel": "Visit request form"
+  },
+  "aria": {
+    "menuOpen": "Open the menu",
+    "menuClose": "Close the menu",
+    "menuExpand": "Expand the service menu",
+    "navMain": "Main navigation",
+    "drawer": "Navigation menu",
+    "language": "Website language"
+  }
+}

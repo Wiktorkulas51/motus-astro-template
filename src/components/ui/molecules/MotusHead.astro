@@ -1,0 +1,22 @@
+---
+// Why: własny nagłówek sekcji Motusa zamiast układu „H2 po lewej, akapit po prawej”. Tytuł stoi przy
+// krawędzi treści, a szeryfowy dopisek i opis schodzą o ten sam krok co druga linia hasła w hero.
+// Schodek powtarza ruch z hero, więc nagłówki czyta się jak kolejne kroki tej samej ścieżki.
+import { tieShortWords } from '@utils/typography';
+
+interface Props {
+  title: string;
+  level?: 2 | 3;
+  class?: string;
+}
+const { title, level = 2, class: className = '' } = Astro.props;
+const [titleLead, ...titleRest] = tieShortWords(title).split(/(?<=\.)\s+/);
+const Tag = `h${level}` as 'h2' | 'h3';
+---
+
+<div class:list={['m-head', className]}>
+  <Tag class="m-title" data-route-stop>
+    {titleLead}{titleRest.length > 0 && <>{' '}<span class="m-serif m-head__serif">{titleRest.join(' ')}</span></>}
+  </Tag>
+  {Astro.slots.has('default') && <div class="m-head__body"><slot /></div>}
+</div>

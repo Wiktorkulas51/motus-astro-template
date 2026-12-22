@@ -1,0 +1,97 @@
+{
+  "about": "Physiotherapy practice in Poznań. Manual therapy, rehabilitation after injury, sports physiotherapy and women's health.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Website by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Service and practice links",
+    "legalDocs": "Legal documents of the practice"
+  },
+  "columns": [
+    {
+      "title": "Services",
+      "links": [
+        {
+          "label": "Manual therapy and massage",
+          "href": "/services/manual-therapy-and-massage/"
+        },
+        {
+          "label": "Rehabilitation and sport",
+          "href": "/services/rehabilitation-and-sport/"
+        },
+        {
+          "label": "Pelvic health and home visits",
+          "href": "/services/pelvic-health-and-home-visits/"
+        }
+      ]
+    },
+    {
+      "title": "The practice",
+      "links": [
+        {
+          "label": "About us",
+          "href": "/about/"
+        },
+        {
+          "label": "Patient stories",
+          "href": "/patient-stories/"
+        },
+        {
+          "label": "Contact and FAQ",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Information",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "label": "Privacy",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    }
+  ],
+  "newsletter": {
+    "title": "Updates from the practice",
+    "description": "We write about movement, recovery and health once a month. No spam.",
+    "placeholder": "Your email address",
+    "consent": "I have read the privacy information."
+  },
+  "promo": {
+    "tagline": "A first step at your pace",
+    "title": "Let's start with a conversation.",
+    "description": "Tell us what brings you in. We will call back, explain the next steps and suggest a time for your first visit.",
+    "ctaLabel": "Book a visit",
+    "ctaHref": "/contact/#contact-form",
+    "imageSrc": "/images/motus/motus-clinic.webp",
+    "imageAlt": "Bright physiotherapy room with a treatment table and a wooden cabinet"
+  }
+}

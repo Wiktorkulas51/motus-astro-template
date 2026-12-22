@@ -1,0 +1,8 @@
+{
+  "title": "Your first visit starts with a question.",
+  "description": "Before choosing a time, ask about the type of visit, the price or how the appointment is arranged. We will reply within one working day.",
+  "cta": {
+    "label": "Book a visit",
+    "href": "/contact/#contact-form"
+  }
+}

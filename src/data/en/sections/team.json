@@ -1,0 +1,44 @@
+{
+  "title": "Know who you are meeting.",
+  "description": "Three people, three areas of work. Before choosing a time you can check who leads the visit and their background.",
+  "note": "Qualifications as shown on each therapist's diplomas and certificates.",
+  "link": {
+    "label": "Meet the team and visit principles",
+    "href": "/about/"
+  },
+  "members": [
+    {
+      "name": "Anna Nowak",
+      "role": "Manual therapy and rehabilitation",
+      "qualification": "MSc in physiotherapy, manual therapy course",
+      "focus": "A calm conversation about everyday movement and what matters to you.",
+      "image": {
+        "alt": "Portrait of physiotherapist Anna Nowak in dark green scrubs",
+        "placeholder": "Team member portrait in a bright clinic.",
+        "src": "/images/motus/motus-team-anna.webp"
+      }
+    },
+    {
+      "name": "Piotr Zieliński",
+      "role": "Sport, massage and home visits",
+      "qualification": "MSc in physiotherapy, training in working with active people",
+      "focus": "Starts with how you move at work, at home and in training.",
+      "image": {
+        "alt": "Portrait of physiotherapist Piotr Zieliński with folded arms",
+        "placeholder": "Team member portrait in a bright clinic.",
+        "src": "/images/motus/motus-team-piotr.webp"
+      }
+    },
+    {
+      "name": "Marta Wiśniewska",
+      "role": "Pelvic health physiotherapy",
+      "qualification": "MSc in physiotherapy, pelvic health training",
+      "focus": "Discusses the scope of assessment, your comfort and consent to each step.",
+      "image": {
+        "alt": "Portrait of physiotherapist Marta Wiśniewska in a bright clinic",
+        "placeholder": "Team member portrait in a bright clinic.",
+        "src": "/images/motus/motus-team-marta.webp"
+      }
+    }
+  ]
+}

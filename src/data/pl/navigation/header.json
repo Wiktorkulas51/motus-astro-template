@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "label": "O nas",
+      "href": "/about/"
+    },
+    {
+      "label": "Usługi",
+      "href": "/services/",
+      "children": [
+        {
+          "label": "Terapia manualna i masaż",
+          "href": "/services/manual-therapy-and-massage/"
+        },
+        {
+          "label": "Rehabilitacja i sport",
+          "href": "/services/rehabilitation-and-sport/"
+        },
+        {
+          "label": "Uroginekologia i wizyty domowe",
+          "href": "/services/pelvic-health-and-home-visits/"
+        }
+      ]
+    },
+    {
+      "label": "Historie pacjentów",
+      "href": "/patient-stories/"
+    },
+    {
+      "label": "Kontakt i FAQ",
+      "href": "/contact/"
+    }
+  ],
+  "cta": {
+    "label": "Umów wizytę",
+    "href": "/contact/#contact-form",
+    "hoverLabel": "Formularz zapisu na wizytę"
+  },
+  "aria": {
+    "menuOpen": "Otwórz menu",
+    "menuClose": "Zamknij menu",
+    "menuExpand": "Rozwiń menu usług",
+    "navMain": "Nawigacja główna",
+    "drawer": "Menu nawigacyjne",
+    "language": "Język strony"
+  }
+}

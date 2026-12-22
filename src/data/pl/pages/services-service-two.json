@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Rehabilitacja i fizjoterapia sportowa.",
+    "description": "Usługa dla osób po urazie lub operacji oraz sportowców amatorów myślących o powrocie do aktywności. Plan uwzględnia etap powrotu, Twoje cele i otrzymane zalecenia medyczne, bez obiecywania konkretnego terminu sprawności."
+  },
+  "label": "Rehabilitacja i sport",
+  "heroImage": {
+    "alt": "Fizjoterapeuta wspiera kobietę podczas ćwiczenia równowagi przy poręczach",
+    "note": "Liczy się Twoja codzienna aktywność",
+    "src": "/images/motus/motus-rehabilitation.webp"
+  },
+  "tagline": "Rehabilitacja i sport",
+  "title": "Rehabilitacja i fizjoterapia sportowa.",
+  "lead": "Po urazie, operacji lub przed powrotem do amatorskiego sportu możesz mieć pytania o codzienny ruch. Rozmawiamy o etapie powrotu, Twoich celach i otrzymanych zaleceniach medycznych, a następnie ustalamy kolejny krok.",
+  "sections": [
+    {
+      "heading": "Po urazie lub operacji",
+      "body": "Rozmawiamy o dotychczasowym leczeniu, obecnych ograniczeniach i zaleceniach zespołu prowadzącego. Ocena pomaga omówić odpowiedni punkt wyjścia. Masz czas zapytać o proponowany plan i jego związek z codziennymi aktywnościami."
+    },
+    {
+      "heading": "Dla sportowców amatorów",
+      "body": "Dyscyplina, rytm treningów i codzienne aktywności są punktem wyjścia do rozmowy. Dalsze kroki ustalamy indywidualnie i oceniamy w czasie. Powrót do treningu zależy od Twojej sytuacji; określona liczba wizyt nie stanowi jego gwarancji."
+    },
+    {
+      "heading": "Cennik i czas wizyty",
+      "body": "Rehabilitacja: 200 zł / 50 min. Fizjoterapia sportowa: 220 zł / 50 min. Czas, częstotliwość i łączną liczbę spotkań ustalamy indywidualnie, bez obowiązkowego pakietu."
+    },
+    {
+      "heading": "O co zapytać przed wizytą?",
+      "body": "Zapytaj, które dokumenty będą potrzebne, ile czasu zarezerwować i czy wizyta pasuje do etapu powrotu do aktywności. Te kwestie omawiamy przed spotkaniem. Nie przesyłaj dokumentacji ani opisu stanu zdrowia przez formularz."
+    },
+    {
+      "heading": "Kto prowadzi wizytę?",
+      "body": "Anna Nowak zajmuje się rehabilitacją, a Piotr Zieliński fizjoterapią sportową. Ich podejście opisaliśmy w O nas."
+    }
+  ],
+  "cta": {
+    "label": "Umów wizytę",
+    "href": "/contact/#contact-form"
+  }
+}

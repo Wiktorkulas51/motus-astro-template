@@ -1,0 +1,48 @@
+{
+  "seo": {
+    "title": "Wybierz punkt wyjścia. Resztę omówimy.",
+    "description": "Terapia manualna, rehabilitacja, sport, fizjoterapia uroginekologiczna, masaż i wizyty domowe. Pierwsze spotkanie służy rozmowie o Twojej sytuacji i ocenie zasadności proponowanej usługi."
+  },
+  "label": "Usługi",
+  "heroImage": {
+    "alt": "Fizjoterapeutka ocenia ruch barku siedzącego mężczyzny w koszulce",
+    "src": "/images/motus/motus-manual.webp"
+  },
+  "tagline": "Usługi",
+  "title": "Wybierz punkt wyjścia. Resztę omówimy.",
+  "lead": "Terapia manualna, rehabilitacja, sport, fizjoterapia uroginekologiczna, masaż i wizyty domowe. Zacznij od rozmowy o swoich potrzebach. Zakres, czas i koszt omawiamy przed wizytą.",
+  "sections": [
+    {
+      "heading": "Terapia manualna",
+      "body": "Konsultacja i indywidualnie dobrana praca manualna."
+    },
+    {
+      "heading": "Rehabilitacja po urazach i operacjach",
+      "body": "Plan uwzględniający etap powrotu do aktywności i otrzymane zalecenia lekarskie."
+    },
+    {
+      "heading": "Fizjoterapia sportowa",
+      "body": "Dla osób uprawiających sport amatorsko. Rozmowa o ruchu, obciążeniach i powrocie do treningu."
+    },
+    {
+      "heading": "Fizjoterapia uroginekologiczna",
+      "body": "Dyskretna rozmowa i uzgodniona z Tobą ocena, również po porodzie."
+    },
+    {
+      "heading": "Masaż",
+      "body": "Obszar i rodzaj masażu omawiamy przed rozpoczęciem."
+    },
+    {
+      "heading": "Wizyty domowe",
+      "body": "Dla osób, którym trudno dojechać, i ich bliskich. Koszt dojazdu ustalamy indywidualnie."
+    },
+    {
+      "heading": "Jak ustalamy koszt?",
+      "body": "Ceny podajemy w złotych, za jedną wizytę. Przed rozpoczęciem omawiamy zakres, czas i koszt. Liczba oraz częstotliwość kolejnych spotkań zależą od oceny i są ustalane indywidualnie."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o wizytę",
+    "href": "/contact/"
+  }
+}

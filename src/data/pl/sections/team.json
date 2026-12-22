@@ -1,0 +1,44 @@
+{
+  "title": "Wiesz, z kim rozmawiasz.",
+  "description": "Trzy osoby, trzy obszary pracy. Przed wyborem terminu możesz sprawdzić, kto prowadzi wizytę i jakie ma przygotowanie.",
+  "note": "Kwalifikacje podajemy zgodnie z posiadanymi dyplomami i szkoleniami.",
+  "link": {
+    "label": "Poznaj zespół i zasady wizyty",
+    "href": "/about/"
+  },
+  "members": [
+    {
+      "name": "Anna Nowak",
+      "role": "Terapia manualna i rehabilitacja",
+      "qualification": "Magister fizjoterapii, kurs terapii manualnej",
+      "focus": "Spokojna rozmowa o codziennym ruchu i tym, na czym Ci zależy.",
+      "image": {
+        "alt": "Portret fizjoterapeutki Anny Nowak w ciemnozielonym stroju",
+        "placeholder": "Portret członka zespołu w jasnym gabinecie.",
+        "src": "/images/motus/motus-team-anna.webp"
+      }
+    },
+    {
+      "name": "Piotr Zieliński",
+      "role": "Sport, masaż i wizyty domowe",
+      "qualification": "Magister fizjoterapii, szkolenia z pracy z osobami aktywnymi",
+      "focus": "Zaczyna od tego, jak poruszasz się w pracy, w domu i na treningu.",
+      "image": {
+        "alt": "Portret fizjoterapeuty Piotra Zielińskiego ze skrzyżowanymi rękami",
+        "placeholder": "Portret członka zespołu w jasnym gabinecie.",
+        "src": "/images/motus/motus-team-piotr.webp"
+      }
+    },
+    {
+      "name": "Marta Wiśniewska",
+      "role": "Fizjoterapia uroginekologiczna",
+      "qualification": "Magister fizjoterapii, szkolenia uroginekologiczne",
+      "focus": "Omawia zakres oceny, Twój komfort i zgodę na kolejne czynności.",
+      "image": {
+        "alt": "Portret fizjoterapeutki Marty Wiśniewskiej w jasnym gabinecie",
+        "placeholder": "Portret członka zespołu w jasnym gabinecie.",
+        "src": "/images/motus/motus-team-marta.webp"
+      }
+    }
+  ]
+}

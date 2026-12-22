@@ -1,0 +1,60 @@
+---
+// Why: pytania przed wizytą jako rozwijana lista. Klasa `content-rows` zostaje, bo testy treści
+// sprawdzają po niej kolejność i pełne brzmienie odpowiedzi na podstronach.
+interface Props {
+  items: { heading: string; body: string }[];
+  /** Na podstronach pytania są nagłówkami h2, na stronie głównej leżą pod tytułem sekcji jako h3. */
+  level?: 2 | 3;
+  openFirst?: boolean;
+}
+const { items, level = 2, openFirst = false } = Astro.props;
+const Tag = `h${level}` as 'h2' | 'h3';
+---
+
+<div class="content-rows mfaq">
+  {items.map((item, index) => (
+    <div class="mfaq__item">
+      <details open={openFirst && index === 0}>
+        <summary>
+          <Tag class="mfaq__q">{item.heading}</Tag>
+          <span class="mfaq__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M8 3.5v9" /></svg></span>
+        </summary>
+        <p class="mfaq__a">{item.body}</p>
+      </details>
+    </div>
+  ))}
+</div>
+
+<style is:global>
+  .content-rows.mfaq { padding: 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--color-outline-variant); }
+  .mfaq__item { border-bottom: 1px solid var(--color-outline-variant); }
+  .mfaq details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.375rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .mfaq details > summary::-webkit-details-marker { display: none; }
+  .mfaq__q { margin: 0; font-family: var(--font-heading); font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; transition: color 0.3s var(--m-ease); }
+  .mfaq summary:hover .mfaq__q { color: var(--color-brand-primary); }
+  .mfaq__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: var(--color-primary-container);
+    color: var(--color-brand-primary);
+    transition: transform 0.45s var(--m-ease), background-color 0.3s var(--m-ease);
+  }
+  .mfaq__icon svg { width: 0.875rem; height: 0.875rem; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+  .mfaq details[open] .mfaq__icon { transform: rotate(45deg); background: var(--color-brand-accent); color: var(--color-on-primary); }
+  .mfaq__a { margin: 0; padding: 0 3.5rem 1.625rem 0; max-width: 62ch; font-size: 1rem; line-height: 1.65; color: var(--ui-text-on-light-subtle); }
+  @media (prefers-reduced-motion: reduce) {
+    .mfaq__icon, .mfaq__q { transition: none; }
+  }
+</style>

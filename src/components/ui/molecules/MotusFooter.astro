@@ -1,0 +1,118 @@
+---
+// Why: stopka domyka stronę cichym, ciemnym polem z dużym wordmarkiem. Kontakt i dane gabinetu
+// są pod ręką, a dokumenty prawne mają własny rząd.
+import Logo from '@components/ui/atoms/Logo.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { formatInternalLink } from '@utils/url';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { footer, company } = getContent(locale);
+const year = new Date().getFullYear();
+const telHref = `tel:${company.phone.replace(/[^+\d]/g, '')}`;
+---
+
+<footer class="m-footer">
+  <svg class="m-edge m-edge--top m-footer__edge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64C220 64 420 20 700 22S1150 58 1440 30V64Z" /></svg>
+  <div class="m-shell">
+    <div class="m-footer__top m-grid">
+      <div class="m-footer__about">
+        <Logo variant="light" />
+        <p>{footer.about}</p>
+      </div>
+      <dl class="m-footer__contact">
+        <div><dt>{t('booking.phone')}</dt><dd><a href={telHref}>{company.phone}</a></dd></div>
+        <div><dt>{t('booking.email')}</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+        <div><dt>{t('booking.address')}</dt><dd>{company.address}<br />{company.zipCode} {company.city}</dd></div>
+      </dl>
+      <nav class="m-footer__columns" aria-label={footer.aria.quickNav}>
+        {footer.columns.slice(0, 2).map((column) => (
+          <div>
+            <p class="m-footer__heading">{column.title}</p>
+            <ul>
+              {column.links.map((link) => <li><a href={formatInternalLink(link.href)}>{link.label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+  </div>
+
+  <p class="m-footer__wordmark" aria-hidden="true">Motus</p>
+
+  <div class="m-shell">
+    <div class="m-footer__bottom">
+      <p>© {year} {company.fullName}. {footer.copyrightText}</p>
+      <nav aria-label={footer.aria.legalDocs}>
+        <ul>
+          {footer.legal.map((link) => <li><a href={formatInternalLink(link.href)}>{link.label}</a></li>)}
+          <li>{footer.attribution.prefix} <a href={footer.attribution.href} target="_blank" rel="noopener">{footer.attribution.linkLabel}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style is:global>
+  .m-footer {
+    position: relative;
+    overflow-x: clip;
+    padding-top: clamp(3rem, 2rem + 3vw, 5rem);
+    background: var(--color-brand-dark);
+    color: color-mix(in oklab, var(--color-on-primary) 78%, transparent);
+  }
+  .m-footer__edge { color: var(--color-brand-dark); }
+  .m-footer a { transition: color 0.3s var(--m-ease); }
+  .m-footer a:hover { color: var(--color-on-primary); }
+  .m-footer__top { row-gap: 2.5rem; }
+  .m-footer__about { grid-column: 1 / -1; display: grid; gap: 1.25rem; align-content: start; }
+  .m-footer__about p { margin: 0; max-width: 40ch; font-size: 0.9375rem; line-height: 1.6; }
+  .m-footer__contact { grid-column: 1 / -1; display: grid; gap: 1rem; margin: 0; align-content: start; }
+  .m-footer__contact dt, .m-footer__heading { margin: 0 0 0.375rem; font-size: 0.8125rem; color: color-mix(in oklab, var(--color-on-primary) 55%, transparent); }
+  .m-footer__contact dd { margin: 0; color: var(--color-on-primary); line-height: 1.5; }
+  .m-footer__columns { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .m-footer__columns ul, .m-footer__bottom ul { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
+  .m-footer__columns a { color: var(--color-on-primary); }
+  .m-footer__wordmark {
+    /* Dolny margines podnosi linię bazową liter na kreskę stopki, zamiast przecinać nią litery. */
+    margin: clamp(2.5rem, 1rem + 4vw, 5rem) 0 -0.045em;
+    /* Wyśrodkowany w obrębie treści stopki, nad środkiem kreski paska praw. */
+    padding-inline: var(--m-gutter) var(--m-edge);
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: clamp(6rem, 1rem + 22vw, 24rem);
+    font-weight: 400;
+    line-height: 0.74;
+    letter-spacing: -0.05em;
+    color: color-mix(in oklab, var(--color-on-primary) 9%, transparent);
+    white-space: nowrap;
+    user-select: none;
+    /* Przy line-height poniżej 1 obszar fontu wystawał pod stopkę i dokładał jasny pasek pod stroną.
+       Przycinamy go tuż pod linią bazową; dolny padding z ujemnym marginesem zostawia litery w całości. */
+    padding-top: 0.06em;
+    padding-bottom: 0.12em;
+    overflow-y: clip;
+  }
+  .m-footer__bottom {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem 0 2rem;
+    border-top: 1px solid color-mix(in oklab, var(--color-on-primary) 14%, transparent);
+    font-size: 0.8125rem;
+  }
+  .m-footer__bottom p { margin: 0; max-width: 70ch; }
+  .m-footer__bottom ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  @media (min-width: 48rem) {
+    .m-footer__about { grid-column: 1 / span 5; }
+    .m-footer__contact { grid-column: 7 / span 3; }
+    .m-footer__columns { grid-column: 10 / span 3; grid-template-columns: 1fr; }
+  }
+  @media (min-width: 64rem) {
+    .m-footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 9 / -1; }
+    .m-footer__contact { grid-column: 6 / span 3; }
+    .m-footer__bottom { grid-template-columns: 1fr auto; align-items: center; }
+  }
+</style>

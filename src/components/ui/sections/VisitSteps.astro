@@ -1,0 +1,189 @@
+---
+// Why: wyróżnik Motusa. Pierwsza wizyta opowiedziana przy przewijaniu: rozmowa, ocena, wspólne ustalenia.
+// Etapy leżą na linii ruchu w marginesie jako ponumerowane węzły, a przyklejone zdjęcie po prawej
+// zmienia się razem z nimi.
+// Na telefonie zdjęcie stoi przy każdym etapie, a linia biegnie wzdłuż kolejności treści.
+import MotusHead from '@components/ui/molecules/MotusHead.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { tieShortWords } from '@utils/typography';
+import Button from '@components/ui/atoms/Button.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { processSteps, header } = getContent(locale);
+const booking = header.cta;
+const bookingExternal = /^https?:\/\//.test(booking.href);
+const arrow = '<svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>';
+const edge = 'M0 64C180 64 300 18 520 14S900 50 1110 40 1340 4 1440 0V64Z';
+---
+
+<section class="mvisit" id="first-visit" data-visit>
+  <svg class="m-edge m-edge--top mvisit__edge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d={edge} /></svg>
+  <div class="m-shell">
+    <MotusHead title={processSteps.title}>
+      <p class="m-lead">{tieShortWords(processSteps.description)}</p>
+    </MotusHead>
+
+    <div class="mvisit__grid m-grid">
+      <ol class="mvisit__steps">
+        {processSteps.steps.map((step, index) => (
+          <li class:list={['mvisit__step', index === 0 && 'is-active']} data-visit-step={index} data-thread>
+            <svg class="mvisit__wire" viewBox="0 0 24 600" preserveAspectRatio="none" aria-hidden="true">
+              <path d={index === processSteps.steps.length - 1 ? 'M12 0V140C12 230 4 260 4 340' : 'M12 0V140C12 260 4 300 4 380S12 520 12 600'} data-thread-draw />
+              {index === 0 && <path class="mvisit__wire-accent" d="M12 0V60" />}
+            </svg>
+            <span class="mvisit__node" aria-hidden="true" data-route-stop="own">{index + 1}</span>
+            <p class="mvisit__count">{t('visit.step')} {index + 1}</p>
+            <h3 class="mvisit__name">{tieShortWords(step.title)}</h3>
+            <p class="mvisit__text">{step.description}</p>
+            {step.image?.src && (
+              <div class="m-photo mvisit__inline"><img src={step.image.src} alt={step.image.alt} loading="lazy" decoding="async" /></div>
+            )}
+            {index === processSteps.steps.length - 1 && (
+              <Button href={booking.href} variant="primary" class="m-button mvisit__cta" target={bookingExternal ? '_blank' : undefined} rel={bookingExternal ? 'noopener noreferrer' : undefined}>
+                {booking.label}
+                <span class="m-arrow" slot="icon-right" aria-hidden="true" set:html={arrow} />
+              </Button>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <div class="mvisit__stack" aria-hidden="true">
+        {processSteps.steps.map((step, index) => step.image?.src && (
+          <img class:list={['mvisit__frame', index === 0 && 'is-active']} src={step.image.src} alt="" loading="lazy" decoding="async" data-visit-frame={index} />
+        ))}
+      </div>
+    </div>
+  </div>
+  <svg class="m-edge m-edge--bottom mvisit__edge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d={edge} /></svg>
+</section>
+
+<script>
+  // Aktywny jest ostatni etap, którego początek minął 55% wysokości ekranu. Dzięki temu etap 3 zostaje
+  // aktywny do końca sekcji, a nie tylko na krótkim pasie wokół środka ekranu.
+  let cleanup: (() => void) | undefined;
+  const setup = () => {
+    cleanup?.();
+    const roots = Array.from(document.querySelectorAll<HTMLElement>('[data-visit]'));
+    const update = () => {
+      roots.forEach((root) => {
+        const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-visit-step]'));
+        const frames = Array.from(root.querySelectorAll<HTMLElement>('[data-visit-frame]'));
+        const line = window.innerHeight * 0.55;
+        let active = 0;
+        steps.forEach((el, i) => { if (el.getBoundingClientRect().top <= line) active = i; });
+        steps.forEach((el, i) => el.classList.toggle('is-active', i === active));
+        frames.forEach((el, i) => el.classList.toggle('is-active', i === active));
+      });
+    };
+    let frame = 0;
+    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+    cleanup = () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+  };
+  setup();
+  document.addEventListener('astro:after-swap', setup);
+</script>
+
+<style is:global>
+  .mvisit {
+    position: relative;
+    margin-block: clamp(2.5rem, 1.5rem + 3.5vw, 6rem);
+    padding-block: clamp(4rem, 3rem + 4vw, 7rem);
+    background: var(--m-mint);
+  }
+  .mvisit__edge { color: var(--m-mint); }
+  .mvisit__stack, .mvisit__node { display: none; }
+  .mvisit__steps { grid-column: 1 / -1; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .mvisit__step { position: relative; padding: 0 0 3.5rem 2.75rem; }
+  .mvisit__wire { position: absolute; left: 0; top: 0.25rem; width: 1.5rem; height: 100%; overflow: visible; }
+  .mvisit__wire path { fill: none; stroke: var(--color-brand-primary); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .mvisit__wire .mvisit__wire-accent { stroke: var(--color-brand-accent); stroke-width: 3; }
+  .mvisit__count { margin: 0; font-size: 0.875rem; font-weight: 650; color: var(--color-brand-primary); }
+  .mvisit__name {
+    margin: 0.5rem 0 0.875rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ui-text-on-light);
+    text-wrap: balance;
+  }
+  .mvisit__text { margin: 0; max-width: 40ch; font-size: 1.0625rem; line-height: 1.65; color: var(--ui-text-on-light-subtle); }
+  .mvisit__inline { margin-top: 1.5rem; aspect-ratio: 4 / 3; border-radius: var(--ui-radius-lg); }
+  /* The last stage ends with the booking step, so the space beside the sticky photo leads somewhere. */
+  .mvisit__cta.ui-button { margin-top: 1.75rem; }
+
+  /* Desktop: etapy leżą na linii ruchu w marginesie, a przyklejone zdjęcie po prawej zmienia się razem z nimi. */
+  @media (min-width: 64rem) {
+    .mvisit__grid { margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); }
+    .mvisit__steps { grid-column: 1 / span 5; grid-row: 1; margin: 0; }
+    /* Wysokość etapu wyznacza, jak długo zdjęcie obok zostaje przy nim; ostatni trzyma się do końca sekcji. */
+    .mvisit__step { min-height: min(40vh, 22rem); padding: 0 0 2rem; }
+    .mvisit__step:last-child { min-height: min(36rem, 100vh - 8rem); padding-bottom: 0; }
+    .mvisit__wire, .mvisit__inline, .mvisit__count { display: none; }
+    /* Numer etapu siedzi na linii ruchu w marginesie i przykrywa ją tłem sekcji. */
+    .mvisit__node {
+      position: absolute;
+      left: calc(var(--m-thread-x) - var(--m-gutter) - 1.125rem);
+      top: 0.125rem;
+      /* Ponad trasą z MotusRoute, żeby numer przykrywał linię. */
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in oklab, var(--color-brand-primary) 45%, transparent);
+      background: var(--m-mint);
+      color: var(--color-brand-primary);
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: background-color 0.5s var(--m-ease), border-color 0.5s var(--m-ease), color 0.5s var(--m-ease);
+    }
+    .mvisit__step.is-active .mvisit__node { background: var(--color-brand-accent); border-color: var(--color-brand-accent); color: var(--color-on-primary); }
+    .mvisit__name { margin-top: 0; transition: color 0.5s var(--m-ease); }
+    /* Nieaktywny etap zostaje czytelny; różni go tylko kolor tytułu i węzeł. */
+    .mvisit__step:not(.is-active) .mvisit__name { color: var(--ui-text-on-light-subtle); }
+
+    .mvisit__stack {
+      position: sticky;
+      top: max(calc(var(--site-header-height) + 1.5rem), calc(50vh - min(36rem, 100vh - 8rem) / 2 + 2rem));
+      grid-column: 7 / -1;
+      grid-row: 1;
+      align-self: start;
+      display: block;
+      height: min(36rem, 100vh - 8rem);
+      margin-right: calc(-1 * var(--m-edge));
+      overflow: hidden;
+      border-radius: clamp(2rem, 1rem + 3vw, 4.5rem) 0 0 var(--ui-radius-lg);
+      background: var(--color-surface-container);
+    }
+    /* Nowe zdjęcie wchodzi nad poprzednie, a stare znika dopiero po przejściu, bez podwójnej ekspozycji. */
+    .mvisit__frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0s linear 0.9s, transform 0s linear 0.9s;
+    }
+    .mvisit__frame.is-active {
+      z-index: 1;
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.8s var(--m-ease), transform 1.2s var(--m-ease);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mvisit__frame, .mvisit__frame.is-active, .mvisit__name, .mvisit__node { transition: none; }
+  }
+</style>

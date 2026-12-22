@@ -1,0 +1,8 @@
+{
+  "title": "Pierwsza wizyta zaczyna się od pytania.",
+  "description": "Przed wyborem terminu zapytaj o rodzaj wizyty, cenę lub organizację spotkania. Odpowiemy w ciągu jednego dnia roboczego.",
+  "cta": {
+    "label": "Umów wizytę",
+    "href": "/contact/#contact-form"
+  }
+}

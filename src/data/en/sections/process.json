@@ -1,0 +1,33 @@
+{
+  "title": "First, we take time to understand.",
+  "description": "A first visit includes time for a conversation, an assessment and a discussion of possible next steps. We explain the scope and ask for your agreement before any examination or therapy.",
+  "steps": [
+    {
+      "title": "Tell us what matters",
+      "description": "We ask about your daily activities, your goals and any relevant medical recommendations. You have room to ask questions.",
+      "image": {
+        "alt": "Physiotherapist taking notes while talking with a patient in the clinic",
+        "placeholder": "A calm first conversation in the clinic.",
+        "src": "/images/motus/motus-pelvic-health.webp"
+      }
+    },
+    {
+      "title": "Discuss the assessment",
+      "description": "The physiotherapist explains the proposed assessment and its purpose. You decide what you agree to and can pause the visit.",
+      "image": {
+        "alt": "Physiotherapist explaining an ankle assessment to a seated patient",
+        "placeholder": "Ankle assessment at a calm pace.",
+        "src": "/images/motus/motus-sport.webp"
+      }
+    },
+    {
+      "title": "Agree on the next step",
+      "description": "We discuss options, expected costs and whether further visits are appropriate. We review the plan together at every visit.",
+      "image": {
+        "alt": "Physiotherapist starting agreed shoulder work with a seated patient",
+        "placeholder": "Hands-on work agreed with the patient.",
+        "src": "/images/motus/motus-massage.webp"
+      }
+    }
+  ]
+}

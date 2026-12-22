@@ -1,0 +1,36 @@
+---
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import type { CompanyConfig } from '@/types/config';
+const { company: companyRaw } = getContent(getLocale(Astro));
+
+const company = companyRaw as unknown as CompanyConfig;
+
+interface Props {
+	variant?: "light" | "dark" | "inherit";
+	showText?: boolean;
+	className?: string;
+	/** `compact`, mniejsza ikona i typografia pod pasek nav */
+	density?: "default" | "compact";
+}
+
+const { variant = "dark", showText = true, className = "", density = "default" } = Astro.props;
+void showText;
+
+// Why: logo to zawsze plik (klient podmienia własny). Wersja na ciemne tło leży obok jako osobny plik
+// z końcówką `-light`, bo filtr odwracający psuje kolory znaku.
+const imagePath = company.branding.logoImage || '/logo.svg';
+const logoPath = imagePath.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${imagePath}` : imagePath;
+const src = variant === "light" ? logoPath.replace(/\.svg$/, '-light.svg') : logoPath;
+---
+
+<div class={`flex items-center ${className}`}>
+  <img
+    src={src}
+    alt={`${company.name} ${company.branding.logoSuffix || ""}`}
+    width="248"
+    height="64"
+    loading="eager"
+    class:list={[density === "compact" ? "h-8 w-auto lg:h-9" : "h-10 w-auto lg:h-11"]}
+  />
+</div>

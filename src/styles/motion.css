@@ -1,0 +1,13 @@
+@layer components {
+  /* Ograniczony ruch: wyłączamy animacje CSS i płynne przewijanie. Reguła zostaje
+     po usunięciu reveal, bo chroni też marquee i ken burns przed animacją. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

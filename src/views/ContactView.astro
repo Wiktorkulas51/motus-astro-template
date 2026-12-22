@@ -1,0 +1,93 @@
+---
+// Why: kontakt łączy formularz zapisu na wizytę, dane gabinetu i pełną listę pytań.
+// Formularz ma kotwicę `contact-form`, bo prowadzą do niego wszystkie przyciski „Umów wizytę”.
+import Layout from '@layouts/Layout.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import MotusPageHeader from '@components/ui/molecules/MotusPageHeader.astro';
+import MotusFaq from '@components/ui/molecules/MotusFaq.astro';
+import ContactForm from '@components/ui/molecules/ContactForm.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { contactPage, company } = getContent(locale);
+const card = contactPage.contactCard;
+// Formularz stoi obok karty, więc karta zamiast „Umów wizytę” daje drugą drogę: telefon.
+const telHref = `tel:${company.phone.replace(/[^+\d]/g, '')}`;
+
+const details = [
+  { label: t('booking.phone'), note: card?.phone, value: company.phone, href: telHref },
+  { label: t('booking.email'), note: card?.email, value: company.email, href: `mailto:${company.email}` },
+  { label: t('booking.hours'), note: card?.hours, value: company.hours },
+  { label: t('booking.address'), note: card?.address, value: `${company.address}, ${company.zipCode} ${company.city}` },
+];
+const arrow = '<svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>';
+---
+
+<Layout title={contactPage.seo.title} description={contactPage.seo.description}>
+  <MotusPageHeader title={contactPage.title} label={contactPage.label} lead={contactPage.lead} image={contactPage.heroImage} />
+  <section class="m-section mcontact">
+    <div class="m-shell">
+      <div class="m-grid">
+        <div class="mcontact__form" id="contact-form"><ContactForm /></div>
+        <aside class="mcontact__card">
+          <h2 class="mcontact__title">{card?.title}</h2>
+          <dl>
+            {details.map((item) => (
+              <div>
+                <dt>{item.label}</dt>
+                <dd>{item.href ? <a href={item.href}>{item.value}</a> : item.value}{item.note && <small>{item.note}</small>}</dd>
+              </div>
+            ))}
+          </dl>
+          <Button href={telHref} variant="primary" class="m-button m-button--light">
+            {t('booking.call')}
+            <span class="m-arrow" slot="icon-right" aria-hidden="true" set:html={arrow} />
+          </Button>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="m-section mcontact-faq">
+    <div class="m-shell">
+      <div class="m-grid">
+        <h2 class="m-title mcontact-faq__title">{t('faq.title')}</h2>
+        <div class="mcontact-faq__list"><MotusFaq items={contactPage.sections} openFirst /></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .mcontact { padding-top: clamp(4rem, 3rem + 3vw, 6rem); }
+  .mcontact__form { grid-column: 1 / -1; }
+  .mcontact__card {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 1.75rem;
+    align-content: start;
+    justify-items: start;
+    margin-top: 2.5rem;
+    padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    border-radius: var(--ui-radius-lg) clamp(2rem, 1rem + 3vw, 4.5rem) var(--ui-radius-lg) var(--ui-radius-lg);
+    background: var(--color-brand-primary);
+    color: color-mix(in oklab, var(--color-on-primary) 80%, transparent);
+  }
+  .mcontact__title { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight: 400; color: var(--color-on-primary); }
+  .mcontact__card dl { display: grid; gap: 1.25rem; margin: 0; }
+  .mcontact__card dt { font-size: 0.8125rem; color: color-mix(in oklab, var(--color-on-primary) 60%, transparent); }
+  .mcontact__card dd { margin: 0.25rem 0 0; color: var(--color-on-primary); line-height: 1.5; }
+  .mcontact__card dd a { text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-on-primary) 35%, transparent); text-underline-offset: 0.3em; }
+  .mcontact__card small { display: block; font-size: 0.8125rem; color: color-mix(in oklab, var(--color-on-primary) 60%, transparent); }
+  .mcontact-faq__title { grid-column: 1 / -1; margin-bottom: 2rem; }
+  .mcontact-faq__list { grid-column: 1 / -1; }
+  .mcontact-faq { padding-bottom: clamp(5rem, 4rem + 4vw, 9rem); }
+  @media (min-width: 64rem) {
+    .mcontact__form { grid-column: 1 / span 7; }
+    .mcontact__card { grid-column: 9 / span 4; margin: 0; position: sticky; top: calc(var(--site-header-height) + 1.5rem); }
+    .mcontact-faq__title { grid-column: 1 / span 4; position: sticky; top: calc(var(--site-header-height) + 1.5rem); align-self: start; margin: 0; }
+    .mcontact-faq__list { grid-column: 6 / span 7; }
+  }
+</style>

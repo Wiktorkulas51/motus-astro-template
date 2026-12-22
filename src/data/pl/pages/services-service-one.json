@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Terapia manualna i masaż.",
+    "description": "Dla osób, które chcą porozmawiać o dyskomforcie pleców, sztywności lub codziennym ruchu. Zaczynamy od rozmowy i oceny, a potem omawiamy miejsce terapii manualnej lub masażu w planie. To nie jest porada medyczna."
+  },
+  "label": "Terapia manualna i masaż",
+  "heroImage": {
+    "alt": "Fizjoterapeutka ocenia ruch barku siedzącego mężczyzny w koszulce",
+    "note": "Najpierw ocena, potem uzgodniony plan",
+    "src": "/images/motus/motus-manual.webp"
+  },
+  "tagline": "Terapia manualna i masaż",
+  "title": "Terapia manualna i masaż.",
+  "lead": "Dyskomfort pleców, sztywność lub pytania o codzienny ruch? Zaczynamy od rozmowy i oceny Twojej sytuacji. Potem omawiamy, czy terapia manualna lub masaż pasują do Twoich potrzeb. Przed rozpoczęciem znasz proponowany zakres.",
+  "sections": [
+    {
+      "heading": "Na czym polega terapia manualna?",
+      "body": "Po rozmowie o potrzebach omawiamy ocenę i indywidualnie dobraną pracę manualną. Fizjoterapeuta wyjaśnia proponowane postępowanie, jego ograniczenia i możliwości. Możesz zadawać pytania i decydować, na co się zgadzasz."
+    },
+    {
+      "heading": "Jak wygląda masaż?",
+      "body": "Przed rozpoczęciem omawiamy obszar pracy, siłę nacisku i prywatność, a także powody, by zmienić proponowany masaż lub z niego zrezygnować. W każdej chwili możesz poprosić o przerwę. Wyjaśniamy też, kiedy przed masażem potrzebna jest ocena."
+    },
+    {
+      "heading": "Cennik i czas wizyty",
+      "body": "Terapia manualna: 200 zł / 50 min. Masaż: 160 zł / 40 min. Przed rozpoczęciem ustalamy zakres, czas i koszt. Kolejne wizyty omawiamy indywidualnie."
+    },
+    {
+      "heading": "Czy wystarczy jedna wizyta?",
+      "body": "Nie ustalamy liczby wizyt z góry. Zależy ona od oceny, Twoich celów i reakcji w czasie. Wspólnie przeglądamy plan i omawiamy zasadność kolejnych spotkań. Nie gwarantujemy określonego efektu."
+    },
+    {
+      "heading": "Kto prowadzi wizytę?",
+      "body": "Anna Nowak zajmuje się terapią manualną, a Piotr Zieliński masażem. Ich podejście opisaliśmy w O nas."
+    }
+  ],
+  "cta": {
+    "label": "Umów wizytę",
+    "href": "/contact/#contact-form"
+  }
+}

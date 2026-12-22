@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Manual therapy and massage.",
+    "description": "For people who want to discuss back discomfort, stiffness or everyday movement. We begin with a conversation and assessment, then discuss whether manual therapy or massage has a place in the plan. This is not medical advice."
+  },
+  "label": "Manual therapy and massage",
+  "heroImage": {
+    "alt": "Female physiotherapist assessing the shoulder movement of a seated man in a T-shirt",
+    "note": "Assessment first, then an agreed approach",
+    "src": "/images/motus/motus-manual.webp"
+  },
+  "tagline": "Manual therapy and massage",
+  "title": "Manual therapy and massage.",
+  "lead": "Back discomfort, stiffness or questions about everyday movement? We start by listening and assessing your situation, then discuss whether manual therapy or massage fits your needs. You know the proposed scope before we begin.",
+  "sections": [
+    {
+      "heading": "What does manual therapy involve?",
+      "body": "After a conversation about your needs, we discuss an assessment and individually selected hands-on work. The physiotherapist explains the proposed approach, its limits and alternatives. You can ask questions and decide what you agree to."
+    },
+    {
+      "heading": "How is massage arranged?",
+      "body": "Before the session, we discuss the area, pressure and privacy, including any reasons to change or decline the proposed massage. You can ask to pause at any point. We explain when an assessment is needed before proceeding."
+    },
+    {
+      "heading": "Prices and appointment length",
+      "body": "Manual therapy: PLN 200 / 50 min. Massage: PLN 160 / 40 min. We agree on the scope, duration and cost before starting. Further visits are discussed individually."
+    },
+    {
+      "heading": "Will one visit be enough?",
+      "body": "We cannot determine the number of visits in advance. It depends on your assessment, goals and response over time. We review the plan together and discuss whether further appointments are appropriate."
+    },
+    {
+      "heading": "Who provides the service?",
+      "body": "Anna Nowak focuses on manual therapy, and Piotr Zieliński on massage. You can read about their approach on About us."
+    }
+  ],
+  "cta": {
+    "label": "Book a visit",
+    "href": "/contact/#contact-form"
+  }
+}

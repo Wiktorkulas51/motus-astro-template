@@ -1,0 +1,23 @@
+{
+  "fullName": "Motus Fizjoterapia Poznań",
+  "name": "Motus Fizjoterapia",
+  "branding": {
+    "icon": "activity",
+    "font": "Rethink Sans",
+    "tagline": "Więcej pewności w codziennym ruchu.",
+    "logoImage": "/logo.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Fizjoterapia"
+  },
+  "tagline": "Fizjoterapia w Poznaniu. Terapia manualna, rehabilitacja i sport.",
+  "email": "kontakt@motusfizjo.pl",
+  "phone": "+48 61 123 45 67",
+  "address": "ul. Ogrodowa 7",
+  "zipCode": "61-821",
+  "city": "Poznań",
+  "hours": "Poniedziałek do piątku 8:00 do 20:00, sobota 9:00 do 14:00",
+  "socials": {
+    "instagram": "https://www.instagram.com/motus.fizjo.studio/",
+    "linkedin": "https://www.linkedin.com/company/motusfizjo-poznan/"
+  }
+}

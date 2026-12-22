@@ -1,0 +1,20 @@
+---
+// Why: Usługi to cennik gabinetu: sześć specjalizacji z czasem i ceną w jednej liście,
+// pod nią zasada ustalania kosztu i przebieg pierwszej wizyty.
+import Layout from '@layouts/Layout.astro';
+import MotusPageHeader from '@components/ui/molecules/MotusPageHeader.astro';
+import PriceList from '@components/ui/sections/PriceList.astro';
+import VisitSteps from '@components/ui/sections/VisitSteps.astro';
+import VisitBooking from '@components/ui/sections/VisitBooking.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { servicesPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={servicesPage.seo.title} description={servicesPage.seo.description}>
+  <MotusPageHeader title={servicesPage.title} label={servicesPage.label} lead={servicesPage.lead} image={servicesPage.heroImage} />
+  <PriceList variant="full" id="services-list" />
+  <VisitSteps />
+  <VisitBooking action={servicesPage.cta} />
+</Layout>

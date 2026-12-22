@@ -1,0 +1,84 @@
+---
+// Why: każda strona kończy się praktycznym domknięciem: jak dojechać, kiedy gabinet działa i jak
+// przejść do zapisu na wizytę.
+import Button from '@components/ui/atoms/Button.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { routePath } from '@/i18n/routes';
+import { tieShortWords } from '@utils/typography';
+
+interface Props {
+  action?: { label: string; href: string };
+}
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { cta, company, aboutPage, contactPage } = getContent(locale);
+const action = Astro.props.action ?? cta.cta;
+const external = /^https?:\/\//.test(action.href);
+const [titleLead, ...titleRest] = tieShortWords(cta.title).split(/(?<=\.)\s+/);
+const telHref = `tel:${company.phone.replace(/[^+\d]/g, '')}`;
+const card = contactPage.contactCard;
+const photo = aboutPage.heroImage;
+const edge = 'M0 64C160 64 330 30 560 26S960 60 1180 48 1380 10 1440 0V64Z';
+const arrow = '<svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>';
+---
+
+<section class="mbook" id="booking">
+  <svg class="m-edge m-edge--top mbook__edge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d={edge} /></svg>
+  <div class="m-shell m-shell--bleed">
+    <div class="mbook__grid">
+      <div class="mbook__copy">
+        <h2 class="m-title mbook__title">{titleLead}{titleRest.length > 0 && <>{' '}<span class="m-serif">{titleRest.join(' ')}</span></>}</h2>
+        <p class="m-lead mbook__lead">{tieShortWords(cta.description)}</p>
+        <div class="mbook__actions">
+          <Button href={action.href} variant="primary" class="m-button m-button--light" target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+            {action.label}
+            <span class="m-arrow" slot="icon-right" aria-hidden="true" set:html={arrow} />
+          </Button>
+          <a class="mbook__contact" href={routePath('contact', locale)}>{t('booking.contactLink')}</a>
+        </div>
+        <dl class="mbook__facts">
+          <div><dt>{t('booking.address')}</dt><dd>{company.address}<br />{company.zipCode} {company.city}{card && <small>{card.address}</small>}</dd></div>
+          <div><dt>{t('booking.hours')}</dt><dd>{company.hours}</dd></div>
+          <div><dt>{t('booking.phone')}</dt><dd><a href={telHref}>{company.phone}</a>{card && <small>{card.phone}</small>}</dd></div>
+        </dl>
+      </div>
+      {photo?.src && (
+        <div class="m-photo mbook__photo"><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /></div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .mbook {
+    position: relative;
+    margin-top: clamp(3rem, 2rem + 3vw, 6rem);
+    padding: clamp(3.5rem, 2.5rem + 3vw, 6rem) 0 clamp(4rem, 3rem + 3vw, 6rem);
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+  }
+  .mbook__edge { color: var(--color-brand-primary); }
+  .mbook__grid { display: grid; gap: 3rem; }
+  .mbook__copy { display: grid; gap: 1.5rem; align-content: start; padding-right: var(--m-edge); }
+  .mbook__title { color: var(--color-on-primary); }
+  .mbook__title .m-serif { color: color-mix(in oklab, var(--color-on-primary) 80%, var(--color-brand-accent)); }
+  .mbook__lead { color: color-mix(in oklab, var(--color-on-primary) 78%, transparent); }
+  .mbook__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .mbook__contact { font-weight: 600; text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in oklab, var(--color-on-primary) 40%, transparent); transition: text-decoration-color 0.3s var(--m-ease); }
+  .mbook__contact:hover { text-decoration-color: var(--color-brand-accent); }
+  .mbook__facts { display: grid; gap: 1.25rem; margin: 1rem 0 0; padding-top: 1.75rem; border-top: 1px solid color-mix(in oklab, var(--color-on-primary) 18%, transparent); }
+  .mbook__facts div { display: grid; gap: 0.25rem; align-content: start; }
+  .mbook__facts dt { font-size: 0.8125rem; color: color-mix(in oklab, var(--color-on-primary) 60%, transparent); }
+  .mbook__facts dd { margin: 0; line-height: 1.5; }
+  .mbook__facts small { display: block; margin-top: 0.125rem; font-size: 0.8125rem; color: color-mix(in oklab, var(--color-on-primary) 62%, transparent); }
+  .mbook__photo { min-height: 20rem; border-radius: clamp(2rem, 1rem + 3vw, 5rem) 0 0 clamp(2rem, 1rem + 3vw, 5rem); }
+
+  @media (min-width: 64rem) {
+    .mbook__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(2rem, 1rem + 3vw, 5rem); align-items: stretch; }
+    .mbook__copy { padding-right: 0; }
+    .mbook__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+    .mbook__photo { min-height: 34rem; }
+  }
+</style>

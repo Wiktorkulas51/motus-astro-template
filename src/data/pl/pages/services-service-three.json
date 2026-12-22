@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Fizjoterapia uroginekologiczna i wizyty domowe.",
+    "description": "Dwie formy uwzględnienia indywidualnych potrzeb: dyskretna konsultacja uroginekologiczna, również po porodzie, lub wizyta w domu, gdy dojazd jest trudny. Usługa uwzględnia Twoje decyzje i nie obiecuje efektu klinicznego."
+  },
+  "label": "Uroginekologia i wizyty domowe",
+  "heroImage": {
+    "alt": "Dyskretna konsultacja fizjoterapeutki z ubraną kobietą",
+    "note": "Prywatność, zgoda i spokojna organizacja",
+    "src": "/images/motus/motus-pelvic-health.webp"
+  },
+  "tagline": "Uroginekologia i wizyty domowe",
+  "title": "Fizjoterapia uroginekologiczna i wizyty domowe.",
+  "lead": "Dyskretna konsultacja uroginekologiczna, również po porodzie, lub wizyta w domu, gdy dojazd jest trudny. Rozmawiamy o Twoich priorytetach, wyjaśniamy proponowany zakres i wspólnie ustalamy kwestie organizacyjne.",
+  "sections": [
+    {
+      "heading": "Jak wygląda konsultacja uroginekologiczna?",
+      "body": "Zaczynamy od dyskretnej rozmowy o sprawach, które chcesz omówić. Fizjoterapeuta wyjaśnia proponowaną ocenę i pyta o zgodę. Sam zapis nie oznacza zgody na badanie intymne. Zakres omawiamy osobno, a Ty możesz odmówić lub przerwać."
+    },
+    {
+      "heading": "Jak ustalamy wizytę domową?",
+      "body": "Gdy dojazd jest trudny, rozmawiamy o możliwości spotkania w domu. Przed wizytą ustalamy obszar dojazdu, koszt, potrzebne miejsce i obecność bliskiej osoby. Dostępność oraz zakres spotkania potwierdzamy indywidualnie."
+    },
+    {
+      "heading": "Cennik i czas wizyty",
+      "body": "Fizjoterapia uroginekologiczna: 220 zł / 50 min. Wizyta domowa: 280 zł / 60 min. Obszar i ewentualny koszt dojazdu ustalamy indywidualnie. Czas i liczba spotkań zależą od oceny."
+    },
+    {
+      "heading": "Czy bliska osoba może być przy rozmowie?",
+      "body": "Powiedz, jeśli chcesz, aby ktoś bliski był przy rozmowie. Przed wizytą omawiamy Twoje oczekiwania, prywatność i kwestie organizacyjne. Rolę osoby towarzyszącej ustalamy z Tobą, zamiast przyjmować ją z góry."
+    },
+    {
+      "heading": "Kto prowadzi wizytę?",
+      "body": "Marta Wiśniewska zajmuje się konsultacjami uroginekologicznymi, a Piotr Zieliński wizytami domowymi. Ich podejście opisaliśmy w O nas."
+    }
+  ],
+  "cta": {
+    "label": "Umów wizytę",
+    "href": "/contact/#contact-form"
+  }
+}

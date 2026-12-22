@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Pelvic health physiotherapy and home visits.",
+    "description": "Two ways to make room for individual needs: a private pelvic health consultation, including after childbirth, or a visit arranged at home when travel is difficult. The service respects your choices and does not promise a clinical result."
+  },
+  "label": "Pelvic health and home visits",
+  "heroImage": {
+    "alt": "Private consultation between a female physiotherapist and a fully clothed woman",
+    "note": "Privacy, consent and practical arrangements",
+    "src": "/images/motus/motus-pelvic-health.webp"
+  },
+  "tagline": "Pelvic health and home visits",
+  "title": "Pelvic health physiotherapy and home visits.",
+  "lead": "A private pelvic health consultation, including after childbirth, or a home visit when travel is difficult. We discuss your priorities, explain the proposed scope and agree on practical arrangements with you.",
+  "sections": [
+    {
+      "heading": "What happens at a pelvic health consultation?",
+      "body": "We start with a private conversation about what you want to discuss. The physiotherapist explains any proposed assessment and asks for your agreement. Booking alone is not consent to an intimate examination. We discuss the scope separately, and you can decline or stop."
+    },
+    {
+      "heading": "How are home visits arranged?",
+      "body": "When travel is difficult, we discuss whether a home visit is an option. We agree on the area, travel cost, space needed and the presence of a relative before the appointment. Availability and the scope of the visit require individual confirmation."
+    },
+    {
+      "heading": "Prices and appointment length",
+      "body": "Pelvic health physiotherapy: PLN 220 / 50 min. Home visit: PLN 280 / 60 min. The travel area and any travel charge are agreed individually. The duration and number of appointments depend on the assessment."
+    },
+    {
+      "heading": "Can a relative join the conversation?",
+      "body": "Tell us if you would like someone close to you to join the conversation. We discuss your wishes, privacy and practical arrangements before the appointment. We agree on the person's role with you rather than assume it."
+    },
+    {
+      "heading": "Who provides the service?",
+      "body": "Marta Wiśniewska focuses on pelvic health consultations, and Piotr Zieliński on home visits. You can read about their approach on About us."
+    }
+  ],
+  "cta": {
+    "label": "Book a visit",
+    "href": "/contact/#contact-form"
+  }
+}

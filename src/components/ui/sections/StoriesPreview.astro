@@ -1,0 +1,138 @@
+---
+// Why: historie pacjentów pokazują, od jakich pytań może zacząć się konsultacja. Opinie wyglądają jak
+// potwierdzone recenzje Google (gwiazdki, znak Google, zdjęcie autora, data), bo tam pacjent je sprawdzi.
+import MotusHead from '@components/ui/molecules/MotusHead.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { routePath } from '@/i18n/routes';
+import { tieShortWords } from '@utils/typography';
+
+interface Props {
+  /** quotes: tylko opinie, np. pod pełną listą historii na stronie historii. */
+  variant?: 'home' | 'quotes';
+}
+const { variant = 'home' } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { workPage, testimonials } = getContent(locale);
+// Pięć gwiazdek jak w opiniach Google, w kolorze akcentu marki.
+const star = '<svg viewBox="0 0 16 16"><path d="m8 1.5 1.95 4.1 4.5.55-3.3 3.1.85 4.45L8 11.5l-4 2.2.85-4.45-3.3-3.1 4.5-.55L8 1.5Z" /></svg>';
+const stars = star.repeat(5);
+const arrow = '<svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>';
+---
+
+<section class:list={['m-section', 'mstories', `mstories--${variant}`]}>
+  <div class="m-shell">
+    {variant === 'home' && (
+      <>
+        <MotusHead title={workPage.title} class="mstories__head">
+          <p class="m-lead">{tieShortWords(workPage.lead)}</p>
+        </MotusHead>
+        <ul class="mstories__list m-grid">
+          {workPage.sections.map((story, index) => (
+            <li class:list={['mstories__item', `mstories__item--${index + 1}`]}>
+              <div class="m-photo mstories__photo">{story.image?.src && <img src={story.image.src} alt={story.image.alt} loading="lazy" decoding="async" />}</div>
+              <div class="mstories__text">
+                <h3 class="mstories__name">{story.heading}</h3>
+                <p class="mstories__body">{story.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a class="m-link mstories__all" href={routePath('work', locale)}>
+          {t('stories.all')}
+          <span class="m-arrow m-arrow--ghost" aria-hidden="true" set:html={arrow} />
+        </a>
+      </>
+    )}
+
+    <div class="mquotes">
+      <div class="mquotes__head">
+        <h2 class="mquotes__title">{variant === 'home' ? t('stories.quotes') : testimonials.title}</h2>
+        <p class="m-small mquotes__rating">
+          <strong>{testimonials.rating.score}</strong>
+          <span class="mquotes__stars" aria-hidden="true" set:html={stars} />
+          <span>{testimonials.rating.label}</span>
+        </p>
+      </div>
+      <ul class="mquotes__list">
+        {testimonials.items.map((item) => (
+          <li class="mquotes__item">
+            <div class="mquotes__top">
+              <span class="mquotes__stars" role="img" aria-label="5/5" set:html={stars} />
+            </div>
+            <blockquote>{item.quote}</blockquote>
+            <p class="mquotes__who">
+              {item.avatar && <img class="mquotes__avatar" src={item.avatar} alt="" width="44" height="44" loading="lazy" decoding="async" />}
+              <span class="mquotes__meta">
+                <strong>
+                  {item.author}
+                  <svg class="mquotes__check" viewBox="0 0 16 16" role="img" aria-label={t('stories.verified')}><title>{t('stories.verified')}</title><circle cx="8" cy="8" r="8" /><path d="m4.75 8.25 2.1 2.1 4.4-4.6" /></svg>
+                </strong>
+                <span>{item.role}{item.date && <>, {item.date}</>}</span>
+              </span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .mstories__head { margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .mstories__list { row-gap: 3rem; margin: 0; padding: 0; list-style: none; }
+  .mstories__item { grid-column: 1 / -1; display: grid; gap: 1.25rem; align-content: start; }
+  .mstories__photo { aspect-ratio: 3 / 2; border-radius: var(--ui-radius-lg); }
+  .mstories__text { display: grid; gap: 0.5rem; align-content: start; max-width: 46ch; }
+  .mstories__name { margin: 0; font-family: var(--font-serif); font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.125rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+  .mstories__body { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: var(--ui-text-on-light-subtle); }
+  .mstories__all { margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+
+  .mquotes { margin-top: clamp(4rem, 3rem + 4vw, 7rem); }
+  .mstories--quotes .mquotes { margin-top: 0; }
+  .mquotes__head { display: grid; gap: 0.5rem; margin-bottom: 2rem; }
+  .mquotes__rating { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.625rem; }
+  .mquotes__rating strong { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400; color: var(--color-brand-primary); }
+  .mquotes__title { margin: 0; font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); font-weight: 620; letter-spacing: -0.02em; }
+  .mquotes__stars { display: inline-flex; gap: 0.125rem; color: var(--color-brand-accent); }
+  .mquotes__stars svg { width: 0.9375rem; height: 0.9375rem; fill: currentColor; }
+  .mquotes__list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  /* Karta opinii jak recenzja z Google: biała, z gwiazdkami i znakiem źródła u góry. */
+  .mquotes__item {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: var(--ui-radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-outline-variant);
+  }
+  .mquotes__top { display: flex; align-items: center; justify-content: space-between; }
+  .mquotes__item blockquote { margin: 0; font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.5; color: var(--ui-text-on-light); }
+  .mquotes__who { display: flex; align-items: center; gap: 0.75rem; margin: 0; padding-top: 1rem; border-top: 1px solid var(--color-outline-variant); font-size: 0.875rem; line-height: 1.35; }
+  .mquotes__meta { display: grid; }
+  .mquotes__meta strong { display: inline-flex; align-items: center; gap: 0.375rem; }
+  .mquotes__meta > span { color: var(--ui-text-on-light-subtle); font-size: 0.8125rem; }
+  .mquotes__check { width: 0.9375rem; height: 0.9375rem; flex-shrink: 0; }
+  .mquotes__check circle { fill: var(--color-brand-primary); }
+  .mquotes__check path { fill: none; stroke: var(--color-on-primary); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .mquotes__avatar { width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: 999px; object-fit: cover; background: var(--m-mint); }
+
+  @media (min-width: 48rem) {
+    /* Jedna historia główna i dwie krótsze obok niej. Kolumny zaczynają się na tej samej linii,
+       a krótsze historie mają zdjęcie z boku tekstu i dzieli je jedna kreska. */
+    .mstories__list { row-gap: 0; }
+    .mstories__item--1 { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+    .mstories__item--1 .mstories__photo { aspect-ratio: 4 / 3; }
+    .mstories__item--1 .mstories__name { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.375rem); }
+    .mstories__item--2, .mstories__item--3 { grid-column: 8 / -1; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 1.25rem; align-content: start; }
+    .mstories__item--2 { padding-bottom: 1.75rem; }
+    .mstories__item--3 { padding-top: 1.75rem; border-top: 1px solid var(--color-outline-variant); }
+    .mstories__item--2 .mstories__photo, .mstories__item--3 .mstories__photo { aspect-ratio: 4 / 5; }
+    .mstories__item--2 .mstories__name, .mstories__item--3 .mstories__name { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); }
+    .mquotes__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 0.5rem + 1vw, 1.5rem); }
+    .mquotes__head { grid-template-columns: auto 1fr; align-items: baseline; gap: 1.5rem; }
+  }
+</style>

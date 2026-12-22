@@ -1,0 +1,59 @@
+{
+  "seo": {
+    "title": "Your questions have a place here.",
+    "description": "Ask about the first visit, cost or travel. Find answers to common questions below."
+  },
+  "label": "Contact and FAQ",
+  "heroImage": {
+    "alt": "Bright physiotherapy room with a treatment table and window",
+    "src": "/images/motus/motus-clinic.webp"
+  },
+  "tagline": "Contact and FAQ",
+  "title": "Your questions have a place here.",
+  "lead": "Ask about the first visit, cost or travel. Find answers to common questions below.",
+  "sections": [
+    {
+      "heading": "How do I book online?",
+      "body": "The fastest way is the form on this page. We will call back within one working day and suggest a time."
+    },
+    {
+      "heading": "How much does a visit cost?",
+      "body": "Manual therapy and rehabilitation: PLN 200 / 50 min. Sport and pelvic health: PLN 220 / 50 min. Massage: PLN 160 / 40 min. Home visit: PLN 280 / 60 min. Duration, travel charges and final cost are agreed individually."
+    },
+    {
+      "heading": "How many appointments will I need?",
+      "body": "We discuss the assessment, your goals and whether further visits are appropriate. The plan can change as we review it together. We cannot promise a set number of visits up front, but you always know the plan and its cost."
+    },
+    {
+      "heading": "Will physiotherapy help in my situation?",
+      "body": "We start with a conversation and assessment to discuss whether physiotherapy fits your needs, what its limits are and whether another professional should be involved."
+    },
+    {
+      "heading": "Who will see me?",
+      "body": "You can read about the team and its areas of work on About us before choosing a visit. There you can check who handles your concern."
+    },
+    {
+      "heading": "How do I get there and where can I park?",
+      "body": "The practice is at ul. Ogrodowa 7 in Poznań. Entrance from the courtyard, ground floor, no steps. Parking and public transport details are sent before your visit so you arrive on time."
+    },
+    {
+      "heading": "Can I arrange a home visit?",
+      "body": "Home visits are intended for people who find travel difficult and their families. The area, scope, space needed, travel cost and time are agreed individually during a conversation."
+    },
+    {
+      "heading": "What should I send before the appointment?",
+      "body": "In the form, write the type of visit and your preferred time. Do not enter treatment details or medical records. We will discuss them during the visit."
+    },
+    {
+      "heading": "How can I change or cancel an appointment?",
+      "body": "Please tell us by phone or e-mail as early as possible if you need to change or cancel a visit. We explain any cancellation charges when you book."
+    }
+  ],
+  "contactCard": {
+    "title": "Contact details",
+    "phone": "We answer during opening hours.",
+    "email": "We reply within one working day.",
+    "hours": "On Saturdays we see patients by appointment only.",
+    "address": "Entrance from the courtyard, ground floor, step-free."
+  }
+}

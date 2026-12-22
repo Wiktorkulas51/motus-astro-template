@@ -1,0 +1,66 @@
+{
+  "submitLabel": "Send your question",
+  "submittingLabel": "Processing...",
+  "loadingTitle": "Processing the form",
+  "loadingMessage": "Please wait for the form status.",
+  "successTitle": "Message submitted",
+  "errorTitle": "Unable to submit the message",
+  "resetLabel": "Send another question",
+  "retryLabel": "Try again",
+  "successMessage": "Thank you for your message. We will call back within one working day and suggest a visit time.",
+  "errorMessage": "The message could not be submitted. Please try again in a moment or call the practice.",
+  "networkError": "Connection error. Check your internet connection and try again.",
+  "privacyNote": "We use your details only to contact you about a visit.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Ask about the first visit",
+  "intro": "Tell us what brings you in and when you can come. We will call back within one working day and suggest a time. Please leave out medical details. We will go through them at the visit.",
+  "endpoint": "",
+  "demoMessage": "This form does not send messages yet. Call or email us and we will arrange a time.",
+  "validation": {
+    "required": "Fill in this field.",
+    "email": "Enter a valid e-mail address.",
+    "invalid": "Check the value in this field."
+  },
+  "serviceField": {
+    "name": "service",
+    "label": "Area of interest",
+    "placeholder": "Choose a service",
+    "otherOption": "I need help choosing"
+  },
+  "rodoConsent": "By sending the form, you confirm you have read our",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Anna Smith",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": false,
+      "placeholder": "e.g. 600 123 456",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": "anna@mail.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "E.g. knee pain after running, I prefer visits after 4 p.m.",
+      "rows": 5
+    }
+  ]
+}

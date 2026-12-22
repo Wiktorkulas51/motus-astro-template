@@ -1,0 +1,83 @@
+{
+  "title": "Support that fits your everyday life.",
+  "description": "Six areas of physiotherapy, one place for your questions. We discuss the scope and next step with you. Visit length and the number of sessions are agreed individually.",
+  "link": {
+    "label": "Services and prices",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Manual therapy",
+      "description": "A consultation and individually selected hands-on work.",
+      "href": "/services/manual-therapy-and-massage/",
+      "image": {
+        "alt": "Female physiotherapist assessing the shoulder movement of a seated man in a T-shirt",
+        "placeholder": "A calm, agreed physiotherapy session.",
+        "src": "/images/motus/motus-manual.webp"
+      },
+      "price": "PLN 200",
+      "duration": "50 min"
+    },
+    {
+      "title": "Rehabilitation after injury or surgery",
+      "description": "A plan that considers your recovery stage and existing medical recommendations.",
+      "href": "/services/rehabilitation-and-sport/",
+      "image": {
+        "alt": "Male physiotherapist supporting a woman during a balance exercise beside rehabilitation rails",
+        "placeholder": "A calm, agreed physiotherapy session.",
+        "src": "/images/motus/motus-rehabilitation.webp"
+      },
+      "price": "PLN 200",
+      "duration": "50 min"
+    },
+    {
+      "title": "Sports physiotherapy",
+      "description": "For amateur athletes discussing movement, training demands and a gradual return.",
+      "href": "/services/rehabilitation-and-sport/",
+      "image": {
+        "alt": "Female physiotherapist assessing the ankle of a seated woman runner with her foot on a step",
+        "placeholder": "A calm, agreed physiotherapy session.",
+        "src": "/images/motus/motus-sport.webp"
+      },
+      "price": "PLN 220",
+      "duration": "50 min"
+    },
+    {
+      "title": "Pelvic health physiotherapy",
+      "description": "A private conversation and an assessment agreed with you, including after childbirth.",
+      "href": "/services/pelvic-health-and-home-visits/",
+      "image": {
+        "alt": "Private consultation between a female physiotherapist and a fully clothed woman",
+        "placeholder": "A calm, agreed physiotherapy session.",
+        "src": "/images/motus/motus-pelvic-health.webp"
+      },
+      "price": "PLN 220",
+      "duration": "50 min"
+    },
+    {
+      "title": "Massage",
+      "description": "The area and type of massage are discussed before the session.",
+      "href": "/services/manual-therapy-and-massage/",
+      "image": {
+        "alt": "Female physiotherapist massaging the shoulder and upper arm of a seated patient through a T-shirt",
+        "placeholder": "A calm, agreed physiotherapy session.",
+        "src": "/images/motus/motus-massage.webp"
+      },
+      "price": "PLN 160",
+      "duration": "40 min"
+    },
+    {
+      "title": "Home visits",
+      "description": "For people who find travel difficult and their families. Travel costs are agreed individually.",
+      "href": "/services/pelvic-health-and-home-visits/",
+      "image": {
+        "alt": "Female physiotherapist talking with an older woman and her adult daughter in a home",
+        "placeholder": "A calm, agreed physiotherapy session.",
+        "src": "/images/motus/motus-home-visits.webp"
+      },
+      "price": "PLN 280",
+      "duration": "60 min"
+    }
+  ],
+  "priceNote": "Prices per visit."
+}

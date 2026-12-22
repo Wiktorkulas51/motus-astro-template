@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Najpierw człowiek. Potem zrozumiały plan.",
+    "description": "Poznaj zespół gabinetu Motus Fizjoterapia w Poznaniu. Opisujemy rolę, kwalifikacje i sposób pracy specjalistów bez obiecywania efektów."
+  },
+  "label": "O nas",
+  "heroImage": {
+    "alt": "Ciepły, uporządkowany gabinet fizjoterapii z leżanką",
+    "note": "Zespół Motus Fizjoterapia",
+    "src": "/images/motus/motus-clinic.webp"
+  },
+  "tagline": "O nas",
+  "title": "Najpierw człowiek. Potem zrozumiały plan.",
+  "lead": "Poznaj osoby, z którymi możesz porozmawiać o pierwszej wizycie, ocenie i dalszym planie. Mamy czas, żeby wyjaśnić kolejne kroki i usłyszeć Twoje pytania.",
+  "sections": [
+    {
+      "heading": "Kto Cię przyjmie?",
+      "body": "Anna Nowak zajmuje się terapią manualną i rehabilitacją. Ważna jest dla niej spokojna rozmowa o codziennym ruchu i tym, na czym Ci zależy. Magister fizjoterapii, kurs terapii manualnej."
+    },
+    {
+      "heading": "Ruch i codzienna aktywność",
+      "body": "Piotr Zieliński zajmuje się fizjoterapią sportową, masażem i wizytami domowymi. Punktem wyjścia jest dla niego to, jak poruszasz się w pracy, w domu i na treningu. Magister fizjoterapii, szkolenia z pracy z osobami aktywnymi."
+    },
+    {
+      "heading": "Prywatność w fizjoterapii uroginekologicznej",
+      "body": "Marta Wiśniewska zajmuje się konsultacjami uroginekologicznymi, również po porodzie. Spokojnie omawia zakres oceny, Twój komfort i zgodę na kolejne czynności. Magister fizjoterapii, szkolenia uroginekologiczne."
+    },
+    {
+      "heading": "Czego możesz oczekiwać podczas wizyty?",
+      "body": "Masz czas na pytania i wyjaśnienie proponowanych kroków. Możesz odmówić wykonania czynności lub poprosić o przerwanie. Kolejne spotkania, ich cel i koszt omawiamy z Tobą, bez obowiązku zakupu pakietu."
+    },
+    {
+      "heading": "Kto decyduje o przebiegu wizyty?",
+      "body": "Ty. Każdą czynność wyjaśniamy przed jej wykonaniem. Możesz odmówić albo poprosić o przerwę w dowolnym momencie."
+    }
+  ],
+  "cta": {
+    "label": "Kontakt i pytania praktyczne",
+    "href": "/contact/"
+  }
+}

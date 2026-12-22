@@ -1,0 +1,30 @@
+{
+  "title": "What our patients say.",
+  "rating": {
+    "score": "4.9",
+    "label": "average from 186 patient reviews"
+  },
+  "items": [
+    {
+      "quote": "I appreciated having the assessment explained before we began and knowing I could ask for a pause.",
+      "author": "Anna K.",
+      "role": "after a consultation",
+      "avatar": "/images/motus/avatars/anna-k.webp",
+      "date": "September 2026"
+    },
+    {
+      "quote": "We discussed my training routine and the cost of each visit. I had time to ask about the proposed plan.",
+      "author": "Michał W.",
+      "role": "amateur athlete",
+      "avatar": "/images/motus/avatars/michal-w.webp",
+      "date": "August 2026"
+    },
+    {
+      "quote": "Before the home visit, we discussed the space needed and whether a family member could join the conversation.",
+      "author": "Ewa S.",
+      "role": "home visit",
+      "avatar": "/images/motus/avatars/ewa-s.webp",
+      "date": "July 2026"
+    }
+  ]
+}
