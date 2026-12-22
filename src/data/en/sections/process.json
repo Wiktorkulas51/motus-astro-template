@@ -1,33 +1,47 @@
 {
-  "title": "First, we take time to understand.",
-  "description": "A first visit includes time for a conversation, an assessment and a discussion of possible next steps. We explain the scope and ask for your agreement before any examination or therapy.",
+  "title": "Your first visit takes 50 minutes",
+  "description": "Wear something comfortable. If you have test results or a hospital discharge letter, bring them with you.",
   "steps": [
     {
-      "title": "Tell us what matters",
-      "description": "We ask about your daily activities, your goals and any relevant medical recommendations. You have room to ask questions.",
+      "title": "Conversation",
+      "minutes": 15,
+      "description": "You tell us what you can't do and since when. We ask about work, sleep, medication and past injuries.",
       "image": {
-        "alt": "Physiotherapist taking notes while talking with a patient in the clinic",
-        "placeholder": "A calm first conversation in the clinic.",
-        "src": "/images/motus/motus-pelvic-health.webp"
+        "alt": "Patient showing her shoulder while the physiotherapist listens with a notebook",
+        "placeholder": "Patient showing her shoulder while the physiotherapist listens with a notebook.",
+        "src": "/images/motus/motus-visit-talk.webp"
       }
     },
     {
-      "title": "Discuss the assessment",
-      "description": "The physiotherapist explains the proposed assessment and its purpose. You decide what you agree to and can pause the visit.",
+      "title": "Movement check",
+      "minutes": 20,
+      "description": "We check how far you can reach and what stops you. We explain each step and why. You can stop at any moment.",
       "image": {
-        "alt": "Physiotherapist explaining an ankle assessment to a seated patient",
-        "placeholder": "Ankle assessment at a calm pace.",
-        "src": "/images/motus/motus-sport.webp"
+        "alt": "Physiotherapist supporting the elbow of a patient raising her arm at the wall bars",
+        "placeholder": "Physiotherapist supporting the elbow of a patient raising her arm at the wall bars.",
+        "src": "/images/motus/motus-visit-move.webp"
       }
     },
     {
-      "title": "Agree on the next step",
-      "description": "We discuss options, expected costs and whether further visits are appropriate. We review the plan together at every visit.",
+      "title": "Plan",
+      "minutes": 15,
+      "description": "You learn your first exercises for home. We agree on a goal, the cost and whether another visit makes sense.",
       "image": {
-        "alt": "Physiotherapist starting agreed shoulder work with a seated patient",
-        "placeholder": "Hands-on work agreed with the patient.",
-        "src": "/images/motus/motus-massage.webp"
+        "alt": "Patient exercising at the wall bars while the physiotherapist points to a rung",
+        "placeholder": "Patient exercising at the wall bars while the physiotherapist points to a rung.",
+        "src": "/images/motus/motus-visit-plan.webp"
       }
     }
-  ]
+  ],
+  "urgent": {
+    "title": "When to call an ambulance, not us",
+    "text": "A traffic accident, a fall from a height, a leg injury that stops you from walking, or a sudden change for the worse. If you are not sure, ask a doctor first.",
+    "label": "Call 112",
+    "href": "tel:112",
+    "source": {
+      "label": "Based on: pacjent.gov.pl",
+      "href": "https://pacjent.gov.pl/aktualnosc/kiedy-wezwac-karetke"
+    }
+  },
+  "interval": "Minutes {from} to {to}"
 }

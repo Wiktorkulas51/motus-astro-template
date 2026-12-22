@@ -1,37 +1,36 @@
 {
   "seo": {
-    "title": "Rehabilitation and sports physiotherapy.",
-    "description": "For people after injury or surgery and amateur athletes considering a return to activity. The plan takes account of the recovery stage, your goals and relevant medical recommendations, without promising a fixed recovery date."
+    "title": "Rehabilitation and sports physiotherapy in Poznań | Motus",
+    "description": "Rehabilitation after injury or surgery PLN 200, sports physiotherapy PLN 220. A visit takes 50 minutes."
   },
   "label": "Rehabilitation and sport",
   "heroImage": {
-    "alt": "Male physiotherapist supporting a woman during a balance exercise beside rehabilitation rails",
-    "note": "Your everyday activities matter",
-    "src": "/images/motus/motus-rehabilitation.webp"
+    "alt": "Physiotherapist watching the knee of a runner standing on one leg",
+    "src": "/images/motus/motus-service-sport.webp"
   },
   "tagline": "Rehabilitation and sport",
-  "title": "Rehabilitation and sports physiotherapy.",
-  "lead": "After an injury or operation, or when considering a return to amateur sport, you may have questions about everyday movement. We discuss your stage of recovery, goals and relevant medical recommendations, then agree on the next step.",
+  "title": "Rehabilitation and sport",
+  "lead": "After a fracture, a sprain or surgery, and when training hurts. You return in stages and know what marks the next one.",
   "sections": [
     {
-      "heading": "After injury or surgery",
-      "body": "We talk about your treatment so far, current limitations and recommendations from the treating team. An assessment helps us discuss an appropriate starting point. You have time to ask about the proposed plan and how it relates to everyday activities."
+      "heading": "When can I start after surgery?",
+      "body": "When your doctor allows it. Bring your discharge letter and recommendations, because the plan starts there."
     },
     {
-      "heading": "For amateur athletes",
-      "body": "Your sport, training routine and everyday activities give us context for the discussion. We agree on possible next steps individually and review them over time. A return to training depends on your situation; a set number of appointments does not guarantee it."
+      "heading": "Do I have to stop training?",
+      "body": "Not always. We check which movements cause trouble and agree on what you can do in the meantime."
     },
     {
-      "heading": "Prices and appointment length",
-      "body": "Rehabilitation: PLN 200 / 50 min. Sports physiotherapy: PLN 220 / 50 min. We agree on duration, frequency and the total number of sessions individually, without a mandatory package."
+      "heading": "What are the exercises like?",
+      "body": "Most are done at the wall bars, with a band and on a step. For home you get a few that fit into your day."
     },
     {
-      "heading": "What should I ask before a visit?",
-      "body": "Ask which documents are relevant, how much time to allow and whether the appointment suits your stage of recovery. We discuss these practical details before the visit. Do not send medical records or your health history through the form."
+      "heading": "When will I return to sport?",
+      "body": "We don't promise a date. We agree on specific trials, such as a single-leg squat, and use them to decide on the next step."
     },
     {
-      "heading": "Who provides the service?",
-      "body": "Anna Nowak focuses on rehabilitation, and Piotr Zieliński on sports physiotherapy. You can read about their approach on About us."
+      "heading": "Who runs these visits?",
+      "body": "Anna Nowak runs rehabilitation and Piotr Zieliński runs sports physiotherapy."
     }
   ],
   "cta": {

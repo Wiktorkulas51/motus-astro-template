@@ -50,6 +50,11 @@
   --color-brand-dark: var(--color-brand-dark);
   --color-brand-light: var(--color-brand-light);
   --color-brand-cream: var(--color-brand-cream);
+  --color-wall: var(--color-wall);
+  --color-tape: var(--color-tape);
+  --color-floor: var(--color-floor);
+  --color-beech: var(--color-beech);
+  --color-beech-pale: var(--color-beech-pale);
   --spacing-base: var(--spacing-base);
   --spacing-xs: var(--spacing-xs);
   --spacing-sm: var(--spacing-sm);

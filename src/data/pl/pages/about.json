@@ -1,37 +1,36 @@
 {
   "seo": {
-    "title": "Najpierw człowiek. Potem zrozumiały plan.",
-    "description": "Poznaj zespół gabinetu Motus Fizjoterapia w Poznaniu. Opisujemy rolę, kwalifikacje i sposób pracy specjalistów bez obiecywania efektów."
+    "title": "Motus: zespół fizjoterapeutów w Poznaniu",
+    "description": "Anna, Piotr i Marta. Sprawdź, kto prowadzi terapię manualną, sport, uroginekologię i wizyty domowe w Motus."
   },
   "label": "O nas",
   "heroImage": {
-    "alt": "Ciepły, uporządkowany gabinet fizjoterapii z leżanką",
-    "note": "Zespół Motus Fizjoterapia",
-    "src": "/images/motus/motus-clinic.webp"
+    "alt": "Sala Motus z drabinkami, ławką i parkietem",
+    "src": "/images/motus/motus-hall.webp"
   },
   "tagline": "O nas",
-  "title": "Najpierw człowiek. Potem zrozumiały plan.",
-  "lead": "Poznaj osoby, z którymi możesz porozmawiać o pierwszej wizycie, ocenie i dalszym planie. Mamy czas, żeby wyjaśnić kolejne kroki i usłyszeć Twoje pytania.",
+  "title": "Trzy osoby, jedna sala",
+  "lead": "Zobacz, kto Cię przyjmie i czym się zajmuje. Przy zapisie możesz poprosić o konkretną osobę.",
   "sections": [
     {
-      "heading": "Kto Cię przyjmie?",
-      "body": "Anna Nowak zajmuje się terapią manualną i rehabilitacją. Ważna jest dla niej spokojna rozmowa o codziennym ruchu i tym, na czym Ci zależy. Magister fizjoterapii, kurs terapii manualnej."
+      "heading": "Nie wiesz, do kogo się zapisać?",
+      "body": "Napisz, czego nie możesz zrobić. Osobę dobierzemy my, a Ty potwierdzisz ją przy umawianiu terminu."
     },
     {
-      "heading": "Ruch i codzienna aktywność",
-      "body": "Piotr Zieliński zajmuje się fizjoterapią sportową, masażem i wizytami domowymi. Punktem wyjścia jest dla niego to, jak poruszasz się w pracy, w domu i na treningu. Magister fizjoterapii, szkolenia z pracy z osobami aktywnymi."
+      "heading": "Kto decyduje, co robimy?",
+      "body": "Ty. Przed każdą czynnością mówimy, co i po co chcemy zrobić. Możesz odmówić albo przerwać w dowolnej chwili."
     },
     {
-      "heading": "Prywatność w fizjoterapii uroginekologicznej",
-      "body": "Marta Wiśniewska zajmuje się konsultacjami uroginekologicznymi, również po porodzie. Spokojnie omawia zakres oceny, Twój komfort i zgodę na kolejne czynności. Magister fizjoterapii, szkolenia uroginekologiczne."
+      "heading": "Czy muszę się rozebrać?",
+      "body": "Najczęściej wystarczy koszulka i krótkie spodenki. Jeśli trzeba odsłonić więcej, najpierw zapytamy."
     },
     {
-      "heading": "Czego możesz oczekiwać podczas wizyty?",
-      "body": "Masz czas na pytania i wyjaśnienie proponowanych kroków. Możesz odmówić wykonania czynności lub poprosić o przerwanie. Kolejne spotkania, ich cel i koszt omawiamy z Tobą, bez obowiązku zakupu pakietu."
+      "heading": "Czy ktoś może ze mną wejść?",
+      "body": "Tak. Bliska osoba może być z Tobą przez całą wizytę. Powiedz nam o tym przy zapisie."
     },
     {
-      "heading": "Kto decyduje o przebiegu wizyty?",
-      "body": "Ty. Każdą czynność wyjaśniamy przed jej wykonaniem. Możesz odmówić albo poprosić o przerwę w dowolnym momencie."
+      "heading": "Czy muszę kupić pakiet?",
+      "body": "Nie. Płacisz za jedną wizytę. O kolejnej decydujesz po tym, jak omówimy badanie."
     }
   ],
   "cta": {

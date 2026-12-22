@@ -1,37 +1,36 @@
 {
   "seo": {
-    "title": "Terapia manualna i masaż.",
-    "description": "Dla osób, które chcą porozmawiać o dyskomforcie pleców, sztywności lub codziennym ruchu. Zaczynamy od rozmowy i oceny, a potem omawiamy miejsce terapii manualnej lub masażu w planie. To nie jest porada medyczna."
+    "title": "Terapia manualna i masaż w Poznaniu | Motus",
+    "description": "Terapia manualna 200 zł za 50 minut, masaż 160 zł za 40 minut. Najpierw badanie, potem praca rękami."
   },
   "label": "Terapia manualna i masaż",
   "heroImage": {
-    "alt": "Fizjoterapeutka ocenia ruch barku siedzącego mężczyzny w koszulce",
-    "note": "Najpierw ocena, potem uzgodniony plan",
-    "src": "/images/motus/motus-manual.webp"
+    "alt": "Fizjoterapeutka sprawdza ruch barku siedzącego mężczyzny przy drabinkach",
+    "src": "/images/motus/motus-service-manual.webp"
   },
   "tagline": "Terapia manualna i masaż",
-  "title": "Terapia manualna i masaż.",
-  "lead": "Dyskomfort pleców, sztywność lub pytania o codzienny ruch? Zaczynamy od rozmowy i oceny Twojej sytuacji. Potem omawiamy, czy terapia manualna lub masaż pasują do Twoich potrzeb. Przed rozpoczęciem znasz proponowany zakres.",
+  "title": "Terapia manualna i masaż",
+  "lead": "Gdy coś boli, ciągnie albo jest sztywne. Najpierw badanie, potem praca rękami tam, gdzie to ma sens.",
   "sections": [
     {
-      "heading": "Na czym polega terapia manualna?",
-      "body": "Po rozmowie o potrzebach omawiamy ocenę i indywidualnie dobraną pracę manualną. Fizjoterapeuta wyjaśnia proponowane postępowanie, jego ograniczenia i możliwości. Możesz zadawać pytania i decydować, na co się zgadzasz."
+      "heading": "Czym różni się terapia manualna od masażu?",
+      "body": "Terapia manualna zaczyna się od badania i pracuje na stawach, mięśniach i nerwach. Masaż to praca na mięśniach w miejscu, które wskażesz."
     },
     {
-      "heading": "Jak wygląda masaż?",
-      "body": "Przed rozpoczęciem omawiamy obszar pracy, siłę nacisku i prywatność, a także powody, by zmienić proponowany masaż lub z niego zrezygnować. W każdej chwili możesz poprosić o przerwę. Wyjaśniamy też, kiedy przed masażem potrzebna jest ocena."
+      "heading": "Czy to będzie bolało?",
+      "body": "Możesz czuć ucisk albo rozciąganie. Mówisz, ile jest w porządku, a my zmieniamy siłę albo przerywamy."
     },
     {
-      "heading": "Cennik i czas wizyty",
-      "body": "Terapia manualna: 200 zł / 50 min. Masaż: 160 zł / 40 min. Przed rozpoczęciem ustalamy zakres, czas i koszt. Kolejne wizyty omawiamy indywidualnie."
+      "heading": "Kiedy nie robimy masażu?",
+      "body": "Przy gorączce, świeżym urazie, zakrzepicy albo zmianach na skórze najpierw potrzebna jest zgoda lekarza. Zapytamy o to przed wizytą."
     },
     {
-      "heading": "Czy wystarczy jedna wizyta?",
-      "body": "Nie ustalamy liczby wizyt z góry. Zależy ona od oceny, Twoich celów i reakcji w czasie. Wspólnie przeglądamy plan i omawiamy zasadność kolejnych spotkań. Nie gwarantujemy określonego efektu."
+      "heading": "Ile wizyt potrzebuję?",
+      "body": "Nie wiadomo przed badaniem. Po pierwszej wizycie powiemy, co proponujemy i kiedy sprawdzimy, czy to działa."
     },
     {
-      "heading": "Kto prowadzi wizytę?",
-      "body": "Anna Nowak zajmuje się terapią manualną, a Piotr Zieliński masażem. Ich podejście opisaliśmy w O nas."
+      "heading": "Kto prowadzi te wizyty?",
+      "body": "Terapię manualną prowadzi Anna Nowak, a masaż Piotr Zieliński."
     }
   ],
   "cta": {

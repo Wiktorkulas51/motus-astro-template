@@ -1,52 +1,44 @@
 {
   "seo": {
-    "title": "Jest miejsce na Twoje pytania.",
-    "description": "Zapytaj o pierwszą wizytę, koszt lub dojazd. Poniżej znajdziesz odpowiedzi na najczęstsze pytania."
+    "title": "Kontakt i pytania | Motus Fizjoterapia Poznań",
+    "description": "Umów wizytę w Motus, ul. Ogrodowa 7 w Poznaniu. Telefon, godziny, dojazd i odpowiedzi na najczęstsze pytania."
   },
   "label": "Kontakt i FAQ",
   "heroImage": {
-    "alt": "Jasny gabinet fizjoterapii z leżanką i oknem",
-    "src": "/images/motus/motus-clinic.webp"
+    "alt": "Sala Motus z drabinkami, ławką i parkietem",
+    "src": "/images/motus/motus-hall.webp"
   },
   "tagline": "Kontakt i FAQ",
-  "title": "Jest miejsce na Twoje pytania.",
-  "lead": "Zapytaj o pierwszą wizytę, koszt lub dojazd. Poniżej znajdziesz odpowiedzi na najczęstsze pytania.",
+  "title": "Umów wizytę",
+  "lead": "Napisz, z czym przychodzisz i kiedy masz czas. Oddzwonimy w ciągu jednego dnia roboczego.",
   "sections": [
     {
-      "heading": "Jak zarezerwować wizytę online?",
-      "body": "Najszybciej zapytasz przez formularz na tej stronie. Oddzwonimy w ciągu jednego dnia roboczego i zaproponujemy termin."
+      "heading": "Czy fizjoterapia pomoże w mojej sytuacji?",
+      "body": "Powiemy to po badaniu. Jeśli uznamy, że najpierw potrzebny jest lekarz, usłyszysz to od nas na pierwszej wizycie."
     },
     {
       "heading": "Ile kosztuje wizyta?",
-      "body": "Terapia manualna i rehabilitacja: 200 zł za 50 min. Sport i uroginekologia: 220 zł za 50 min. Masaż: 160 zł za 40 min. Wizyta domowa: 280 zł za 60 min. Czas, dojazd i ostateczny koszt ustalamy indywidualnie."
+      "body": "Terapia manualna i rehabilitacja: 200 zł za 50 minut. Sport i uroginekologia: 220 zł za 50 minut. Masaż: 160 zł za 40 minut. Wizyta domowa: 280 zł za 60 minut plus dojazd."
     },
     {
-      "heading": "Ilu wizyt będę potrzebować?",
-      "body": "Omawiamy ocenę, Twoje cele i zasadność dalszych spotkań. Plan może się zmieniać podczas wspólnego przeglądu. Nie gwarantujemy określonej liczby wizyt ani efektu terapii."
-    },
-    {
-      "heading": "Czy fizjoterapia pomoże w mojej sytuacji?",
-      "body": "Zaczynamy od rozmowy i oceny, żeby omówić zasadność fizjoterapii, jej ograniczenia i ewentualną potrzebę konsultacji u innego specjalisty. Nie obiecujemy efektu bez oceny."
-    },
-    {
-      "heading": "Kto mnie przyjmie?",
-      "body": "Zespół i jego obszary pracy opisujemy w zakładce O nas. Przed wizytą możesz tam sprawdzić, kto zajmuje się Twoim problemem."
+      "heading": "Co wziąć ze sobą?",
+      "body": "Wygodny strój, wyniki badań i wypis ze szpitala, jeśli je masz. Dokumentów nie wysyłaj przez formularz."
     },
     {
       "heading": "Jak dojechać i gdzie zaparkować?",
-      "body": "Gabinet znajduje się przy ul. Ogrodowej 7 w Poznaniu, w spokojnej okolicy. Informacje o parkingu i komunikacji miejskiej podajemy przed wizytą, żeby łatwo było trafić na czas."
+      "body": "Jesteśmy przy ul. Ogrodowej 7 w Poznaniu, wejście od podwórza, parter, bez schodów. O miejsca parkingowe zapytaj przy umawianiu wizyty."
     },
     {
-      "heading": "Czy mogę umówić wizytę domową?",
-      "body": "Wizyty domowe są dla osób, którym trudno dojechać, i ich bliskich. Obszar, zakres spotkania, potrzebne miejsce, koszt dojazdu i termin ustalamy indywidualnie podczas rozmowy."
+      "heading": "Czy przyjeżdżacie do domu?",
+      "body": "Tak, gdy trudno Ci dojechać. Podaj adres w wiadomości, a powiemy, ile kosztuje dojazd."
     },
     {
-      "heading": "Co przesłać przed wizytą?",
-      "body": "W formularzu wpisz rodzaj wizyty i preferowany termin. Nie podawaj szczegółów leczenia ani dokumentacji medycznej. Omówimy je na wizycie."
+      "heading": "Ile wizyt będę potrzebować?",
+      "body": "Nie wiadomo przed badaniem. Po pierwszej wizycie dostajesz plan i decydujesz, co dalej."
     },
     {
       "heading": "Jak zmienić lub odwołać wizytę?",
-      "body": "Zmianę terminu lub odwołanie wizyty zgłoś telefonicznie albo mailowo, najlepiej z wyprzedzeniem. Zasady dotyczące opłat za odwołanie podajemy przy umawianiu wizyty."
+      "body": "Zadzwoń albo napisz e-mail najpóźniej dzień wcześniej. Zajmie to minutę, a termin dostanie ktoś inny."
     }
   ],
   "contactCard": {

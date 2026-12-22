@@ -1,37 +1,41 @@
 {
   "seo": {
-    "title": "Fizjoterapia uroginekologiczna i wizyty domowe.",
-    "description": "Dwie formy uwzględnienia indywidualnych potrzeb: dyskretna konsultacja uroginekologiczna, również po porodzie, lub wizyta w domu, gdy dojazd jest trudny. Usługa uwzględnia Twoje decyzje i nie obiecuje efektu klinicznego."
+    "title": "Fizjoterapia uroginekologiczna i wizyty domowe w Poznaniu | Motus",
+    "description": "Uroginekologia 220 zł za 50 minut w osobnym gabinecie. Wizyta domowa 280 zł za 60 minut plus dojazd."
   },
   "label": "Uroginekologia i wizyty domowe",
   "heroImage": {
-    "alt": "Dyskretna konsultacja fizjoterapeutki z ubraną kobietą",
-    "note": "Prywatność, zgoda i spokojna organizacja",
-    "src": "/images/motus/motus-pelvic-health.webp"
+    "alt": "Fizjoterapeutka rozmawia z pacjentką w małym gabinecie z zamkniętymi drzwiami",
+    "src": "/images/motus/motus-service-pelvic.webp"
   },
   "tagline": "Uroginekologia i wizyty domowe",
-  "title": "Fizjoterapia uroginekologiczna i wizyty domowe.",
-  "lead": "Dyskretna konsultacja uroginekologiczna, również po porodzie, lub wizyta w domu, gdy dojazd jest trudny. Rozmawiamy o Twoich priorytetach, wyjaśniamy proponowany zakres i wspólnie ustalamy kwestie organizacyjne.",
+  "title": "Uroginekologia i wizyty domowe",
+  "lead": "Rozmowa za zamkniętymi drzwiami albo u Ciebie w domu. Zakres ustalasz Ty.",
   "sections": [
     {
-      "heading": "Jak wygląda konsultacja uroginekologiczna?",
-      "body": "Zaczynamy od dyskretnej rozmowy o sprawach, które chcesz omówić. Fizjoterapeuta wyjaśnia proponowaną ocenę i pyta o zgodę. Sam zapis nie oznacza zgody na badanie intymne. Zakres omawiamy osobno, a Ty możesz odmówić lub przerwać."
+      "heading": "Jak wygląda wizyta uroginekologiczna?",
+      "body": "Zaczyna się od rozmowy w osobnym gabinecie. Sam zapis nie oznacza zgody na badanie wewnętrzne. O nie pytamy osobno i możesz odmówić."
     },
     {
-      "heading": "Jak ustalamy wizytę domową?",
-      "body": "Gdy dojazd jest trudny, rozmawiamy o możliwości spotkania w domu. Przed wizytą ustalamy obszar dojazdu, koszt, potrzebne miejsce i obecność bliskiej osoby. Dostępność oraz zakres spotkania potwierdzamy indywidualnie."
+      "heading": "Z czym można przyjść?",
+      "body": "Z nietrzymaniem moczu, bólem w ciąży, po porodzie albo po operacji. Możesz też po prostu zapytać, czy to dobry adres."
     },
     {
-      "heading": "Cennik i czas wizyty",
-      "body": "Fizjoterapia uroginekologiczna: 220 zł / 50 min. Wizyta domowa: 280 zł / 60 min. Obszar i ewentualny koszt dojazdu ustalamy indywidualnie. Czas i liczba spotkań zależą od oceny."
+      "heading": "Jak przygotować dom na wizytę?",
+      "body": "Wystarczy krzesło i wolne miejsce wielkości maty. Resztę przywozimy.",
+      "image": {
+        "src": "/images/motus/motus-service-home.webp",
+        "alt": "Fizjoterapeuta pokazuje seniorce, jak wstać z fotela w jej mieszkaniu",
+        "placeholder": "Fizjoterapeuta pokazuje seniorce, jak wstać z fotela w jej mieszkaniu."
+      }
     },
     {
-      "heading": "Czy bliska osoba może być przy rozmowie?",
-      "body": "Powiedz, jeśli chcesz, aby ktoś bliski był przy rozmowie. Przed wizytą omawiamy Twoje oczekiwania, prywatność i kwestie organizacyjne. Rolę osoby towarzyszącej ustalamy z Tobą, zamiast przyjmować ją z góry."
+      "heading": "Ile kosztuje dojazd?",
+      "body": "Zależy od adresu. Podajemy kwotę przed potwierdzeniem terminu."
     },
     {
-      "heading": "Kto prowadzi wizytę?",
-      "body": "Marta Wiśniewska zajmuje się konsultacjami uroginekologicznymi, a Piotr Zieliński wizytami domowymi. Ich podejście opisaliśmy w O nas."
+      "heading": "Kto prowadzi te wizyty?",
+      "body": "Uroginekologię prowadzi Marta Wiśniewska, a do domów jeździ Piotr Zieliński."
     }
   ],
   "cta": {

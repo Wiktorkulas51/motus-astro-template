@@ -1,9 +1,8 @@
 {
-  "title": "Wiesz, z kim rozmawiasz.",
-  "description": "Trzy osoby, trzy obszary pracy. Przed wyborem terminu możesz sprawdzić, kto prowadzi wizytę i jakie ma przygotowanie.",
-  "note": "Kwalifikacje podajemy zgodnie z posiadanymi dyplomami i szkoleniami.",
+  "title": "Kto Cię przyjmie",
+  "description": "Przy zapisie możesz wskazać osobę. Jeśli nie wiesz, dobierzemy ją do problemu.",
   "link": {
-    "label": "Poznaj zespół i zasady wizyty",
+    "label": "O zespole i zasadach wizyty",
     "href": "/about/"
   },
   "members": [
@@ -11,33 +10,33 @@
       "name": "Anna Nowak",
       "role": "Terapia manualna i rehabilitacja",
       "qualification": "Magister fizjoterapii, kurs terapii manualnej",
-      "focus": "Spokojna rozmowa o codziennym ruchu i tym, na czym Ci zależy.",
+      "focus": "Bada, zanim dotknie. Pyta, co chcesz znów robić, i od tego zaczyna plan.",
       "image": {
-        "alt": "Portret fizjoterapeutki Anny Nowak w ciemnozielonym stroju",
-        "placeholder": "Portret członka zespołu w jasnym gabinecie.",
-        "src": "/images/motus/motus-team-anna.webp"
+        "alt": "Fizjoterapeutka Anna Nowak w białej koszulce polo",
+        "placeholder": "Fizjoterapeutka Anna Nowak w białej koszulce polo.",
+        "src": "/images/motus/motus-person-anna.webp"
       }
     },
     {
       "name": "Piotr Zieliński",
       "role": "Sport, masaż i wizyty domowe",
       "qualification": "Magister fizjoterapii, szkolenia z pracy z osobami aktywnymi",
-      "focus": "Zaczyna od tego, jak poruszasz się w pracy, w domu i na treningu.",
+      "focus": "Patrzy, jak się ruszasz w pracy, w domu i na treningu. Jeździ też do pacjentów.",
       "image": {
-        "alt": "Portret fizjoterapeuty Piotra Zielińskiego ze skrzyżowanymi rękami",
-        "placeholder": "Portret członka zespołu w jasnym gabinecie.",
-        "src": "/images/motus/motus-team-piotr.webp"
+        "alt": "Fizjoterapeuta Piotr Zieliński z czerwoną gumą do ćwiczeń",
+        "placeholder": "Fizjoterapeuta Piotr Zieliński z czerwoną gumą do ćwiczeń.",
+        "src": "/images/motus/motus-person-piotr.webp"
       }
     },
     {
       "name": "Marta Wiśniewska",
       "role": "Fizjoterapia uroginekologiczna",
       "qualification": "Magister fizjoterapii, szkolenia uroginekologiczne",
-      "focus": "Omawia zakres oceny, Twój komfort i zgodę na kolejne czynności.",
+      "focus": "Mówi wprost o sprawach, o które trudno zapytać. Nic nie dzieje się bez Twojej zgody.",
       "image": {
-        "alt": "Portret fizjoterapeutki Marty Wiśniewskiej w jasnym gabinecie",
-        "placeholder": "Portret członka zespołu w jasnym gabinecie.",
-        "src": "/images/motus/motus-team-marta.webp"
+        "alt": "Fizjoterapeutka Marta Wiśniewska z notesem",
+        "placeholder": "Fizjoterapeutka Marta Wiśniewska z notesem.",
+        "src": "/images/motus/motus-person-marta.webp"
       }
     }
   ]

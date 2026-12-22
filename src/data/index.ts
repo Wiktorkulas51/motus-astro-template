@@ -10,7 +10,6 @@ import {
   footerSchema,
   formMessagesSchema,
   headerSchema,
-  heroSchema,
   legalSchema,
   legalPageSchema,
   lightboxSchema,
@@ -18,6 +17,7 @@ import {
   paginationSchema,
   processSchema,
   proofSchema,
+  reachSchema,
   seoSchema,
   servicesSchema,
   siteSchema,
@@ -44,7 +44,7 @@ const contentFiles = {
   pagination: ['navigation/pagination', paginationSchema],
   header: ['navigation/header', headerSchema],
   footer: ['navigation/footer', footerSchema],
-  hero: ['sections/hero', heroSchema],
+  reach: ['sections/reach', reachSchema],
   services: ['sections/services', servicesSchema],
   testimonials: ['sections/testimonials', testimonialsSchema],
   proof: ['sections/proof', proofSchema],
@@ -65,9 +65,9 @@ const contentFiles = {
 
 export type Content = { [K in keyof typeof contentFiles]: z.infer<(typeof contentFiles)[K][1]> };
 
-// Polish typography: a one-letter word must not hang at the end of a line.
+// Polish typography: a one-letter word must not hang at the end of a line, and a number must not lose its unit.
 function bindShortWords(text: string): string {
-  return text.replace(/(?<=^|[\s(„])([aiouwz]) (?=\S)/gi, '$1\u00a0');
+  return text.replace(/(?<=^|[\s(„])([aiouwz]) (?=\S)/gi, '$1\u00a0').replace(/(\d) (?=(?:zł|min|minut|lat|lata)(?![a-ząćęłńóśźż]))/g, '$1\u00a0');
 }
 
 // Linki w JSON-ach są kanoniczne (ścieżki z języka angielskiego), więc tłumaczymy je przy ładowaniu.

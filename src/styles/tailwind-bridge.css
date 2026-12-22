@@ -11,9 +11,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-heading: "Rethink Sans Variable", sans-serif;
-  --font-sans: "Rethink Sans Variable", sans-serif;
-  --font-serif: "Literata Variable", Georgia, serif;
+  --font-heading: "Gabarito Variable", sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", sans-serif;
+  --font-serif: "Gabarito Variable", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-background: var(--background);

@@ -1,31 +1,21 @@
 ---
-// Why: O nas zaczyna od ludzi. Portrety z kwalifikacjami, potem odpowiedzi na pytania o zespół,
-// zgodę i prywatność, potem przebieg pierwszej wizyty i praktyczne domknięcie.
+// Why: strona zespołu zaczyna od ludzi, potem odpowiada, kto decyduje i na co pacjent się zgadza.
 import Layout from '@layouts/Layout.astro';
 import MotusPageHeader from '@components/ui/molecules/MotusPageHeader.astro';
 import MotusRows from '@components/ui/molecules/MotusRows.astro';
 import TeamPortraits from '@components/ui/sections/TeamPortraits.astro';
-import VisitSteps from '@components/ui/sections/VisitSteps.astro';
+import VisitTimeline from '@components/ui/sections/VisitTimeline.astro';
 import VisitBooking from '@components/ui/sections/VisitBooking.astro';
 import { getContent } from '@data';
 import { getLocale } from '@/i18n/config';
 
-const { aboutPage, proof } = getContent(getLocale(Astro));
-// Nagłówek pokazuje cały zespół, a zdjęcie gabinetu zostaje w sekcji dojazdu.
-const headerImage = { ...proof.image, note: aboutPage.heroImage?.note };
+const { aboutPage } = getContent(getLocale(Astro));
 ---
 
 <Layout title={aboutPage.seo.title} description={aboutPage.seo.description}>
-  <MotusPageHeader title={aboutPage.title} label={aboutPage.label} lead={aboutPage.lead} image={headerImage} />
-  <TeamPortraits showLink={false} />
-  <section class="m-section mabout">
-    <div class="m-shell"><MotusRows sections={aboutPage.sections} /></div>
-  </section>
-  <VisitSteps />
+  <MotusPageHeader title={aboutPage.title} label={aboutPage.label} lead={aboutPage.lead} />
+  <TeamPortraits heading={false} />
+  <section class="m-section bg-beech-pale"><MotusRows sections={aboutPage.sections} /></section>
+  <VisitTimeline />
   <VisitBooking />
 </Layout>
-
-<style is:global>
-  .mabout { padding-top: 0; }
-  .mabout .mrows { border-bottom: 1px solid var(--color-outline-variant); }
-</style>

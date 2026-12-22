@@ -1,37 +1,36 @@
 {
   "seo": {
-    "title": "People first. A plan you can understand.",
-    "description": "Meet the team at Motus Physiotherapy in Poznań. We explain each practitioner's role, qualifications and approach without promising results."
+    "title": "Motus: physiotherapists in Poznań",
+    "description": "Anna, Piotr and Marta. See who runs manual therapy, sport, pelvic health and home visits at Motus."
   },
   "label": "About us",
   "heroImage": {
-    "alt": "Warm, tidy physiotherapy room with a treatment table",
-    "note": "Team of Motus Physiotherapy",
-    "src": "/images/motus/motus-clinic.webp"
+    "alt": "The Motus hall with wall bars, a bench and a parquet floor",
+    "src": "/images/motus/motus-hall.webp"
   },
   "tagline": "About us",
-  "title": "People first. A plan you can understand.",
-  "lead": "Meet the people you can talk to about your first visit, assessment and next steps. We take time to explain the plan and answer your questions.",
+  "title": "Three people, one hall",
+  "lead": "See who will treat you and what they do. You can ask for a specific person when you book.",
   "sections": [
     {
-      "heading": "Who will welcome you?",
-      "body": "Anna Nowak focuses on manual therapy and rehabilitation. She values an unhurried conversation about everyday movement and what matters to you. Master's degree in physiotherapy, manual therapy course."
+      "heading": "Not sure who to book with?",
+      "body": "Tell us what you can't do. We will suggest the right person and you confirm when we set the time."
     },
     {
-      "heading": "Movement and everyday activity",
-      "body": "Piotr Zieliński focuses on sports physiotherapy, massage and home visits. His starting point is how you move at work, at home and during training. Master's degree in physiotherapy, further training in working with active adults."
+      "heading": "Who decides what happens?",
+      "body": "You do. Before each step we say what we want to do and why. You can refuse or stop at any moment."
     },
     {
-      "heading": "Privacy in pelvic health care",
-      "body": "Marta Wiśniewska focuses on pelvic health consultations, including after childbirth. She takes time to discuss the scope of the assessment, your comfort and consent. Master's degree in physiotherapy, pelvic health training."
+      "heading": "Do I have to undress?",
+      "body": "A T-shirt and shorts are usually enough. If more needs to be uncovered, we ask first."
     },
     {
-      "heading": "What can you expect during a visit?",
-      "body": "You have time to ask questions and hear what each proposed step involves. You can decline a procedure or ask to stop. We discuss further appointments with you, including their purpose and cost, without requiring a package."
+      "heading": "Can someone come in with me?",
+      "body": "Yes. Someone close to you can stay for the whole visit. Tell us when you book."
     },
     {
-      "heading": "Who decides how the visit goes?",
-      "body": "You do. We explain each procedure before we do it. You can decline or ask for a break at any time."
+      "heading": "Do I have to buy a package?",
+      "body": "No. You pay for one visit. You decide about the next one after we talk through the assessment."
     }
   ],
   "cta": {

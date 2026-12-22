@@ -14,7 +14,7 @@ export const SITE_LOCALE = 'en';
 export const SITE_LOCALES = ['en', 'pl'];
 
 export const TEMPLATE_CONFIG = {
-  id: 't007-motus',
+  id: 'motus',
   name: 'Motus',
   version: '0.1.0',
 };
@@ -26,7 +26,7 @@ export const BUILD_SCOPE = {
 };
 
 export const siteConfig = {
-  name: 'T007 Motus, Motus Fizjoterapia',
+  name: 'Motus Fizjoterapia',
   description: 'Physiotherapy practice in Poznań.',
   locale: SITE_LOCALE,
 };

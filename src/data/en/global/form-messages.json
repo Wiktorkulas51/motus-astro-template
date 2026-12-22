@@ -14,7 +14,7 @@
   "privacyLinkLabel": "privacy policy",
   "privacyHref": "/privacy-policy/",
   "heading": "Ask about the first visit",
-  "intro": "Tell us what brings you in and when you can come. We will call back within one working day and suggest a time. Please leave out medical details. We will go through them at the visit.",
+  "intro": "Leave out treatment details. We will go through them at the visit.",
   "endpoint": "",
   "demoMessage": "This form does not send messages yet. Call or email us and we will arrange a time.",
   "validation": {

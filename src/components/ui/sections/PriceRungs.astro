@@ -1,0 +1,65 @@
+---
+// Why: cennik to drabinka. Długość szczebla jest czasem wizyty w skali od zera, więc 40 i 60 minut
+// porównuje się wzrokiem, a cena stoi zawsze w tej samej kolumnie.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+
+interface Props {
+  /** Nagłówek sekcji znika tam, gdzie ten sam tytuł ma już podstrona. */
+  heading?: boolean;
+  /** Tylko wizyty opisane na danej stronie usługi, z przyciskiem zapisu zamiast linku do samej siebie. */
+  only?: string;
+  action?: { label: string; href: string };
+}
+const { heading = true, only, action } = Astro.props;
+const { services } = getContent(getLocale(Astro));
+const minutes = (value?: string) => Number.parseInt(value ?? '0', 10);
+const longest = Math.max(...services.items.map((item) => minutes(item.duration)));
+const items = only ? services.items.filter((item) => item.href === only) : services.items;
+const Row = only ? 'div' : 'a';
+const Name = heading ? 'h3' : 'h2';
+---
+
+<section class:list={['prices m-wall', heading ? 'pt-16 lg:pt-28' : only ? 'pt-14 lg:pt-20' : 'pt-4']} id="prices">
+  {heading && (
+    <div class="m-head mb-12 lg:mb-20">
+      <h2 class="m-title">{services.title}</h2>
+      <p class="m-lead">{services.description}</p>
+    </div>
+  )}
+  <ul class="grid gap-10 lg:gap-12">
+    {items.map((item) => (
+      <li>
+        <Row href={only ? undefined : formatInternalLink(item.href)} class="prices__row">
+          <Name class="prices__name">{item.title}</Name>
+          <span class="prices__desc">{item.description}</span>
+          <span class="prices__price">{item.price}</span>
+          <span class="m-rung prices__rung" style={`width:${(minutes(item.duration) / longest) * 100}%`}><span>{item.duration}</span></span>
+        </Row>
+      </li>
+    ))}
+  </ul>
+  {(only || !heading) && services.priceNote && <p class="mt-10 max-w-[60ch] text-lg leading-snug">{services.priceNote}</p>}
+  {action && <a class="m-cta mt-7 w-full sm:w-auto" href={action.href}>{action.label}</a>}
+</section>
+
+<style is:global>
+  .prices { padding-inline: var(--m-page); padding-bottom: clamp(4.5rem, 8vw, 7.5rem); }
+  .prices__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1.25rem; align-items: end; }
+  .prices__name { font-family: var(--font-heading); font-size: clamp(1.375rem, 2.3vw, 2.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
+  .prices__desc { grid-column: 1 / -1; grid-row: 2; max-width: 60ch; font-size: 1.0625rem; line-height: 1.4; }
+  .prices__price { font-family: var(--font-heading); font-size: clamp(1.5rem, 2.6vw, 2.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .prices__rung { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; height: 2.75rem; margin-top: 0.75rem; padding-right: 1rem; font-family: var(--font-heading); font-size: 1.375rem; font-weight: 700; }
+  .prices__rung::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--color-tape); mix-blend-mode: multiply; clip-path: inset(0 100% 0 0); transition: clip-path 0.5s var(--m-ease); }
+  .prices__rung span { position: relative; transition: color 0.25s; }
+  a.prices__row:is(:hover, :focus-visible) .prices__rung::before { clip-path: inset(0); }
+  a.prices__row:is(:hover, :focus-visible) .prices__rung span { color: var(--color-on-primary); }
+  .prices__row:focus-visible { outline: 3px solid var(--color-brand-dark); outline-offset: 0.75rem; }
+  @media (min-width: 64rem) {
+    .prices__row { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) auto; column-gap: 3rem; }
+    .prices__desc { grid-column: 2; grid-row: 1; font-size: 1.1875rem; }
+    .prices__price { min-width: 4.2em; text-align: right; }
+  }
+  @media (prefers-reduced-motion: reduce) { .prices__rung::before { transition: none; } }
+</style>

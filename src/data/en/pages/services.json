@@ -1,44 +1,20 @@
 {
   "seo": {
-    "title": "Choose a starting point. We will discuss the rest.",
-    "description": "Manual therapy, rehabilitation, sport, pelvic health, massage and home visits. The first appointment is a chance to discuss your situation and whether the proposed service is appropriate."
+    "title": "Physiotherapy services and prices in Poznań | Motus",
+    "description": "Manual therapy, rehabilitation, sport, pelvic health, massage and home visits. Time and price of every visit."
   },
   "label": "Services",
   "heroImage": {
-    "alt": "Female physiotherapist assessing the shoulder movement of a seated man in a T-shirt",
-    "src": "/images/motus/motus-manual.webp"
+    "alt": "The Motus hall with wall bars, a bench and a parquet floor",
+    "src": "/images/motus/motus-hall.webp"
   },
   "tagline": "Services",
-  "title": "Choose a starting point. We will discuss the rest.",
-  "lead": "Manual therapy, rehabilitation, sport, pelvic health, massage and home visits. Start with a conversation about your needs. We discuss the scope, duration and cost with you before the appointment.",
+  "title": "Services and prices",
+  "lead": "Six kinds of visits. Not sure which one? Start with manual therapy, and after the assessment we will tell you if the plan should change.",
   "sections": [
     {
-      "heading": "Manual therapy",
-      "body": "A consultation and individually selected hands-on work."
-    },
-    {
-      "heading": "Rehabilitation after injury or surgery",
-      "body": "A plan that considers your recovery stage and existing medical recommendations."
-    },
-    {
-      "heading": "Sports physiotherapy",
-      "body": "For amateur athletes discussing movement, training demands and a gradual return."
-    },
-    {
-      "heading": "Pelvic health physiotherapy",
-      "body": "A private conversation and an assessment agreed with you, including after childbirth."
-    },
-    {
-      "heading": "Massage",
-      "body": "The area and type of massage are discussed before the session."
-    },
-    {
-      "heading": "Home visits",
-      "body": "For people who find travel difficult and their families. Travel costs are agreed individually."
-    },
-    {
-      "heading": "How are costs agreed?",
-      "body": "Prices are shown in PLN per visit. We agree on the scope, duration and cost before starting. The number and frequency of further appointments depend on the assessment and are discussed individually."
+      "heading": "What does the price cover?",
+      "body": "The conversation, the assessment, the hands-on work and exercises for home. For home visits we give the travel cost before you confirm. Booking is free."
     }
   ],
   "cta": {

@@ -1,0 +1,113 @@
+---
+// Why: pierwsza wizyta to jeden szczebel długości 50 minut. Odcinki mają prawdziwe proporcje, więc pacjent
+// widzi, ile z wizyty to rozmowa, a ile badanie. Wybrany odcinek zakrywa ta sama czerwona taśma co w hero.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { processSteps } = getContent(getLocale(Astro));
+const total = processSteps.steps.reduce((sum, step) => sum + (step.minutes ?? 0), 0);
+let elapsed = 0;
+const steps = processSteps.steps.map((step) => {
+  const from = elapsed;
+  elapsed += step.minutes ?? 0;
+  return { ...step, from, to: elapsed };
+});
+const percent = (minutes: number) => (minutes / total) * 100;
+const { urgent } = processSteps;
+---
+
+<section class="visit text-brand-dark" id="first-visit" data-visit-line>
+  <div class="m-head px-(--m-page) pt-16 lg:pt-24">
+    <h2 class="m-title">{processSteps.title}</h2>
+    <p class="m-lead">{processSteps.description}</p>
+  </div>
+
+  <div class="mt-10 lg:mt-16">
+    <div class="visit__tabs" role="tablist" aria-label={processSteps.title} style={`grid-template-columns:${steps.map((step) => `${step.minutes}fr`).join(' ')}`}>
+      {steps.map((step, index) => (
+        <button type="button" role="tab" id={`visit-tab-${index}`} aria-controls={`visit-panel-${index}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} class="visit__tab">
+          <span class="visit__name">{step.title}</span>
+          <span class="font-heading">{step.minutes} min</span>
+        </button>
+      ))}
+      <span class="visit__rung" aria-hidden="true">
+        <span class="visit__tape" style={`left:0;width:${percent(steps[0].to)}%`} data-visit-tape></span>
+        {steps.slice(1).map((step) => <span class="visit__cut" style={`left:${percent(step.from)}%`}></span>)}
+      </span>
+    </div>
+
+    {steps.map((step, index) => (
+      <div role="tabpanel" id={`visit-panel-${index}`} aria-labelledby={`visit-tab-${index}`} class="visit__panel" hidden={index !== 0}>
+        <div class="visit__text">
+          <p class="font-heading text-xl font-semibold tabular-nums">{processSteps.interval?.replace('{from}', String(step.from)).replace('{to}', String(step.to))}</p>
+          <p class="mt-3 text-[clamp(1.375rem,2vw,2rem)] leading-[1.25] text-pretty">{step.description}</p>
+        </div>
+        {step.image?.src && <img src={step.image.src} alt={step.image.alt} width="1536" height="1024" loading="lazy" decoding="async" class="visit__photo" />}
+      </div>
+    ))}
+  </div>
+
+  {urgent && (
+    <div class="grid items-center gap-5 bg-brand-dark px-(--m-page) py-8 text-on-secondary lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)_auto] lg:gap-14 lg:py-9">
+      <h3 class="font-heading text-2xl leading-tight font-bold text-balance">{urgent.title}</h3>
+      <p class="max-w-[72ch] text-lg leading-normal">{urgent.text}{urgent.source && <a class="ml-2 underline underline-offset-4 hover:text-beech" href={urgent.source.href} target="_blank" rel="noopener">{urgent.source.label}</a>}</p>
+      <a href={urgent.href} class="inline-flex min-h-13 items-center justify-self-start rounded-md bg-surface px-6 text-lg font-semibold text-brand-dark transition-colors hover:bg-beech">{urgent.label}</a>
+    </div>
+  )}
+</section>
+
+<script>
+  const setup = () => {
+    document.querySelectorAll<HTMLElement>('[data-visit-line]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+      const tape = root.querySelector<HTMLElement>('[data-visit-tape]')!;
+      const list = tabs[0].parentElement!;
+      const select = (index: number, focus = false) => {
+        tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
+        panels.forEach((panel, i) => { panel.hidden = i !== index; });
+        const box = tabs[index];
+        tape.style.left = `${(box.offsetLeft / list.clientWidth) * 100}%`;
+        tape.style.width = `${(box.offsetWidth / list.clientWidth) * 100}%`;
+        if (focus) box.focus();
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => select(index));
+        tab.addEventListener('keydown', (event) => {
+          const last = tabs.length - 1;
+          const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          select(next, true);
+        });
+      });
+    });
+  };
+  document.addEventListener('astro:page-load', setup);
+</script>
+
+<style is:global>
+  /* Parkiet z hero przechodzi w jaśniejsze drewno, więc sekcja nie zaczyna się od twardej krawędzi. */
+  .visit { background: var(--color-beech); }
+  @media (min-width: 64rem) { .visit { background: linear-gradient(color-mix(in oklab, var(--color-beech) 62%, var(--color-floor)), var(--color-beech) 26rem); } }
+  .visit__tabs { position: relative; display: grid; }
+  .visit__tab { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 0.125rem; min-width: 0; padding: 0.75rem 0.5rem 1rem var(--m-page); text-align: left; font-size: 1.0625rem; }
+  .visit__tab + .visit__tab { padding-left: clamp(0.75rem, 1.6vw, 1.75rem); }
+  .visit__name { font-family: var(--font-heading); font-size: clamp(1.25rem, 2.3vw, 2.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.015em; text-decoration: underline 3px transparent; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s; }
+  .visit__tab:hover .visit__name { text-decoration-color: var(--color-brand-dark); }
+  .visit__tab[aria-selected='true'] .visit__name { text-decoration-color: transparent; }
+  .visit__tab:focus-visible { outline-offset: -4px; outline-color: var(--color-brand-dark); }
+  .visit__rung { position: relative; grid-column: 1 / -1; height: clamp(2rem, 3.6vw, 3.5rem); background: var(--m-rung) 0 50% / max(100%, 66rem) 100%; box-shadow: 0 1rem 1.25rem -0.5rem color-mix(in oklab, var(--color-brand-dark) 45%, transparent); }
+  .visit__tape { position: absolute; inset-block: 0; background: var(--color-tape); mix-blend-mode: multiply; transition: left 0.45s var(--m-ease), width 0.45s var(--m-ease); }
+  .visit__cut { position: absolute; inset-block: 0; width: 3px; background: var(--color-brand-dark); }
+  .visit__panel { display: grid; }
+  .visit__panel[hidden] { display: none; }
+  .visit__text { padding: 2.5rem var(--m-page) 2rem; }
+  .visit__photo { width: 100%; height: auto; }
+  @media (min-width: 64rem) {
+    .visit__panel { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
+    .visit__text { padding-block: 4.5rem 3.5rem; padding-right: 4rem; }
+    .visit__photo { height: min(38rem, 44vw); object-fit: cover; object-position: 60% 35%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .visit__tape { transition: none; } }
+</style>

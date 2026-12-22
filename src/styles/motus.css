@@ -1,163 +1,73 @@
 /*
- * Motus: edytorska architektura strony.
- * Lewy margines (gutter) należy do linii ruchu, treść zaczyna się za nim, a zdjęcia
- * mogą biec do prawej krawędzi ekranu. Zamiast kart na szarym tle są płaszczyzny,
- * oddech i organiczne brzegi między tematami.
+ * Motus: cała strona to jedna sala gimnastyczna. Treść stoi od brzegu do brzegu na ścianie, na jasnym
+ * drewnie albo na parkiecie, bez kart i bez wyśrodkowanego kontenera. Układ jest w klasach Tailwinda,
+ * tu zostają tylko materiały i elementy powtarzane w kilku sekcjach.
+ * --m-wall i --m-rung ustawia Layout, bo adres pliku zależy od ścieżki bazowej.
  */
 
 :root {
-  --m-gutter: clamp(1.25rem, -0.5rem + 7vw, 8.5rem);
-  --m-edge: clamp(1.25rem, 0.25rem + 3.5vw, 4.5rem);
-  --m-thread-x: calc(var(--m-gutter) * 0.42);
   --m-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --m-mint: var(--color-surface-container-low);
-  /* Krok schodka: o tyle druga linia hasła i opisy nagłówków odsuwają się od tytułu. */
-  --m-indent: clamp(0rem, -6rem + 14vw, 12rem);
-  --site-header-height: 5.5rem;
+  --m-page: clamp(1.25rem, 0.5rem + 2.4vw, 3.5rem);
+  --site-header-height: 5rem;
+}
+@media (max-width: 47.99rem) { :root { --site-header-height: 4.25rem; } }
+
+body { background: var(--color-wall); color: var(--color-brand-dark); }
+::selection { background: var(--color-brand-dark); color: var(--color-beech-pale); }
+:focus-visible { outline: 3px solid var(--color-brand-dark); outline-offset: 3px; border-radius: 0.25rem; }
+
+@layer components {
+  .m-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5.4vw, 5.75rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .m-name {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .m-lead { max-width: 44ch; font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.4; text-wrap: pretty; }
+  .m-head { display: grid; gap: 1.25rem; }
+  .m-section { padding: clamp(4rem, 8vw, 7.5rem) var(--m-page); }
+
+  .m-wall { background: var(--color-wall) var(--m-wall); }
+  /* Szczebel: fotografia drewna, więc każda długość ma ten sam słój i cień. */
+  .m-rung {
+    position: relative;
+    border-radius: 0.375rem;
+    background: var(--m-rung) 0 50% / max(100%, 66rem) 100%;
+    box-shadow: 0 0.875rem 1rem -0.375rem color-mix(in oklab, var(--color-brand-dark) 50%, transparent);
+  }
+
+  .m-link { font-weight: 600; text-decoration: underline 2px; text-underline-offset: 0.35em; text-decoration-color: color-mix(in oklab, var(--color-brand-dark) 35%, transparent); transition: text-decoration-color 0.2s; }
+  .m-link:hover { text-decoration-color: var(--color-brand-primary); }
+}
+@media (min-width: 64rem) {
+  .m-head { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; gap: 4rem; }
+  .m-head .m-lead { padding-bottom: 0.5rem; }
 }
 
-@media (max-width: 47.99rem) {
-  :root { --m-gutter: 1.25rem; --site-header-height: 4.25rem; }
-}
-
-body {
-  background: var(--ui-bg-page);
-  color: var(--ui-text-on-light);
-}
-
-::selection { background: var(--color-primary-container); color: var(--color-brand-dark); }
-
-:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
-  outline-offset: 3px;
-  border-radius: 0.25rem;
-}
-
-/* Rama treści: lewy margines z linią, prawy oddech. */
-.m-shell {
-  position: relative;
-  padding-left: var(--m-gutter);
-  padding-right: var(--m-edge);
-}
-.m-shell--bleed { padding-right: 0; }
-.m-inner { max-width: 90rem; }
-
-.m-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
-}
-
-.m-section {
-  position: relative;
-  padding-block: clamp(4.5rem, 3rem + 5vw, 8.5rem);
-}
-
-/* Tytuły sekcji: Rethink Sans, drugi fragment może przejść w akcent Literaty. */
-.m-title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(2.125rem, 1.35rem + 2.7vw, 4rem);
-  font-weight: 620;
-  line-height: 1.04;
-  letter-spacing: -0.032em;
-  color: var(--ui-text-on-light);
-  text-wrap: balance;
-}
-.m-serif {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  color: var(--color-brand-primary);
-}
-/* Nagłówek sekcji jako schodek: tytuł przy krawędzi, dopisek i opis o krok dalej. */
-.m-head { display: grid; gap: 1.25rem; max-width: 64rem; }
-.m-head__serif { display: block; padding-left: var(--m-indent); }
-.m-head__body { display: grid; gap: 0.75rem; justify-items: start; padding-left: var(--m-indent); }
-.m-head__body .m-lead { max-width: 52ch; }
-
-.m-lead {
-  margin: 0;
-  max-width: 46ch;
-  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
-  line-height: 1.6;
-  color: var(--ui-text-on-light-subtle);
-  text-wrap: pretty;
-}
-.m-small {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--ui-text-on-light-subtle);
-}
-.m-note {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-brand-primary);
-}
-
-/* Link tekstowy z podkreśleniem, wspólny język hover dla całej strony. */
-.m-link {
+/* Poza warstwą, bo globalna reguła button z foundations.css też jest poza warstwą i zmniejszałaby przycisk formularza. */
+.m-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  font-weight: 620;
-  color: var(--color-brand-primary);
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.4em;
-  text-decoration-color: color-mix(in oklab, var(--color-brand-primary) 30%, transparent);
-  transition: text-decoration-color 0.35s var(--m-ease), text-underline-offset 0.35s var(--m-ease);
-}
-.m-link:hover { text-decoration-color: var(--color-brand-accent); text-underline-offset: 0.5em; }
-
-/* Strzałka w kółku: koral jako drobny akcent. */
-.m-arrow {
-  position: relative;
-  z-index: 1;
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 999px;
-  background: var(--color-brand-accent);
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.75rem;
+  border-radius: var(--ui-button-radius);
+  background: var(--color-brand-primary);
   color: var(--color-on-primary);
-  transition: transform 0.45s var(--m-ease);
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-align: center;
+  transition: background-color 0.2s;
 }
-.m-arrow svg { width: 0.9375rem; height: 0.9375rem; }
-.m-arrow--ghost { background: var(--color-primary-container); color: var(--color-brand-primary); }
-a:hover .m-arrow, button:hover .m-arrow { transform: rotate(45deg); }
-
-/* Przycisk główny: teal z koralową strzałką. */
-.m-button.ui-button {
-  height: 3.25rem;
-  padding: 0 0.4375rem 0 1.5rem;
-  gap: 1rem;
-  font-size: 1rem;
-  font-weight: 620;
-  box-shadow: none;
-}
-.m-button--light.ui-button { background: var(--color-surface); color: var(--color-brand-dark); }
-.m-button--light.ui-button::after { background: var(--color-primary-container); }
-.m-button--light.ui-button:hover { color: var(--color-brand-dark); }
-
-/* Organiczny brzeg między płaszczyznami (DEC-02). */
-.m-edge {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: clamp(2.5rem, 1.5rem + 3.5vw, 6rem);
-  pointer-events: none;
-}
-.m-edge path { fill: currentColor; }
-.m-edge--top { bottom: calc(100% - 1px); }
-.m-edge--bottom { top: calc(100% - 1px); transform: scaleY(-1); }
-
-/* Zdjęcie od treści do prawej krawędzi ekranu. */
-.m-photo { position: relative; overflow: hidden; background: var(--m-mint); }
-.m-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-@media (prefers-reduced-motion: reduce) {
-  .m-arrow, .m-link { transition: none; }
-}
+.m-cta:hover { background: var(--color-brand-dark); }
+.m-cta:disabled { opacity: 0.6; }

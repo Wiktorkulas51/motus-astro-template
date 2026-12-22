@@ -2,9 +2,6 @@
 // Why: formularz czyta pola i komunikaty z form-messages.json, więc wdrożenie zmienia treść bez
 // dotykania znaczników. Wybór usługi to dostępny Select ze Starwind (klawiatura, ARIA, ukryte pole
 // formularza), ostylowany pod system szablonu, bo natywnej listy opcji nie da się ostylować.
-import Heading from '@components/ui/atoms/Heading.astro';
-import Text from '@components/ui/atoms/Text.astro';
-import Button from '@components/ui/atoms/Button.astro';
 import Input from '@components/ui/atoms/Input.astro';
 import Textarea from '@components/ui/atoms/Textarea.astro';
 import Label from '@components/ui/atoms/Label.astro';
@@ -42,8 +39,8 @@ const fieldId = (name: string) => `contact-${name}`;
   data-msg-invalid={m.validation.invalid}
 >
   <div class="contact-form__head">
-    <Heading level={2} variant="feature-title">{m.heading}</Heading>
-    {m.intro && <Text variant="body" class="contact-form__intro">{m.intro}</Text>}
+    <h2 class="m-name">{m.heading}</h2>
+    {m.intro && <p class="max-w-[52ch] text-lg leading-snug">{m.intro}</p>}
   </div>
 
   <div class="contact-form__grid">
@@ -91,10 +88,7 @@ const fieldId = (name: string) => `contact-${name}`;
   <p class="contact-form__consent">{m.rodoConsent} <a href={formatInternalLink(m.privacyHref)}>{m.privacyLinkLabel}</a>.</p>
 
   <div class="contact-form__footer">
-    <Button type="submit" variant="primary" size="lg" class="m-button" data-contact-submit>
-      {m.submitLabel}
-      <span class="m-arrow" slot="icon-right" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-    </Button>
+    <button type="submit" class="m-cta w-full sm:w-auto" data-contact-submit>{m.submitLabel}</button>
     <p class="contact-form__status" role="status" aria-live="polite" data-contact-status></p>
   </div>
 </form>
@@ -103,6 +97,13 @@ const fieldId = (name: string) => `contact-${name}`;
   import { bindValidationMessages } from '@/scripts/form-validation';
 
   bindValidationMessages(document, '[data-contact-form]');
+
+  // Szczebel zaznaczony w hero trafia do wiadomości, żeby pacjent nie opisywał go drugi raz.
+  document.addEventListener('astro:page-load', () => {
+    const message = document.querySelector<HTMLTextAreaElement>('[data-contact-form] textarea');
+    if (!message || message.value) return;
+    try { message.value = sessionStorage.getItem('motus-visit-note') ?? ''; } catch { /* storage blocked */ }
+  });
 
   // Dlaczego: przy pustym endpoint formularz tylko pokazuje komunikat z danych (podgląd szablonu bez
   // backendu). Z endpointem wysyła FormData przez fetch i pokazuje wynik bez przeładowania.
@@ -150,7 +151,6 @@ const fieldId = (name: string) => `contact-${name}`;
     display: grid;
     gap: 0.5rem;
   }
-  .contact-form__intro { color: var(--ui-text-on-light-subtle); }
   .contact-form__grid {
     display: grid;
     gap: 1.25rem 1rem;
@@ -163,7 +163,7 @@ const fieldId = (name: string) => `contact-${name}`;
   .contact-form .ui-form-label {
     margin: 0;
     color: var(--ui-text-on-light);
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 600;
   }
   .contact-form__required { color: var(--color-brand-primary); }
@@ -175,11 +175,11 @@ const fieldId = (name: string) => `contact-${name}`;
     width: 100%;
     min-height: 3.5rem;
     padding: 0.875rem 1.125rem;
-    border: 1px solid color-mix(in oklab, var(--color-brand-dark) 10%, transparent);
-    border-radius: var(--ui-radius-lg);
-    background: var(--color-brand-light);
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
     color: var(--ui-text-on-light);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     box-shadow: none;
     transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
   }
@@ -189,7 +189,7 @@ const fieldId = (name: string) => `contact-${name}`;
   }
   .contact-form .ui-form-input::placeholder,
   .contact-form .ui-form-textarea::placeholder {
-    color: color-mix(in oklab, var(--color-brand-dark) 40%, transparent);
+    color: color-mix(in oklab, var(--color-brand-dark) 62%, transparent);
   }
   .contact-form .ui-form-input:hover,
   .contact-form .ui-form-textarea:hover,
@@ -202,9 +202,8 @@ const fieldId = (name: string) => `contact-${name}`;
   .contact-form .contact-select__trigger[data-popup-open],
   .contact-form .contact-select__trigger[aria-expanded='true'] {
     outline: none;
-    border-color: var(--color-brand-primary);
-    background: var(--color-surface);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-brand-accent) 45%, transparent);
+    border-color: var(--color-brand-dark);
+    box-shadow: none;
   }
 
   .contact-select { width: 100%; }
@@ -218,30 +217,21 @@ const fieldId = (name: string) => `contact-${name}`;
     cursor: pointer;
   }
   .contact-form .contact-select__trigger[data-placeholder] [data-slot='select-value'] {
-    color: color-mix(in oklab, var(--color-brand-dark) 40%, transparent);
+    color: color-mix(in oklab, var(--color-brand-dark) 62%, transparent);
   }
   .contact-form .contact-select__trigger [data-slot='select-icon'] {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: var(--ui-radius-full);
-    background: var(--color-surface);
-    color: var(--color-brand-primary);
-    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+    transition: transform 300ms var(--m-ease);
   }
   .contact-form .contact-select__trigger[data-popup-open] [data-slot='select-icon'],
   .contact-form .contact-select__trigger[aria-expanded='true'] [data-slot='select-icon'] {
     transform: rotate(180deg);
-    background: var(--color-brand-accent);
-    color: var(--color-brand-dark);
   }
 
   /* Lista renderuje się w portalu poza formularzem, więc style są zakotwiczone na własnej klasie. */
   .contact-select__content {
     padding: 0.375rem;
-    border: 1px solid color-mix(in oklab, var(--color-brand-dark) 8%, transparent);
-    border-radius: var(--ui-radius-lg);
+    border: 0;
+    border-radius: 0.5rem;
     background: var(--color-surface);
     color: var(--ui-text-on-light);
     box-shadow: 0 1.25rem 2.5rem -1rem color-mix(in oklab, var(--color-brand-dark) 30%, transparent);
@@ -255,7 +245,7 @@ const fieldId = (name: string) => `contact-${name}`;
     border: 0;
     border-radius: var(--ui-radius-md);
     box-shadow: none;
-    font-size: 0.9375rem;
+    font-size: 1.0625rem;
     cursor: pointer;
   }
   .contact-select__item.contact-select__item[data-highlighted] {
@@ -275,9 +265,8 @@ const fieldId = (name: string) => `contact-${name}`;
   .contact-form__consent {
     margin: 0;
     max-width: 60ch;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
-    color: var(--ui-text-on-light-subtle);
   }
   .contact-form__consent a {
     color: var(--ui-text-on-light);
@@ -294,11 +283,10 @@ const fieldId = (name: string) => `contact-${name}`;
   .contact-form__status {
     margin: 0;
     max-width: 48ch;
-    font-size: 0.9375rem;
-    color: var(--ui-text-on-light-subtle);
+    font-size: 1.0625rem;
   }
   .contact-form__status:empty { display: none; }
-  .contact-form__status[data-tone='success'] { color: var(--color-brand-primary); font-weight: 600; }
+  .contact-form__status[data-tone='success'] { font-weight: 600; }
   .contact-form__status[data-tone='error'] { color: var(--color-error, var(--ui-text-on-light)); font-weight: 600; }
 
   @media (min-width: 40rem) {

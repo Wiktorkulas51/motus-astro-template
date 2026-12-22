@@ -1,42 +1,42 @@
 {
   "seo": {
-    "title": "Different needs. A conversation about the next step.",
-    "description": "Three short patient stories show the questions a consultation can start with. We do not promise a treatment outcome or a return to full fitness."
+    "title": "Patient stories | Motus Physiotherapy",
+    "description": "A desk, stairs and a chair. Three stories about what people bring to a physiotherapist."
   },
   "label": "Patient stories",
   "heroImage": {
-    "alt": "Calm physiotherapy conversation with a clothed adult",
-    "src": "/images/motus/motus-therapy-back.webp"
+    "alt": "The Motus hall with wall bars, a bench and a parquet floor",
+    "src": "/images/motus/motus-hall.webp"
   },
   "tagline": "Patient stories",
-  "title": "Different needs. A conversation about the next step.",
-  "lead": "Three short patient stories show the questions a consultation can start with. Every case is different, so every plan starts with an assessment.",
+  "title": "Why they came to us",
+  "lead": "Three people and three things they wanted to do again. Each plan was different, because each began with an assessment.",
   "sections": [
     {
-      "heading": "Back to everyday activities",
-      "body": "Mr Tomasz, 41, works at a desk. For several months he has had back pain after a full day of sitting. At the first conversation he talked through his habits and commute, and together we agreed where to start.",
+      "heading": "Sit through the working day",
+      "body": "Mr Tomasz, 41, works at a desk and his back hurt every afternoon. At the first visit we checked how he bends and how his chair is set. He left with three exercises for a break at work.",
       "image": {
-        "alt": "Man in a T-shirt talking with a physiotherapist about back movement",
-        "placeholder": "Calm conversation about movement and everyday habits.",
-        "src": "/images/motus/motus-therapy-back.webp"
+        "src": "/images/motus/motus-story-desk.webp",
+        "alt": "Man in a shirt practising a forward bend at the wall bars next to a physiotherapist",
+        "placeholder": "Man in a shirt practising a forward bend at the wall bars next to a physiotherapist."
       }
     },
     {
-      "heading": "Movement after surgery",
-      "body": "Mr Krzysztof, 58, came with recommendations from his surgeon after knee surgery. He wanted to know how to return to walks safely. We set the plan step by step and review it at each visit.",
+      "heading": "Climb the stairs",
+      "body": "Mr Krzysztof, 58, came after knee surgery with his surgeon's recommendations. We started with one low step. At each visit we check if it is time for a higher one.",
       "image": {
-        "alt": "Person in clothing working on knee movement with a physiotherapist",
-        "placeholder": "Knee movement exercises under a physiotherapist's supervision.",
-        "src": "/images/motus/motus-therapy-knee.webp"
+        "src": "/images/motus/motus-story-knee.webp",
+        "alt": "Man in shorts placing one foot on a low wooden step",
+        "placeholder": "Man in shorts placing one foot on a low wooden step."
       }
     },
     {
-      "heading": "Everyday independence",
-      "body": "Mr Edward, 72, wanted to stand up from a chair on his own again and go shopping without worry. At the first visit he talked about what matters most to him, and we agreed how his daughter can support him between visits.",
+      "heading": "Get up from a chair",
+      "body": "Mr Edward, 72, wanted to stand up without help and do his own shopping. He practises at home, and his daughter knows when to help and when just to stand by.",
       "image": {
-        "alt": "Older adult practising standing up from a chair with a physiotherapist in the clinic",
-        "placeholder": "Standing up from a chair at a calm pace.",
-        "src": "/images/motus/motus-therapy-senior.webp"
+        "src": "/images/motus/motus-story-chair.webp",
+        "alt": "Older man getting up from a chair with his daughter standing by",
+        "placeholder": "Older man getting up from a chair with his daughter standing by."
       }
     }
   ],

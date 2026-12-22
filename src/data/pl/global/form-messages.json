@@ -14,7 +14,7 @@
   "privacyLinkLabel": "polityką prywatności",
   "privacyHref": "/privacy-policy/",
   "heading": "Zapytaj o pierwszą wizytę",
-  "intro": "Napisz, z czym przychodzisz i kiedy możesz przyjść. Oddzwonimy w ciągu jednego dnia roboczego i zaproponujemy termin. Nie wpisuj szczegółów leczenia, omówimy je na wizycie.",
+  "intro": "Nie wpisuj szczegółów leczenia, omówimy je na wizycie.",
   "endpoint": "",
   "demoMessage": "Formularz nie wysyła jeszcze wiadomości. Zadzwoń lub napisz do nas, a ustalimy termin.",
   "validation": {

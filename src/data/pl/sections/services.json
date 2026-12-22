@@ -1,6 +1,6 @@
 {
-  "title": "Wsparcie dopasowane do Twojej codzienności.",
-  "description": "Sześć obszarów fizjoterapii i jedno miejsce na Twoje pytania. Wspólnie omawiamy zakres i kolejny krok. Czas i liczbę wizyt ustalamy indywidualnie.",
+  "title": "Dłuższy szczebel, dłuższa wizyta",
+  "description": "Długość szczebla to czas wizyty. Cena obejmuje całą wizytę.",
   "link": {
     "label": "Usługi i ceny",
     "href": "/services/"
@@ -8,72 +8,72 @@
   "items": [
     {
       "title": "Terapia manualna",
-      "description": "Konsultacja i indywidualnie dobrana praca manualna.",
+      "description": "Gdy boli lub ciągnie, a nie wiesz dlaczego. Badanie i praca rękami.",
       "href": "/services/manual-therapy-and-massage/",
       "image": {
-        "alt": "Fizjoterapeutka ocenia ruch barku siedzącego mężczyzny w koszulce",
-        "placeholder": "Spokojna sesja fizjoterapii uzgodniona z pacjentem.",
-        "src": "/images/motus/motus-manual.webp"
+        "alt": "Terapeutka sprawdza ruch barku",
+        "placeholder": "Terapeutka sprawdza ruch barku.",
+        "src": "/images/motus/motus-service-manual.webp"
       },
       "price": "200 zł",
       "duration": "50 min"
     },
     {
       "title": "Rehabilitacja po urazach i operacjach",
-      "description": "Plan uwzględniający etap powrotu do aktywności i otrzymane zalecenia lekarskie.",
+      "description": "Gdy wracasz do sprawności po złamaniu, skręceniu albo zabiegu.",
       "href": "/services/rehabilitation-and-sport/",
       "image": {
-        "alt": "Fizjoterapeuta wspiera kobietę podczas ćwiczenia równowagi przy poręczach",
-        "placeholder": "Spokojna sesja fizjoterapii uzgodniona z pacjentem.",
-        "src": "/images/motus/motus-rehabilitation.webp"
+        "alt": "Ćwiczenie przy drabinkach",
+        "placeholder": "Ćwiczenie przy drabinkach.",
+        "src": "/images/motus/motus-visit-plan.webp"
       },
       "price": "200 zł",
       "duration": "50 min"
     },
     {
       "title": "Fizjoterapia sportowa",
-      "description": "Dla osób uprawiających sport amatorsko. Rozmowa o ruchu, obciążeniach i powrocie do treningu.",
+      "description": "Gdy trening boli albo chcesz wrócić do niego po przerwie.",
       "href": "/services/rehabilitation-and-sport/",
       "image": {
-        "alt": "Fizjoterapeutka ocenia kostkę siedzącej biegaczki ze stopą na stopniu",
-        "placeholder": "Spokojna sesja fizjoterapii uzgodniona z pacjentem.",
-        "src": "/images/motus/motus-sport.webp"
+        "alt": "Biegaczka stoi na jednej nodze przy drabinkach",
+        "placeholder": "Biegaczka stoi na jednej nodze przy drabinkach.",
+        "src": "/images/motus/motus-service-sport.webp"
       },
       "price": "220 zł",
       "duration": "50 min"
     },
     {
       "title": "Fizjoterapia uroginekologiczna",
-      "description": "Dyskretna rozmowa i uzgodniona z Tobą ocena, również po porodzie.",
+      "description": "W ciąży, po porodzie i przy nietrzymaniu moczu. Osobny, zamykany gabinet.",
       "href": "/services/pelvic-health-and-home-visits/",
       "image": {
-        "alt": "Dyskretna konsultacja fizjoterapeutki z ubraną kobietą",
-        "placeholder": "Spokojna sesja fizjoterapii uzgodniona z pacjentem.",
-        "src": "/images/motus/motus-pelvic-health.webp"
+        "alt": "Rozmowa w osobnym gabinecie",
+        "placeholder": "Rozmowa w osobnym gabinecie.",
+        "src": "/images/motus/motus-service-pelvic.webp"
       },
       "price": "220 zł",
       "duration": "50 min"
     },
     {
       "title": "Masaż",
-      "description": "Obszar i rodzaj masażu omawiamy przed rozpoczęciem.",
+      "description": "Kark, plecy, nogi albo całe ciało. Miejsce i siłę ustalasz Ty.",
       "href": "/services/manual-therapy-and-massage/",
       "image": {
-        "alt": "Fizjoterapeutka masuje bark i ramię siedzącej osoby przez koszulkę",
-        "placeholder": "Spokojna sesja fizjoterapii uzgodniona z pacjentem.",
-        "src": "/images/motus/motus-massage.webp"
+        "alt": "Praca na barku siedzącego mężczyzny",
+        "placeholder": "Praca na barku siedzącego mężczyzny.",
+        "src": "/images/motus/motus-service-manual.webp"
       },
       "price": "160 zł",
       "duration": "40 min"
     },
     {
       "title": "Wizyty domowe",
-      "description": "Dla osób, którym trudno dojechać, i ich bliskich. Koszt dojazdu ustalamy indywidualnie.",
+      "description": "Gdy trudno Ci dojechać. Przywozimy sprzęt, dojazd wyceniamy przed wizytą.",
       "href": "/services/pelvic-health-and-home-visits/",
       "image": {
-        "alt": "Fizjoterapeutka rozmawia z seniorką i jej dorosłą córką w mieszkaniu",
-        "placeholder": "Spokojna sesja fizjoterapii uzgodniona z pacjentem.",
-        "src": "/images/motus/motus-home-visits.webp"
+        "alt": "Nauka wstawania z fotela w mieszkaniu",
+        "placeholder": "Nauka wstawania z fotela w mieszkaniu.",
+        "src": "/images/motus/motus-service-home.webp"
       },
       "price": "280 zł",
       "duration": "60 min"

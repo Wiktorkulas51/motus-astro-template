@@ -1,0 +1,368 @@
+---
+// Why: wyróżnik Motusa. Pacjent nie czyta o ruchu, tylko pokazuje swój: przesuwa znacznik po drabinkach
+// gimnastycznych do szczebla, przy którym się zatrzymuje, a postać rusza się razem z nim.
+// Szczebel niczego nie diagnozuje, trafia tylko do wiadomości. O wizycie decyduje przyczyna wybrana przez pacjenta.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+import { moves, nearestFrame, pluralKey, rungTop } from '@/scripts/reach-model';
+
+const { reach, services, team } = getContent(getLocale(Astro));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const image = (name: string) => `${base}/images/motus/${name}.webp`;
+const first = reach.moves[0];
+const firstMove = moves[first.id];
+const missingText = (goal: string, count: number) => reach.missing[pluralKey(count)].replace('{n}', String(count)).replace('{goal}', goal);
+const visits = reach.causes.map((cause) => {
+  const service = services.items[cause.service];
+  return { ...cause, title: service.title, duration: service.duration, price: service.price, member: team.members[cause.member].name };
+});
+const client = { copy: { missing: reach.missing, rung: reach.rung, doneNote: reach.doneNote, message: reach.message }, moves: reach.moves, visits };
+---
+
+<section class="reach" data-reach data-config={JSON.stringify(client)}>
+  <div class="reach__ask">
+    <h1 class="font-heading text-[clamp(3rem,7vw,7.5rem)] leading-[0.88] font-extrabold tracking-[-0.035em] text-balance">{reach.title}</h1>
+    <p class="mt-3 max-w-[40ch] leading-snug sm:text-lg lg:mt-6 lg:max-w-[24vw] xl:text-xl">{reach.description}</p>
+  </div>
+
+  <fieldset class="reach__moves">
+    <legend class="mb-2 font-semibold">{reach.movesLabel}</legend>
+    <div class="reach__options">
+      {reach.moves.map((move, index) => (
+        <label class="reach__option">
+          <input type="radio" name="reach-move" value={move.id} checked={index === 0} />
+          <span>{move.label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="reach__room" data-reach-room>
+    <img class="absolute inset-0 size-full" src={image('motus-wall-bars')} alt="" width="1536" height="1024" fetchpriority="high" />
+    <span class="reach__goal" style={`top:${rungTop(firstMove.goal)}%`} data-reach-goal>{first.goal}</span>
+    <span class="reach__rung" style={`top:${rungTop(firstMove.initial)}%`} data-reach-rung aria-hidden="true"></span>
+    {reach.moves.map((move, moveIndex) => {
+      const geometry = moves[move.id];
+      const shown = nearestFrame(geometry, geometry.initial);
+      return (
+        <div
+          class="reach__person"
+          style={`height:${geometry.scale * 100}%;left:${geometry.left}%`}
+          role="img"
+          aria-label={move.alt}
+          data-reach-person={move.id}
+          hidden={moveIndex !== 0}
+        >
+          {geometry.frames.map((frame, index) => (
+            <img
+              src={moveIndex === 0 ? image(`move-${move.id}-${frame.file}`) : undefined}
+              data-src={moveIndex === 0 ? undefined : image(`move-${move.id}-${frame.file}`)}
+              alt=""
+              width="800"
+              height="1200"
+              class:list={[moveIndex === 0 && index === shown && 'is-shown']}
+              draggable="false"
+            />
+          ))}
+        </div>
+      );
+    })}
+    <div
+      class="reach__tag"
+      style={`top:${rungTop(firstMove.initial)}%`}
+      role="slider"
+      tabindex="0"
+      aria-orientation="vertical"
+      aria-label={reach.handle}
+      aria-valuemin={Math.min(firstMove.start, firstMove.goal)}
+      aria-valuemax={Math.max(firstMove.start, firstMove.goal)}
+      aria-valuenow={firstMove.initial}
+      aria-valuetext={`${reach.rung} ${firstMove.initial}`}
+      data-reach-tag
+    >
+      <svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4-4 4 4M2 13l4 4 4-4" /></svg>
+      <span><span class="hidden lg:inline">{reach.rung} </span><b data-reach-number>{firstMove.initial}</b></span>
+    </div>
+  </div>
+
+  <div class="reach__side">
+    <fieldset class="reach__causes">
+      <legend class="mb-2.5 font-semibold">{reach.causesLabel}</legend>
+      <div class="flex flex-wrap gap-2">
+        {visits.map((visit, index) => (
+          <label class="reach__cause">
+            <input type="radio" name="reach-cause" value={visit.id} checked={index === 0} />
+            <span>{visit.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="reach__result">
+      <div aria-live="polite">
+        <p class="reach__missing" data-reach-missing>{missingText(first.missing, Math.abs(firstMove.goal - firstMove.initial))}</p>
+        <p class="mt-2 hidden" data-reach-done-note>{reach.doneNote}</p>
+        <p class="mt-4 hidden lg:block">{reach.visitLabel}</p>
+        <p class="reach__visit"><span data-reach-service>{visits[0].title}</span><span class="lg:hidden">,</span> <span class="reach__time" data-reach-time>{visits[0].duration}, {visits[0].price}</span></p>
+        <p class="hidden lg:block">{reach.with} <span data-reach-member>{visits[0].member}</span></p>
+      </div>
+      <a class="reach__book" href={formatInternalLink(reach.cta.href)} data-reach-book>{reach.cta.label}</a>
+    </div>
+    <p class="reach__disclaimer">{reach.disclaimer}</p>
+  </div>
+</section>
+
+<script>
+  import { moves, nearestFrame, pluralKey, rungTop, PLATE } from '@/scripts/reach-model';
+
+  type MoveId = keyof typeof moves;
+  let stop: AbortController | undefined;
+
+  const setup = () => {
+    stop?.abort();
+    const root = document.querySelector<HTMLElement>('[data-reach]');
+    if (!root) return;
+    stop = new AbortController();
+    const { signal } = stop;
+    const find = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-reach-${name}]`)!;
+    const { copy, moves: labels, visits } = JSON.parse(root.dataset.config!);
+    const room = find('room');
+    const tag = find('tag');
+    const rungBar = find('rung');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Każda czynność pamięta swój szczebel, więc przełączanie nie kasuje odpowiedzi.
+    const rungs = Object.fromEntries(Object.entries(moves).map(([id, move]) => [id, move.initial])) as Record<MoveId, number>;
+    let id: MoveId = labels[0].id;
+    let frame = nearestFrame(moves[id], rungs[id]);
+    let timer = 0;
+
+    const person = () => root.querySelector<HTMLElement>(`[data-reach-person="${id}"]`)!;
+    const load = (el: HTMLElement) => el.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((img) => {
+      img.src = img.dataset.src!;
+      img.removeAttribute('data-src');
+    });
+    const showFrame = (index: number) => {
+      frame = index;
+      person().querySelectorAll('img').forEach((img, i) => img.classList.toggle('is-shown', i === index));
+    };
+    // Postać przechodzi przez wszystkie klatki po drodze, inaczej skok o kilka szczebli wygląda jak podmiana zdjęcia.
+    const walkTo = (index: number) => {
+      window.clearTimeout(timer);
+      if (calm) { showFrame(index); return; }
+      const step = () => {
+        if (frame === index) return;
+        showFrame(frame + Math.sign(index - frame));
+        timer = window.setTimeout(step, 70);
+      };
+      step();
+    };
+    const place = (rung: number) => {
+      tag.style.top = rungBar.style.top = `${rungTop(rung)}%`;
+    };
+    const answer = () => {
+      const move = moves[id];
+      const label = labels.find((item: { id: string }) => item.id === id);
+      const rung = rungs[id];
+      const left = Math.abs(move.goal - rung);
+      find('number').textContent = String(rung);
+      find('missing').textContent = left ? copy.missing[pluralKey(left)].replace('{n}', left).replace('{goal}', label.missing) : label.done;
+      find('done-note').classList.toggle('lg:block', left === 0);
+      find('goal').hidden = left === 0;
+      tag.setAttribute('aria-valuemin', String(Math.min(move.start, move.goal)));
+      tag.setAttribute('aria-valuemax', String(Math.max(move.start, move.goal)));
+      tag.setAttribute('aria-valuenow', String(rung));
+      tag.setAttribute('aria-valuetext', `${copy.rung} ${rung}. ${find('missing').textContent}`);
+    };
+    const clamp = (rung: number) => {
+      const { start, goal } = moves[id];
+      return Math.min(Math.max(rung, Math.min(start, goal)), Math.max(start, goal));
+    };
+    const set = (rung: number) => {
+      rungs[id] = Math.round(clamp(rung));
+      place(rungs[id]);
+      walkTo(nearestFrame(moves[id], rungs[id]));
+      answer();
+    };
+    const rungAt = (clientY: number) => {
+      const box = room.getBoundingClientRect();
+      return clamp(1 + (PLATE.firstRung - ((clientY - box.top) / box.height) * PLATE.height) / PLATE.rungGap);
+    };
+
+    let grabbed = 0;
+    tag.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      tag.focus({ preventScroll: true });
+      tag.setPointerCapture(event.pointerId);
+      const box = tag.getBoundingClientRect();
+      grabbed = event.clientY - (box.top + box.height / 2);
+      root.classList.add('is-dragging');
+    }, { signal });
+    tag.addEventListener('pointermove', (event) => {
+      if (!root.classList.contains('is-dragging')) return;
+      const rung = rungAt(event.clientY - grabbed);
+      place(rung);
+      walkTo(nearestFrame(moves[id], rung));
+      rungs[id] = Math.round(rung);
+      answer();
+    }, { signal });
+    const release = () => {
+      if (!root.classList.contains('is-dragging')) return;
+      root.classList.remove('is-dragging');
+      set(rungs[id]);
+    };
+    tag.addEventListener('pointerup', release, { signal });
+    tag.addEventListener('pointercancel', release, { signal });
+    room.addEventListener('click', (event) => {
+      if (!tag.contains(event.target as Node)) set(rungAt(event.clientY));
+    }, { signal });
+    tag.addEventListener('keydown', (event) => {
+      const { start, goal } = moves[id];
+      const next: Record<string, number> = {
+        ArrowUp: rungs[id] + 1, ArrowRight: rungs[id] + 1, ArrowDown: rungs[id] - 1, ArrowLeft: rungs[id] - 1,
+        PageUp: rungs[id] + 3, PageDown: rungs[id] - 3, Home: Math.min(start, goal), End: Math.max(start, goal),
+      };
+      if (!(event.key in next)) return;
+      event.preventDefault();
+      set(next[event.key]);
+    }, { signal });
+
+    root.addEventListener('change', (event) => {
+      const input = event.target as HTMLInputElement;
+      if (input.name === 'reach-move') {
+        window.clearTimeout(timer);
+        person().hidden = true;
+        id = input.value as MoveId;
+        load(person());
+        person().hidden = false;
+        const goal = find('goal');
+        goal.textContent = labels.find((item: { id: string }) => item.id === id).goal;
+        goal.style.top = `${rungTop(moves[id].goal)}%`;
+        showFrame(0);
+        set(rungs[id]);
+      } else {
+        const visit = visits.find((item: { id: string }) => item.id === input.value);
+        find('service').textContent = visit.title;
+        find('time').textContent = `${visit.duration}, ${visit.price}`;
+        find('member').textContent = visit.member;
+      }
+    }, { signal });
+
+    // Dane o zdrowiu nie trafiają do adresu strony. Zostają w tej karcie, dopóki pacjent sam nie wyśle formularza.
+    find('book').addEventListener('click', () => {
+      const cause = visits.find((item: { id: string }) => item.id === root.querySelector<HTMLInputElement>('[name="reach-cause"]:checked')!.value);
+      const label = labels.find((item: { id: string }) => item.id === id);
+      const text = copy.message.replace('{note}', label.note).replace('{n}', rungs[id]).replace('{cause}', cause.label.toLowerCase()).replace('{service}', cause.title);
+      try { sessionStorage.setItem('motus-visit-note', text); } catch { /* storage blocked: the form simply opens empty */ }
+    }, { signal });
+
+    const idle = window.setTimeout(() => root.querySelectorAll<HTMLElement>('[data-reach-person]').forEach(load), 1500);
+    signal.addEventListener('abort', () => { window.clearTimeout(idle); window.clearTimeout(timer); });
+
+    // Przeglądarka przywraca zaznaczone pola po powrocie, więc widok musi się do nich dopasować.
+    root.querySelectorAll<HTMLInputElement>('input:checked').forEach((input) => {
+      if (!input.defaultChecked) input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    // Jeden ruch na wejściu pokazuje, że postać się rusza.
+    if (!calm && id === labels[0].id) { showFrame(0); timer = window.setTimeout(() => walkTo(nearestFrame(moves[id], rungs[id])), 500); }
+  };
+  document.addEventListener('astro:page-load', setup);
+</script>
+
+<style is:global>
+  .reach { position: relative; display: flex; flex-direction: column; overflow: clip; background: var(--color-wall); color: var(--color-brand-dark); }
+  .reach__room { position: relative; aspect-ratio: 3 / 2; cursor: pointer; user-select: none; }
+  .reach__person { position: absolute; bottom: 3.2%; aspect-ratio: 2 / 3; pointer-events: none; filter: drop-shadow(0.75rem 0.5rem 0.5rem color-mix(in oklab, var(--color-brand-dark) 32%, transparent)); }
+  .reach__person[hidden], .reach__goal[hidden] { display: none; }
+  .reach__person img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+  .reach__person img.is-shown { visibility: visible; }
+
+  /* Czerwona taśma na szczeblu, multiply zostawia rysunek drewna i cień walca. */
+  .reach__rung { position: absolute; left: 30.6%; width: 38.8%; height: 1.95%; translate: 0 -50%; background: var(--color-tape); mix-blend-mode: multiply; pointer-events: none; }
+  .reach__tag {
+    position: absolute;
+    right: 29.2%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 3.25rem;
+    padding: 0 1.125rem 0 0.875rem;
+    translate: 0 -50%;
+    border-radius: 0.5rem;
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: grab;
+    touch-action: none;
+  }
+  .reach__tag b { display: inline-block; min-width: 1.2em; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .reach__tag svg { width: 0.75rem; }
+  .reach__tag:focus-visible { outline: 3px solid var(--color-brand-dark); outline-offset: 3px; border-radius: 0.5rem; }
+  .is-dragging .reach__tag, .is-dragging .reach__room { cursor: grabbing; }
+  .reach__goal { position: absolute; z-index: 1; left: 30.6%; translate: 0 -50%; padding: 0.25rem 0.75rem; border-radius: 0.375rem; background: var(--color-beech-pale); font-weight: 600; white-space: nowrap; pointer-events: none; }
+  .reach:not(.is-dragging) :is(.reach__tag, .reach__rung) { transition: top 0.35s var(--m-ease); }
+
+  .reach__option input, .reach__cause input { position: absolute; opacity: 0; pointer-events: none; }
+  .reach__option, .reach__cause { position: relative; cursor: pointer; }
+  .reach__option span { display: block; font-family: var(--font-heading); font-weight: 600; transition: color 0.2s, background-color 0.2s; }
+  .reach__cause span { display: block; padding: 0.5rem 0.875rem; border-radius: 0.5rem; background: color-mix(in oklab, var(--color-surface) 45%, transparent); font-weight: 550; transition: background-color 0.2s, color 0.2s; }
+  .reach__cause:hover span { background: var(--color-surface); }
+  .reach__cause input:checked + span { background: var(--color-brand-dark); color: var(--color-on-secondary); }
+  :is(.reach__option, .reach__cause) input:focus-visible + span { outline: 3px solid var(--color-brand-dark); outline-offset: 3px; }
+  .reach__book { display: grid; place-items: center; min-height: 3.5rem; margin-top: 1.5rem; border-radius: var(--ui-button-radius); background: var(--color-brand-primary); color: var(--color-on-primary); font-size: 1.125rem; font-weight: 650; transition: background-color 0.2s; }
+  .reach__book:hover { background: var(--color-brand-dark); }
+
+  .reach__missing { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.015em; }
+
+  @media (max-width: 63.99rem) {
+    .reach { background: var(--color-wall) var(--m-wall); }
+    .reach__ask { padding: 0.5rem var(--m-page) 0; }
+    .reach__moves { margin: 1rem var(--m-page) 0; }
+    .reach__options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.375rem; }
+    .reach__option span { display: grid; place-items: center; height: 100%; min-height: 3rem; padding: 0.375rem; border-radius: 0.5rem; background: color-mix(in oklab, var(--color-surface) 45%, transparent); text-align: center; line-height: 1.15; }
+    .reach__option input:checked + span { background: var(--color-brand-dark); color: var(--color-on-secondary); }
+    /* Kadr sali szerszy niż telefon: widać drabinki od słupka do słupka, ściana ucieka na boki, a pusty pas
+       nad drabinkami chowa się pod wyborem czynności. */
+    .reach__room { flex: none; width: max(100%, 35rem); margin: -2.5rem 0 0 min(0px, 50% - 17.5rem); -webkit-mask-image: linear-gradient(transparent 6%, #000 16%); mask-image: linear-gradient(transparent 6%, #000 16%); }
+    .reach__moves { position: relative; z-index: 3; }
+    .reach__goal { font-size: 0.875rem; }
+    .reach__side { display: contents; }
+    .reach__causes { padding: 1.75rem var(--m-page) 0; }
+    /* Bez float przeglądarka kładzie legend na górnej krawędzi pola, poza jego tłem. */
+    .reach__causes legend { float: left; width: 100%; }
+    .reach__causes legend + div { clear: both; }
+    .reach__causes, .reach__disclaimer { background: var(--color-beech); }
+    .reach__disclaimer { order: 1; padding: 1.25rem var(--m-page) 1.5rem; font-size: 0.9375rem; line-height: 1.4; }
+    .reach__cause span { background: color-mix(in oklab, var(--color-surface) 50%, transparent); }
+    /* Wynik jedzie na dole ekranu, dopóki widać drabinki, więc każdy ruch znacznika ma odpowiedź pod palcem. */
+    .reach__result { position: sticky; bottom: 0; z-index: 4; order: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; align-items: center; padding: 0.875rem var(--m-page) calc(0.875rem + env(safe-area-inset-bottom, 0px)); background: var(--color-brand-dark); color: var(--color-on-secondary); }
+    .reach__visit { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.3; }
+    .reach__book { min-height: 3.25rem; margin: 0; padding-inline: 1rem; font-size: 1rem; line-height: 1.15; text-align: center; max-width: 8.5rem; }
+    .reach__book:hover { background: var(--color-tape); }
+  }
+  @media (min-width: 64rem) {
+    /* Zdjęcie sali jest sceną, a teksty stoją na gołej ścianie po obu stronach drabinek, na jednej linii nad listwą. */
+    .reach { display: grid; grid-template-columns: calc(28.5vw - var(--m-page)) minmax(0, 1fr) calc(26.5vw - var(--m-page)); grid-template-rows: 1fr auto; min-height: max(41rem, min(100svh - var(--site-header-height), 60vw)); padding: 2vh var(--m-page) 7vw; }
+    .reach__room { position: absolute; bottom: 0; left: 50%; height: max(100%, 66.7vw); translate: -50% 0; }
+    .reach__ask, .reach__moves, .reach__side { position: relative; z-index: 1; pointer-events: none; }
+    .reach__ask { grid-area: 1 / 1; align-self: end; }
+    .reach__moves { grid-area: 2 / 1; margin-top: clamp(1.75rem, 2.6vw, 2.75rem); }
+    .reach__side { grid-area: 1 / 3 / 3 / 4; align-self: end; }
+    :is(.reach__moves, .reach__side) :is(label, a) { pointer-events: auto; }
+    .reach__option span { padding: 0.3125rem 0; font-size: clamp(1.375rem, 1.75vw, 1.875rem); line-height: 1.2; letter-spacing: -0.01em; text-decoration: underline 3px transparent; text-underline-offset: 0.22em; }
+    .reach__option:hover span { text-decoration-color: color-mix(in oklab, var(--color-brand-dark) 40%, transparent); }
+    .reach__option input:checked + span { text-decoration-color: var(--color-brand-primary); }
+    .reach__result { margin-top: 2rem; }
+    .reach__missing { font-size: clamp(1.75rem, 2.5vw, 2.75rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+    .reach__visit { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+    .reach__time { display: block; margin-top: 0.25rem; font-size: 1.125rem; font-weight: 600; }
+    .reach__disclaimer { margin-top: 0.875rem; font-size: 0.9375rem; line-height: 1.4; text-wrap: balance; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reach :is(.reach__tag, .reach__rung) { transition: none; }
+  }
+</style>

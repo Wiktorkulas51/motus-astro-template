@@ -4,7 +4,7 @@
 // Executed PO clean-dist.mjs to ignore dev-only pages.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BUILD_SCOPE } from '../../site.config.mjs';
+import { BUILD_SCOPE, SITE_BASE_PATH } from '../../site.config.mjs';
 
 const dist = path.resolve('dist');
 const PRUNABLE_DIRS = [
@@ -60,7 +60,8 @@ function collectReferencedAssets() {
   for (const file of collectFiles(dist)) {
     if (!SCANNABLE_EXTENSIONS.has(path.extname(file).toLowerCase())) continue;
 
-    const content = fs.readFileSync(file, 'utf8');
+    // Components build some URLs themselves, so a preview build already has its base path (/preview/<slug>/) in them.
+    const content = fs.readFileSync(file, 'utf8').replaceAll(SITE_BASE_PATH, '/');
     for (const match of content.matchAll(assetUrl)) {
       const reference = match[1].replace(/^\/+/, '').replace(/\\/g, '/').toLowerCase();
       if (reference) referenced.add(reference);

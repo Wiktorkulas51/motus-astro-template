@@ -1,37 +1,41 @@
 {
   "seo": {
-    "title": "Pelvic health physiotherapy and home visits.",
-    "description": "Two ways to make room for individual needs: a private pelvic health consultation, including after childbirth, or a visit arranged at home when travel is difficult. The service respects your choices and does not promise a clinical result."
+    "title": "Pelvic health physiotherapy and home visits in Poznań | Motus",
+    "description": "Pelvic health PLN 220 for 50 minutes in a separate room. Home visit PLN 280 for 60 minutes plus travel."
   },
   "label": "Pelvic health and home visits",
   "heroImage": {
-    "alt": "Private consultation between a female physiotherapist and a fully clothed woman",
-    "note": "Privacy, consent and practical arrangements",
-    "src": "/images/motus/motus-pelvic-health.webp"
+    "alt": "Physiotherapist talking with a patient in a small room with the door closed",
+    "src": "/images/motus/motus-service-pelvic.webp"
   },
   "tagline": "Pelvic health and home visits",
-  "title": "Pelvic health physiotherapy and home visits.",
-  "lead": "A private pelvic health consultation, including after childbirth, or a home visit when travel is difficult. We discuss your priorities, explain the proposed scope and agree on practical arrangements with you.",
+  "title": "Pelvic health and home visits",
+  "lead": "A conversation behind a closed door, or in your own home. You decide on the scope.",
   "sections": [
     {
-      "heading": "What happens at a pelvic health consultation?",
-      "body": "We start with a private conversation about what you want to discuss. The physiotherapist explains any proposed assessment and asks for your agreement. Booking alone is not consent to an intimate examination. We discuss the scope separately, and you can decline or stop."
+      "heading": "What is a pelvic health visit like?",
+      "body": "It starts with a conversation in a separate room. Booking does not mean you agree to an internal examination. We ask about it separately and you can refuse."
     },
     {
-      "heading": "How are home visits arranged?",
-      "body": "When travel is difficult, we discuss whether a home visit is an option. We agree on the area, travel cost, space needed and the presence of a relative before the appointment. Availability and the scope of the visit require individual confirmation."
+      "heading": "What can I come with?",
+      "body": "Bladder leaks, pain in pregnancy, after birth or after surgery. You can also simply ask if this is the right place."
     },
     {
-      "heading": "Prices and appointment length",
-      "body": "Pelvic health physiotherapy: PLN 220 / 50 min. Home visit: PLN 280 / 60 min. The travel area and any travel charge are agreed individually. The duration and number of appointments depend on the assessment."
+      "heading": "How do I prepare my home?",
+      "body": "A chair and free space the size of a mat are enough. We bring the rest.",
+      "image": {
+        "src": "/images/motus/motus-service-home.webp",
+        "alt": "Physiotherapist showing an older woman how to get up from an armchair in her flat",
+        "placeholder": "Physiotherapist showing an older woman how to get up from an armchair in her flat."
+      }
     },
     {
-      "heading": "Can a relative join the conversation?",
-      "body": "Tell us if you would like someone close to you to join the conversation. We discuss your wishes, privacy and practical arrangements before the appointment. We agree on the person's role with you rather than assume it."
+      "heading": "How much is the travel?",
+      "body": "It depends on the address. We give you the amount before you confirm the time."
     },
     {
-      "heading": "Who provides the service?",
-      "body": "Marta Wiśniewska focuses on pelvic health consultations, and Piotr Zieliński on home visits. You can read about their approach on About us."
+      "heading": "Who runs these visits?",
+      "body": "Marta Wiśniewska runs pelvic health and Piotr Zieliński does the home visits."
     }
   ],
   "cta": {

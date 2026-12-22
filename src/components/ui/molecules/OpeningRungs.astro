@@ -1,0 +1,22 @@
+---
+// Why: godziny otwarcia czyta się jak cennik: szczebel zaczyna się o otwarciu i kończy o zamknięciu, na wspólnej
+// osi. Od razu widać, że sobota jest krótsza, bez porównywania cyfr.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { company } = getContent(getLocale(Astro));
+const start = Math.min(...company.openingHours.map((row) => row.from));
+const end = Math.max(...company.openingHours.map((row) => row.to));
+const at = (hour: number) => ((hour - start) / (end - start)) * 100;
+---
+
+<dl class="grid gap-6">
+  {company.openingHours.map((row) => (
+    <div>
+      <dt class="font-heading text-xl font-semibold lg:text-2xl">{row.days}</dt>
+      <dd class="m-rung mt-2.5 flex h-11 items-center justify-between px-3.5 font-heading text-lg font-bold tabular-nums lg:h-12" style={`margin-left:${at(row.from)}%;width:${at(row.to) - at(row.from)}%`}>
+        <span>{row.from}:00</span><span>{row.to}:00</span>
+      </dd>
+    </div>
+  ))}
+</dl>

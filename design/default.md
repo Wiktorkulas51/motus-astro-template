@@ -3,33 +3,33 @@ name: Motus
 colors:
   # Base Palette (neutral grey, no brand direction)
   surface: "#ffffff"
-  surface-dim: "#e9ede9"
+  surface-dim: "#dfe6f8"
   surface-bright: "#ffffff"
   surface-container-lowest: "#ffffff"
-  surface-container-low: "#e6eeea"
-  surface-container: "#d7e4df"
-  surface-container-high: "#b9cdc7"
-  surface-container-highest: "#7f9995"
-  on-surface: "#11292a"
-  on-surface-variant: "#4a5f5f"
-  outline: "#8aa09c"
-  outline-variant: "#dbe3df"
-  surface-tint: "#164e50"
+  surface-container-low: "#d6dff6"
+  surface-container: "#c3d0f1"
+  surface-container-high: "#a9bce8"
+  surface-container-highest: "#6d7fb0"
+  on-surface: "#2b1810"
+  on-surface-variant: "#5e463a"
+  outline: "#8c7a72"
+  outline-variant: "#c9d3ec"
+  surface-tint: "#c8321a"
 
-  # Semantic Tokens (Motus: głęboki teal, koral tylko jako drobny akcent)
-  primary: "#164e50"
-  accent: "#c96f63"
+  # Semantic Tokens (Motus: czerwień znacznika na szczeblu, orzech jako atrament, buk z drabinek)
+  primary: "#c8321a"
+  accent: "#c8321a"
   on-primary: "#ffffff"
-  primary-container: "#d5e6e1"
-  on-primary-container: "#0e3132"
-  secondary: "#0e3132"
+  primary-container: "#fbd9cf"
+  on-primary-container: "#6d1808"
+  secondary: "#2b1810"
   on-secondary: "#ffffff"
-  secondary-container: "#e6eeea"
-  on-secondary-container: "#0e3132"
-  tertiary: "#f3ddd7"
-  on-tertiary: "#5a2a23"
-  tertiary-container: "#faeeea"
-  on-tertiary-container: "#5a2a23"
+  secondary-container: "#f2d2a4"
+  on-secondary-container: "#2b1810"
+  tertiary: "#f2d2a4"
+  on-tertiary: "#2b1810"
+  tertiary-container: "#fae9cf"
+  on-tertiary-container: "#2b1810"
   error: "#ef4444"
   on-error: "#ffffff"
   error-container: "#fee2e2"
@@ -46,40 +46,45 @@ colors:
   on-info: "#ffffff"
   info-container: "#dbeafe"
   on-info-container: "#1e3a8a"
-  background: "#f4f5f0"
-  on-background: "#11292a"
+  background: "#e6ecfb"
+  on-background: "#2b1810"
   
   # Brand Compatibility Tokens (neutral placeholders, replace per template)
-  brand-primary: "#164e50"
-  brand-accent: "#c96f63"
-  brand-dark: "#0e3132"
-  brand-light: "#f4f5f0"
+  brand-primary: "#c8321a"
+  brand-accent: "#c8321a"
+  brand-dark: "#2b1810"
+  brand-light: "#e6ecfb"
   brand-cream: "#ffffff"
+  wall: "#9eb0e0"
+  tape: "#e8543a"
+  floor: "#c08451"
+  beech: "#e9b97c"
+  beech-pale: "#f2d2a4"
 
 typography:
   display:
-    fontFamily: 'Rethink Sans Variable, sans-serif'
+    fontFamily: 'Gabarito Variable, sans-serif'
     fontSize: 48px
     fontWeight: "400"
     lineHeight: 1.1
     letterSpacing: -0.02em
   headline:
-    fontFamily: 'Rethink Sans Variable, sans-serif'
+    fontFamily: 'Gabarito Variable, sans-serif'
     fontSize: 32px
     fontWeight: "400"
     lineHeight: 1.2
   title:
-    fontFamily: 'Rethink Sans Variable, sans-serif'
+    fontFamily: 'Atkinson Hyperlegible Next Variable, sans-serif'
     fontSize: 20px
     fontWeight: "600"
     lineHeight: 1.4
   body:
-    fontFamily: 'Rethink Sans Variable, sans-serif'
+    fontFamily: 'Atkinson Hyperlegible Next Variable, sans-serif'
     fontSize: 16px
     fontWeight: "400"
     lineHeight: 1.5
   label:
-    fontFamily: 'Rethink Sans Variable, sans-serif'
+    fontFamily: 'Atkinson Hyperlegible Next Variable, sans-serif'
     fontSize: 14px
     fontWeight: "600"
     lineHeight: 1
@@ -106,17 +111,17 @@ spacing:
   section-py: "5rem"
 
 elevation:
-  soft: "0 1px 2px rgb(14 49 50 / 0.05), 0 10px 28px -16px rgb(14 49 50 / 0.24)"
-  strong: "0 2px 4px rgb(14 49 50 / 0.06), 0 28px 56px -24px rgb(14 49 50 / 0.32)"
+  soft: "0 1px 2px rgb(43 24 16 / 0.05), 0 10px 28px -16px rgb(43 24 16 / 0.24)"
+  strong: "0 2px 4px rgb(43 24 16 / 0.06), 0 28px 56px -24px rgb(43 24 16 / 0.32)"
 
 ui:
-  text-on-light: "#11292a"
-  text-on-light-subtle: "rgba(17, 41, 42, 0.74)"
+  text-on-light: "#2b1810"
+  text-on-light-subtle: "rgba(43, 24, 16, 0.82)"
   type-lead-tracking: "normal"
   type-lead-leading: "1.6"
   type-body-leading: "1.6"
   type-heading-tracking: "-0.025em"
-  button-radius: "9999px"
+  button-radius: "0.625rem"
   button-hover-effect: "lift"
   bg-base: "var(--color-surface-container-low)"
   bg-page: "var(--color-brand-light)"
@@ -124,9 +129,9 @@ ui:
   bg-accent: "var(--color-brand-primary)"
 
 fonts:
-  sans: 'Rethink Sans Variable, sans-serif'
-  heading: 'Rethink Sans Variable, sans-serif'
-  serif: 'Literata Variable, Georgia, serif'
+  sans: 'Atkinson Hyperlegible Next Variable, sans-serif'
+  heading: 'Gabarito Variable, sans-serif'
+  serif: 'Gabarito Variable, sans-serif'
 
 animations:
   scroll: "scroll 30s linear infinite"

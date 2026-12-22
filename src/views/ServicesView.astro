@@ -1,10 +1,10 @@
 ---
-// Why: Usługi to cennik gabinetu: sześć specjalizacji z czasem i ceną w jednej liście,
-// pod nią zasada ustalania kosztu i przebieg pierwszej wizyty.
+// Why: kto wchodzi w usługi, chce porównać czas i cenę, więc drabinka cennika jest od razu pod tytułem.
 import Layout from '@layouts/Layout.astro';
 import MotusPageHeader from '@components/ui/molecules/MotusPageHeader.astro';
-import PriceList from '@components/ui/sections/PriceList.astro';
-import VisitSteps from '@components/ui/sections/VisitSteps.astro';
+import MotusRows from '@components/ui/molecules/MotusRows.astro';
+import PriceRungs from '@components/ui/sections/PriceRungs.astro';
+import VisitTimeline from '@components/ui/sections/VisitTimeline.astro';
 import VisitBooking from '@components/ui/sections/VisitBooking.astro';
 import { getContent } from '@data';
 import { getLocale } from '@/i18n/config';
@@ -13,8 +13,9 @@ const { servicesPage } = getContent(getLocale(Astro));
 ---
 
 <Layout title={servicesPage.seo.title} description={servicesPage.seo.description}>
-  <MotusPageHeader title={servicesPage.title} label={servicesPage.label} lead={servicesPage.lead} image={servicesPage.heroImage} />
-  <PriceList variant="full" id="services-list" />
-  <VisitSteps />
+  <MotusPageHeader title={servicesPage.title} label={servicesPage.label} lead={servicesPage.lead} />
+  <PriceRungs heading={false} />
+  <section class="m-section bg-beech-pale"><MotusRows sections={servicesPage.sections} /></section>
+  <VisitTimeline />
   <VisitBooking action={servicesPage.cta} />
 </Layout>

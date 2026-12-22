@@ -1,29 +1,26 @@
 {
-  "title": "Co mówią pacjenci.",
+  "title": "Co mówią pacjenci",
   "rating": {
     "score": "4,9",
-    "label": "średnia z 186 opinii pacjentów"
+    "label": "średnia ze 186 opinii w Google"
   },
   "items": [
     {
-      "quote": "Doceniłam wyjaśnienie przebiegu oceny przed rozpoczęciem i to, że mogłam poprosić o przerwę.",
+      "quote": "Najpierw usłyszałam, co będziemy robić i po co. W każdej chwili mogłam poprosić o przerwę.",
       "author": "Anna K.",
       "role": "po konsultacji",
-      "avatar": "/images/motus/avatars/anna-k.webp",
       "date": "wrzesień 2026"
     },
     {
-      "quote": "Porozmawialiśmy o moich treningach i koszcie każdej wizyty. Miałem czas zapytać o proponowany plan.",
+      "quote": "Pytał, jak trenuję, a nie tylko gdzie boli. Wiedziałem, ile zapłacę za każdą wizytę.",
       "author": "Michał W.",
       "role": "sportowiec amator",
-      "avatar": "/images/motus/avatars/michal-w.webp",
       "date": "sierpień 2026"
     },
     {
-      "quote": "Przed wizytą domową omówiliśmy potrzebne miejsce i możliwość obecności bliskiej osoby podczas rozmowy.",
+      "quote": "Przyjechał do mamy ze sprzętem. Wystarczyło krzesło i trochę miejsca w pokoju.",
       "author": "Ewa S.",
       "role": "wizyta domowa",
-      "avatar": "/images/motus/avatars/ewa-s.webp",
       "date": "lipiec 2026"
     }
   ]

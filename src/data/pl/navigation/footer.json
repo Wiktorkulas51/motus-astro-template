@@ -91,7 +91,7 @@
     "description": "Opowiedz, co Cię sprowadza. Oddzwonimy, wyjaśnimy kolejne kroki i zaproponujemy termin pierwszej wizyty.",
     "ctaLabel": "Umów wizytę",
     "ctaHref": "/contact/#contact-form",
-    "imageSrc": "/images/motus/motus-clinic.webp",
+    "imageSrc": "/images/motus/motus-hall.webp",
     "imageAlt": "Jasny gabinet fizjoterapii z leżanką i drewnianą szafką"
   }
 }

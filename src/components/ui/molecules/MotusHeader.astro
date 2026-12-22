@@ -1,7 +1,6 @@
 ---
-// Why: Motus ma nawigację jak aplikacja gabinetu. Na górze spokojny pasek z logo i językiem,
-// na telefonie dolny pasek z czterema celami (Start, Usługi, Zespół, Umów wizytę), a na desktopie
-// przyklejony pasek: logo przy krawędzi treści, a linki, język i „Umów wizytę” zebrane w jednej pigułce.
+// Why: nawigacja to kawałek tej samej ściany co w hero, bez pigułki. Nie leży na drabinkach, bo szczeble
+// przecinałyby litery. Rezerwacja ma kolor znacznika ze szczebla.
 import Logo from '@components/ui/atoms/Logo.astro';
 import { getContent } from '@data';
 import { getLocale, localeMeta, locales } from '@/i18n/config';
@@ -24,72 +23,49 @@ const languages = locales.map((code) => ({
   current: code === locale,
 }));
 const isActive = (href: string) => href !== '/' && here.startsWith(formatInternalLink(href));
-const tabs = [
-  { label: t('nav.start'), href: routePath('home', locale), icon: 'home', active: route?.id === 'home' },
-  { label: t('nav.services'), href: routePath('services', locale), icon: 'services', active: route?.id?.startsWith('service') ?? false },
-  { label: t('nav.team'), href: routePath('about', locale), icon: 'team', active: route?.id === 'about' },
-];
 const telHref = `tel:${company.phone.replace(/[^+\d]/g, '')}`;
 ---
 
-<header class="m-header" data-m-header>
-  <a class="m-header__logo" href={routePath('home', locale)} aria-label={company.name}>
+<header
+  class="m-wall sticky top-0 z-30 flex h-(--site-header-height) items-center gap-8 px-(--m-page)"
+  data-m-header
+>
+  <a class="shrink-0 rounded-md" href={routePath('home', locale)} aria-label={company.name}>
     <Logo density="compact" />
   </a>
 
-  <div class="m-header__bar">
-  <nav class="m-header__nav" aria-label={header.aria.navMain} data-magic>
-    <span class="m-header__indicator" aria-hidden="true" data-magic-indicator></span>
-    <ul>
+  <nav class="ml-auto hidden lg:block" aria-label={header.aria.navMain}>
+    <ul class="flex items-center gap-7">
       {header.items.map((item) => (
-        <li class:list={['m-header__item', item.children?.length && 'has-children']}>
-          <a href={formatInternalLink(item.href)} class:list={['m-header__link', isActive(item.href) && 'is-active']} aria-current={isActive(item.href) ? 'page' : undefined} data-magic-item>
-            {item.label}
-            {item.children?.length ? <svg class="m-header__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" /></svg> : null}
-          </a>
+        <li class:list={['relative', item.children?.length && 'group']}>
+          <a href={formatInternalLink(item.href)} class="m-header__link" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
           {item.children?.length ? (
-            <div class="m-header__sub">
-              <ul>
-                {item.children.map((child) => (
-                  <li><a href={formatInternalLink(child.href)} class:list={[isActive(child.href) && 'is-active']}>{child.label}</a></li>
-                ))}
-              </ul>
-            </div>
+            <ul class="invisible absolute -left-4 top-full grid min-w-72 rounded-md bg-brand-dark p-2 text-on-secondary opacity-0 transition-[opacity,visibility] duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              {item.children.map((child) => (
+                <li><a href={formatInternalLink(child.href)} class="block rounded-sm px-3 py-2.5 transition-colors hover:bg-beech hover:text-brand-dark" aria-current={isActive(child.href) ? 'page' : undefined}>{child.label}</a></li>
+              ))}
+            </ul>
           ) : null}
         </li>
+      ))}
+      {languages.filter((option) => !option.current).map((option) => (
+        <li><a href={option.href} hreflang={option.hreflang} lang={option.hreflang} aria-label={option.label} class="m-header__link">{option.short}</a></li>
       ))}
     </ul>
   </nav>
 
-  <div class="m-header__tools">
-    <!-- Język jako rozwijana lista: mieści dowolną liczbę języków z SITE_LOCALES. -->
-    <div class="m-langmenu" data-langmenu>
-      <button type="button" class="m-langmenu__toggle" aria-expanded="false" aria-haspopup="true" aria-label={header.aria.language} data-langmenu-toggle>
-        <svg class="m-langmenu__globe" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.25" /><path d="M3.75 12h16.5M12 3.75c2.25 2.3 3.25 5.05 3.25 8.25S14.25 17.95 12 20.25C9.75 17.95 8.75 15.2 8.75 12S9.75 6.05 12 3.75Z" /></svg>
-        <span>{localeMeta[locale].short}</span>
-        <svg class="m-header__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" /></svg>
-      </button>
-      <div class="m-header__sub m-langmenu__panel">
-        <ul>
-          {languages.map((option) => (
-            <li>
-              <a href={option.href} hreflang={option.hreflang} lang={option.hreflang} class:list={[option.current && 'is-active']} aria-current={option.current ? 'true' : undefined}>
-                <span>{option.label}</span><span class="m-langmenu__code">{option.short}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-    <a class="m-header__cta" href={booking.href} target={bookingExternal ? '_blank' : undefined} rel={bookingExternal ? 'noopener noreferrer' : undefined} title={header.cta.hoverLabel}>
-      {t('nav.book')}
-      <span class="m-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-    </a>
-    <button type="button" class="m-header__menu" aria-expanded="false" aria-controls="site-nav-drawer" data-navbar-toggle>
-      <span>{t('nav.menu')}</span>
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h16M4 15h10" /></svg>
+  <div class="ml-auto flex items-center gap-5 lg:ml-0">
+    <a href={telHref} class="hidden font-heading text-lg font-semibold tabular-nums hover:text-brand-primary xl:block">{company.phone}</a>
+    <a
+      class="hidden h-11 items-center rounded-md bg-brand-primary px-5 font-semibold text-on-primary transition-colors duration-200 hover:bg-brand-dark sm:flex"
+      href={booking.href}
+      target={bookingExternal ? '_blank' : undefined}
+      rel={bookingExternal ? 'noopener noreferrer' : undefined}
+    >{t('nav.book')}</a>
+    <button type="button" class="flex items-center gap-2.5 font-semibold lg:hidden" aria-expanded="false" aria-controls="site-nav-drawer" data-navbar-toggle>
+      {t('nav.menu')}
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
     </button>
-  </div>
   </div>
 </header>
 
@@ -118,7 +94,6 @@ const telHref = `tel:${company.phone.replace(/[^+\d]/g, '')}`;
     <div class="m-drawer__foot">
       <a class="m-drawer__cta" href={booking.href} target={bookingExternal ? '_blank' : undefined} rel={bookingExternal ? 'noopener noreferrer' : undefined}>
         {booking.label}
-        <span class="m-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
       </a>
       <dl class="m-drawer__contact">
         <div><dt>{t('booking.phone')}</dt><dd><a href={telHref}>{company.phone}</a></dd></div>
@@ -133,210 +108,29 @@ const telHref = `tel:${company.phone.replace(/[^+\d]/g, '')}`;
   </aside>
 </div>
 
-<!-- Telefon: dolny pasek jak w aplikacji. -->
-<nav class="m-tabbar" aria-label={t('nav.quick')}>
-  {tabs.map((tab) => (
-    <a href={tab.href} class:list={['m-tabbar__item', tab.active && 'is-active']} aria-current={tab.active ? 'page' : undefined}>
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        {tab.icon === 'home' && <path d="M4.5 10.5 12 4.5l7.5 6V19a1 1 0 0 1-1 1h-4v-5.5h-5V20h-4a1 1 0 0 1-1-1v-8.5Z" />}
-        {tab.icon === 'services' && <><path d="M5 6.5h14M5 12h14M5 17.5h9" /></>}
-        {tab.icon === 'team' && <><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19c.6-3 2.8-4.75 5.5-4.75S13.9 16 14.5 19" /><path d="M15.5 5.75a3 3 0 0 1 0 5.5M17.25 14.5c1.6.6 2.75 2.1 3.25 4.5" /></>}
-      </svg>
-      <span>{tab.label}</span>
-    </a>
-  ))}
-  <a href={booking.href} class="m-tabbar__book" target={bookingExternal ? '_blank' : undefined} rel={bookingExternal ? 'noopener noreferrer' : undefined}>
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.75l2 2 4-4" /></svg>
-    <span>{t('nav.book')}</span>
-  </a>
-</nav>
-
-<script>
-  // Magic line: tło przesuwa się między linkami zamiast zmieniać kolor każdego z osobna.
-  const setup = () => {
-    document.querySelectorAll<HTMLElement>('[data-magic]').forEach((nav) => {
-      const indicator = nav.querySelector<HTMLElement>('[data-magic-indicator]');
-      const items = Array.from(nav.querySelectorAll<HTMLElement>('[data-magic-item]'));
-      if (!indicator || !items.length) return;
-      const moveTo = (el: HTMLElement | undefined) => {
-        if (!el) { indicator.style.opacity = '0'; return; }
-        const box = nav.getBoundingClientRect();
-        const r = el.getBoundingClientRect();
-        indicator.style.opacity = '1';
-        indicator.style.width = `${r.width}px`;
-        indicator.style.transform = `translateX(${r.left - box.left}px)`;
-      };
-      const rest = () => moveTo(items.find((el) => el.classList.contains('is-active')));
-      items.forEach((el) => {
-        el.addEventListener('mouseenter', () => moveTo(el));
-        el.addEventListener('focus', () => moveTo(el));
-      });
-      nav.addEventListener('mouseleave', rest);
-      nav.addEventListener('focusout', (event) => { if (!nav.contains(event.relatedTarget as Node)) rest(); });
-      rest();
-    });
-  };
-  document.addEventListener('astro:page-load', setup);
-
-  // Na desktopie pasek jest przyklejony; po zjechaniu z góry strony dostaje cienką linię oddzielającą.
-  const updateStuck = () => document.querySelector<HTMLElement>('[data-m-header]')?.classList.toggle('is-stuck', window.scrollY > 8);
-  window.addEventListener('scroll', updateStuck, { passive: true });
-  document.addEventListener('astro:page-load', updateStuck);
-  updateStuck();
-
-  // Delegate so one persistent handler keeps replacement language menus working without leaks.
-  const closeLangMenus = (except?: HTMLElement) => {
-    document.querySelectorAll<HTMLElement>('[data-langmenu].is-open').forEach((menu) => {
-      if (menu === except) return;
-      menu.classList.remove('is-open');
-      menu.querySelector('[data-langmenu-toggle]')?.setAttribute('aria-expanded', 'false');
-    });
-  };
-  document.addEventListener('click', (event) => {
-    const target = event.target as HTMLElement;
-    const toggle = target.closest<HTMLButtonElement>('[data-langmenu-toggle]');
-    if (toggle) {
-      const menu = toggle.closest<HTMLElement>('[data-langmenu]');
-      if (!menu) return;
-      const open = !menu.classList.contains('is-open');
-      closeLangMenus(menu);
-      menu.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      return;
-    }
-    if (!target.closest('[data-langmenu]')) closeLangMenus();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    const menu = document.querySelector<HTMLElement>('[data-langmenu].is-open');
-    if (!menu) return;
-    closeLangMenus();
-    menu.querySelector<HTMLElement>('[data-langmenu-toggle]')?.focus();
-  });
-</script>
-
 <style is:global>
-  .m-header {
-    position: relative;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    height: var(--site-header-height);
-    /* Logo stoi na tej samej krawędzi co treść sekcji, nie przy samym brzegu ekranu. */
-    padding-left: var(--m-gutter);
-    padding-right: var(--m-edge);
-  }
-  .m-header__logo { display: inline-flex; flex-shrink: 0; border-radius: 999px; }
-  .m-header__bar { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; }
-  .m-header__nav { position: relative; display: none; }
-  .m-header__nav > ul { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
-  .m-header__indicator {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 0;
-    border-radius: 999px;
-    background: var(--color-primary-container);
-    opacity: 0;
-    transition: transform 0.45s var(--m-ease), width 0.45s var(--m-ease), opacity 0.3s var(--m-ease);
-  }
-  .m-header__item { position: relative; }
-  .m-header__link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.625rem 1rem;
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    font-weight: 560;
-    color: var(--ui-text-on-light);
-  }
-  .m-header__link.is-active { color: var(--color-brand-primary); }
-  .m-header__caret { width: 0.875rem; height: 0.875rem; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.35s var(--m-ease); }
-  .m-header__sub {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    padding-top: 0.5rem;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-0.25rem);
-    transition: opacity 0.3s var(--m-ease), transform 0.3s var(--m-ease), visibility 0.3s;
-  }
-  .m-header__sub ul {
-    display: grid;
-    min-width: 17rem;
-    margin: 0;
-    padding: 0.5rem;
-    list-style: none;
-    border-radius: var(--ui-radius-lg);
-    background: var(--color-surface);
-    box-shadow: var(--ui-elevation-strong);
-  }
-  .m-header__sub a { display: block; padding: 0.625rem 0.875rem; border-radius: 0.625rem; font-size: 0.9375rem; transition: background-color 0.25s var(--m-ease); }
-  .m-header__sub a:hover, .m-header__sub a.is-active { background: var(--m-mint); color: var(--color-brand-primary); }
-  .has-children:hover .m-header__sub, .has-children:focus-within .m-header__sub { opacity: 1; visibility: visible; transform: none; }
-  .has-children:hover .m-header__caret, .has-children:focus-within .m-header__caret { transform: rotate(180deg); }
-
-  .m-header__tools { display: flex; align-items: center; gap: 0.25rem; }
-
-  .m-langmenu { position: relative; }
-  .m-langmenu__toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    height: 2.75rem;
-    padding: 0 0.875rem;
-    border-radius: 999px;
-    font-size: 0.875rem;
-    font-weight: 650;
-    color: var(--ui-text-on-light);
-    transition: background-color 0.3s var(--m-ease), color 0.3s var(--m-ease);
-  }
-  .m-langmenu__toggle:hover, .m-langmenu.is-open .m-langmenu__toggle { background: var(--color-primary-container); color: var(--color-brand-primary); }
-  .m-langmenu__globe { width: 1.125rem; height: 1.125rem; stroke: currentColor; stroke-width: 1.5; }
-  .m-langmenu__panel { left: auto; right: 0; }
-  .m-langmenu__panel ul { min-width: 12rem; }
-  .m-langmenu__panel a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .m-langmenu__code { font-size: 0.75rem; font-weight: 650; color: var(--ui-text-on-light-subtle); }
-  .m-langmenu:hover .m-header__sub, .m-langmenu:focus-within .m-header__sub, .m-langmenu.is-open .m-header__sub { opacity: 1; visibility: visible; transform: none; }
-  .m-langmenu:hover .m-header__caret, .m-langmenu.is-open .m-header__caret { transform: rotate(180deg); }
-  .m-lang { display: inline-flex; padding: 0.25rem; border-radius: 999px; background: color-mix(in oklab, var(--color-brand-primary) 7%, transparent); }
+  .m-header__link { display: block; padding-block: 0.75rem; font-weight: 550; text-decoration: underline 2px transparent; text-underline-offset: 0.45em; transition: text-decoration-color 0.2s; }
+  .m-header__link:hover, .m-header__link[aria-current='page'] { text-decoration-color: var(--color-brand-primary); }
+  .m-lang { display: inline-flex; padding: 0.25rem; border-radius: 0.5rem; background: color-mix(in oklab, var(--color-brand-primary) 7%, transparent); }
   .m-lang__option {
     display: inline-grid;
     place-items: center;
     min-width: 2.5rem;
     height: 2rem;
     padding: 0 0.625rem;
-    border-radius: 999px;
-    font-size: 0.8125rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
     font-weight: 650;
     color: var(--ui-text-on-light-subtle);
     transition: background-color 0.3s var(--m-ease), color 0.3s var(--m-ease);
   }
   .m-lang__option:hover { color: var(--color-brand-primary); }
-  .m-lang__option.is-current { background: var(--color-surface); color: var(--color-brand-primary); box-shadow: 0 1px 2px rgb(14 49 50 / 0.08); }
-  .m-header__menu {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    height: 2.5rem;
-    padding: 0 0.875rem 0 1.125rem;
-    border-radius: 999px;
-    background: var(--color-brand-primary);
-    color: var(--color-on-primary);
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
-  .m-header__menu svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+  .m-lang__option.is-current { background: var(--color-surface); color: var(--color-brand-primary); box-shadow: none; }
 
   /* Menu mobilne */
   .m-drawer { position: fixed; inset: 0; z-index: 60; visibility: hidden; pointer-events: none; }
   .m-drawer.is-open { visibility: visible; pointer-events: auto; }
-  .m-drawer__backdrop { position: absolute; inset: 0; background: rgb(14 49 50 / 0.4); opacity: 0; transition: opacity 0.4s var(--m-ease); }
+  .m-drawer__backdrop { position: absolute; inset: 0; background: color-mix(in oklab, var(--color-brand-dark) 40%, transparent); opacity: 0; transition: opacity 0.4s var(--m-ease); }
   .m-drawer.is-open .m-drawer__backdrop { opacity: 1; }
   .m-drawer__panel {
     position: absolute;
@@ -354,7 +148,7 @@ const telHref = `tel:${company.phone.replace(/[^+\d]/g, '')}`;
   }
   .m-drawer.is-open .m-drawer__panel { transform: none; opacity: 1; }
   .m-drawer__top { display: flex; align-items: center; justify-content: space-between; height: 2.75rem; }
-  .m-drawer__close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: color-mix(in oklab, var(--color-on-primary) 10%, transparent); }
+  .m-drawer__close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; background: color-mix(in oklab, var(--color-on-primary) 10%, transparent); }
   .m-drawer__close svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
   .m-drawer__links { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
   .m-drawer__links > li > a { display: block; padding: 0.5rem 0; font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
@@ -376,99 +170,27 @@ const telHref = `tel:${company.phone.replace(/[^+\d]/g, '')}`;
   .m-drawer__cta {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.4375rem 0.4375rem 0.4375rem 1.25rem;
-    border-radius: 999px;
-    background: var(--color-surface);
-    color: var(--color-brand-dark);
+    justify-content: center;
+    min-height: 3.5rem;
+    border-radius: var(--ui-button-radius);
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
     font-weight: 650;
   }
   .m-drawer__contact { display: grid; gap: 0.75rem; margin: 0; }
   .m-drawer__contact div { display: grid; gap: 0.125rem; }
-  .m-drawer__contact dt { font-size: 0.8125rem; color: color-mix(in oklab, var(--color-on-primary) 62%, transparent); }
+  .m-drawer__contact dt { font-size: 0.9375rem; color: color-mix(in oklab, var(--color-on-primary) 62%, transparent); }
   .m-drawer__contact dd { margin: 0; font-size: 1rem; }
   .m-lang--dark { justify-self: start; background: color-mix(in oklab, var(--color-on-primary) 10%, transparent); }
   .m-lang--dark .m-lang__option { color: color-mix(in oklab, var(--color-on-primary) 72%, transparent); }
   .m-lang--dark .m-lang__option.is-current { background: var(--color-on-primary); color: var(--color-brand-dark); }
 
-  /* Rezerwacja na desktopie: stały przycisk w przyklejonym pasku. */
-  .m-header__cta {
-    display: none;
-    align-items: center;
-    gap: 0.75rem;
-    height: 2.75rem;
-    padding: 0 0.3125rem 0 1.25rem;
-    border-radius: 999px;
-    background: var(--color-brand-primary);
-    color: var(--color-on-primary);
-    font-size: 0.9375rem;
-    font-weight: 620;
-    white-space: nowrap;
-    transition: background-color 0.35s var(--m-ease);
-  }
-  .m-header__cta:hover { background: var(--color-brand-dark); }
-  .m-header__cta .m-arrow { width: 2.125rem; height: 2.125rem; }
-
-  /* Dolny pasek na telefonie */
-  .m-tabbar {
-    position: fixed;
-    z-index: 40;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr);
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.5rem 0.625rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
-    background: color-mix(in oklab, var(--color-surface) 96%, transparent);
-    border-top: 1px solid var(--color-outline-variant);
-  }
-  .m-tabbar__item, .m-tabbar__book {
-    display: grid;
-    justify-items: center;
-    gap: 0.25rem;
-    padding: 0.375rem 0.25rem;
-    border-radius: 0.875rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--ui-text-on-light-subtle);
-  }
-  .m-tabbar svg { width: 1.375rem; height: 1.375rem; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .m-tabbar__item.is-active { color: var(--color-brand-primary); background: var(--m-mint); }
-  .m-tabbar__book { background: var(--color-brand-primary); color: var(--color-on-primary); }
-
-  @media (max-width: 63.99rem) {
-    body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
-    .m-header .m-langmenu { display: none; }
-  }
   @media (min-width: 64rem) {
     html { scroll-padding-top: calc(var(--site-header-height) + 1rem); }
-    .m-header {
-      position: sticky;
-      top: 0;
-      background: var(--ui-bg-page);
-      box-shadow: 0 1px 0 transparent;
-      transition: box-shadow 0.35s var(--m-ease);
-    }
-    .m-header.is-stuck { box-shadow: 0 1px 0 var(--color-outline-variant); }
-    /* Jedna pigułka trzyma linki, język i rezerwację razem, zamiast rozrzucać je po szerokości ekranu. */
-    .m-header__bar {
-      gap: 0.5rem;
-      padding: 0.3125rem;
-      border-radius: 999px;
-      background: var(--color-surface);
-      box-shadow: 0 0 0 1px var(--color-outline-variant);
-    }
-    .m-header__tools { padding-left: 0.5rem; border-left: 1px solid var(--color-outline-variant); }
-    .m-header__nav { display: block; }
-    .m-header__cta { display: inline-flex; }
-    .m-header__menu, .m-tabbar { display: none; }
     .m-drawer { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .m-header, .m-header__cta, .m-header__indicator, .m-header__sub, .m-drawer__panel, .m-drawer__backdrop { transition: none; }
+    .m-drawer__panel, .m-drawer__backdrop { transition: none; }
     .m-drawer.is-open .m-drawer__links > li, .m-drawer.is-open .m-drawer__foot { animation: none; }
   }
 </style>

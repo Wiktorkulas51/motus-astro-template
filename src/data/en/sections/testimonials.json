@@ -1,29 +1,26 @@
 {
-  "title": "What our patients say.",
+  "title": "What our patients say",
   "rating": {
     "score": "4.9",
-    "label": "average from 186 patient reviews"
+    "label": "average from 186 Google reviews"
   },
   "items": [
     {
-      "quote": "I appreciated having the assessment explained before we began and knowing I could ask for a pause.",
+      "quote": "First I heard what we would do and why. I could ask for a break at any moment.",
       "author": "Anna K.",
       "role": "after a consultation",
-      "avatar": "/images/motus/avatars/anna-k.webp",
       "date": "September 2026"
     },
     {
-      "quote": "We discussed my training routine and the cost of each visit. I had time to ask about the proposed plan.",
+      "quote": "He asked how I train, not just where it hurts. I knew the cost of every visit.",
       "author": "Michał W.",
       "role": "amateur athlete",
-      "avatar": "/images/motus/avatars/michal-w.webp",
       "date": "August 2026"
     },
     {
-      "quote": "Before the home visit, we discussed the space needed and whether a family member could join the conversation.",
+      "quote": "He came to my mum's flat with his equipment. A chair and some floor space were enough.",
       "author": "Ewa S.",
       "role": "home visit",
-      "avatar": "/images/motus/avatars/ewa-s.webp",
       "date": "July 2026"
     }
   ]

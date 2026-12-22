@@ -1,12 +1,12 @@
 ---
-// Why: kolejność Motusa zaczyna od zaufania (kto przyjmie), potem tłumaczy pierwszą wizytę,
-// a dopiero później pokazuje usługi, ceny, historie i pytania. Strona kończy się dojazdem i rezerwacją.
+// Why: strona zaczyna od ruchu pacjenta, potem pokazuje, co stanie się na wizycie i ile kosztuje,
+// a dopiero później zespół, historie i pytania. Kończy się dojazdem i rezerwacją.
 import Layout from '@layouts/Layout.astro';
 import '@styles/global.css';
-import HomeHero from '@components/ui/sections/HomeHero.astro';
+import ReachHero from '@components/ui/sections/ReachHero.astro';
 import TeamPortraits from '@components/ui/sections/TeamPortraits.astro';
-import VisitSteps from '@components/ui/sections/VisitSteps.astro';
-import PriceList from '@components/ui/sections/PriceList.astro';
+import VisitTimeline from '@components/ui/sections/VisitTimeline.astro';
+import PriceRungs from '@components/ui/sections/PriceRungs.astro';
 import StoriesPreview from '@components/ui/sections/StoriesPreview.astro';
 import MotusFaq from '@components/ui/molecules/MotusFaq.astro';
 import VisitBooking from '@components/ui/sections/VisitBooking.astro';
@@ -14,40 +14,20 @@ import { getContent } from '@data';
 import { getLocale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { routePath } from '@/i18n/routes';
-import { tieShortWords } from '@utils/typography';
 
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
 const { contactPage } = getContent(locale);
-// Na stronie głównej pięć pytań o koszt, liczbę wizyt, sens terapii, dojazd i wizyty domowe.
-const faq = [1, 2, 3, 5, 6].map((index) => contactPage.sections[index]).filter(Boolean);
+// Na stronie głównej pięć pytań, które padają przed pierwszym zapisem. Reszta jest na stronie kontaktu.
+const faq = [0, 5, 2, 3, 6].map((index) => contactPage.sections[index]).filter(Boolean);
 ---
 
 <Layout>
-  <HomeHero />
+  <ReachHero />
+  <VisitTimeline />
+  <PriceRungs />
   <TeamPortraits />
-  <VisitSteps />
-  <PriceList />
   <StoriesPreview />
-  <section class="m-section mhfaq">
-    <div class="m-shell">
-      <div class="m-grid">
-        <div class="mhfaq__aside">
-          <h2 class="m-title" data-route-stop>{tieShortWords(t('faq.title'))}</h2>
-          <a class="m-link" href={routePath('contact', locale)}>{t('faq.more')}</a>
-        </div>
-        <div class="mhfaq__list"><MotusFaq items={faq} level={3} openFirst /></div>
-      </div>
-    </div>
-  </section>
+  <MotusFaq title={t('faq.title')} items={faq} more={{ label: t('faq.more'), href: routePath('contact', locale) }} level={3} />
   <VisitBooking />
 </Layout>
-
-<style is:global>
-  .mhfaq__aside { grid-column: 1 / -1; display: grid; gap: 1.5rem; align-content: start; justify-items: start; margin-bottom: 2rem; }
-  .mhfaq__list { grid-column: 1 / -1; }
-  @media (min-width: 64rem) {
-    .mhfaq__aside { grid-column: 1 / span 4; position: sticky; top: calc(var(--site-header-height) + 1.5rem); align-self: start; margin: 0; }
-    .mhfaq__list { grid-column: 6 / span 7; }
-  }
-</style>

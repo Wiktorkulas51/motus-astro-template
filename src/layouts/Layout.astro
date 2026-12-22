@@ -1,15 +1,14 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import fontStyles from '@styles/fonts.css?inline';
-import fontLatinUrl from '@fontsource-variable/rethink-sans/files/rethink-sans-latin-wght-normal.woff2?url';
-import fontLatinExtUrl from '@fontsource-variable/rethink-sans/files/rethink-sans-latin-ext-wght-normal.woff2?url';
+import fontLatinUrl from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
+import fontLatinExtUrl from '@fontsource-variable/gabarito/files/gabarito-latin-ext-wght-normal.woff2?url';
 import { SITE_URL } from '../../site.config.mjs';
 import { getContent } from '@data';
 import { defaultLocale, getLocale, localeMeta } from '@/i18n/config';
 import { alternates, currentRoute, routePath } from '@/i18n/routes';
 import MotusHeader from '@components/ui/molecules/MotusHeader.astro';
 import MotusFooter from '@components/ui/molecules/MotusFooter.astro';
-import MotusRoute from '@components/ui/atoms/MotusRoute.astro';
 import '@styles/global.css';
 
 interface Props {
@@ -18,6 +17,8 @@ interface Props {
   canonical?: string;
   ogImage?: string;
   noindex?: boolean;
+  /** Strona bez nawigacji i stopki, np. 404 obsługująca oba języki naraz. */
+  bare?: boolean;
 }
 
 const locale = getLocale(Astro);
@@ -32,13 +33,16 @@ const {
   canonical = Astro.url.pathname,
   ogImage = seo.defaultOgImage,
   noindex = !seo.index,
+  bare = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonical, SITE_URL).toString();
 // hreflang liczony z tej samej ścieżki bazowej co canonical (Astro.url.pathname ją zawiera).
-const pageUrl = (href: string) => new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${href}`, SITE_URL).toString();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageUrl = (href: string) => new URL(`${base}${href}`, SITE_URL).toString();
 const robots = noindex ? 'noindex, nofollow' : `${seo.index ? 'index' : 'noindex'},${seo.follow ? 'follow' : 'nofollow'}`;
-const ogImageUrl = new URL(ogImage, SITE_URL).toString();
+const ogImageUrl = pageUrl(ogImage);
+const materials = `--m-wall:url(${base}/images/motus/motus-wall.webp);--m-rung:url(${base}/images/motus/motus-rung.webp)`;
 ---
 
 <!doctype html>
@@ -53,7 +57,7 @@ const ogImageUrl = new URL(ogImage, SITE_URL).toString();
     <link rel="preload" href={fontLatinExtUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={company.branding.favicon} type="image/svg+xml" />
     <link rel="icon" href={"/favicon.ico"} sizes="32x32" />
-    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/apple-touch-icon.png`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonicalUrl} />
@@ -70,18 +74,16 @@ const ogImageUrl = new URL(ogImage, SITE_URL).toString();
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
   </head>
-  <body>
-    <MotusHeader />
+  <body style={materials}>
+    {!bare && <MotusHeader />}
     <main id="main-content">
-      <MotusRoute />
       <slot />
     </main>
-    <MotusFooter />
+    {!bare && <MotusFooter />}
     <script>
       import '../scripts/smooth-scroll';
       import '../scripts/accordion';
       import '../scripts/drawer';
-      import '../scripts/motus-route';
     </script>
   </body>
 </html>

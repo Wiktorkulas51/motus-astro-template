@@ -1,79 +1,71 @@
 ---
-// Why: odpowiedź na pierwsze pytanie pacjenta „kto mnie przyjmie?”. Duże portrety w swobodnym,
-// asymetrycznym rytmie zamiast siatki kart. Kwalifikacje stoją przy każdej osobie.
-import MotusHead from '@components/ui/molecules/MotusHead.astro';
+// Why: zespół stoi w tej samej sali, na końcu ściany z cennikiem. Pacjent widzi całą osobę, która go przyjmie,
+// a nie przycięty portret. Na telefonie osoba stoi za szczeblem, żeby twarz i opis zmieściły się obok siebie.
 import { getContent } from '@data';
 import { getLocale } from '@/i18n/config';
 import { formatInternalLink } from '@utils/url';
-import { tieShortWords } from '@utils/typography';
 
 interface Props {
-  /** Na stronie O nas osoby są opisane w treści strony, więc sekcja pokazuje tylko portrety i nagłówek. */
-  showLink?: boolean;
+  /** Na stronie zespołu tytuł i opis są już w nagłówku podstrony. */
+  heading?: boolean;
 }
-const { showLink = true } = Astro.props;
-const locale = getLocale(Astro);
-const { team } = getContent(locale);
+const { heading = true } = Astro.props;
+const { team } = getContent(getLocale(Astro));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const Name = heading ? 'h3' : 'h2';
 ---
 
-<section class="m-section mteam" id="team">
-  <div class="m-shell">
-    <MotusHead title={team.title}>
-      <p class="m-lead">{tieShortWords(team.description)}</p>
-      {team.note && <p class="m-small">{team.note}</p>}
-    </MotusHead>
-
-    <ul class="mteam__list m-grid">
-      {team.members.map((member, index) => (
-        <li class:list={['mteam__member', `mteam__member--${index + 1}`]}>
-          <div class="m-photo mteam__photo">
-            {member.image.src && <img src={member.image.src} alt={member.image.alt} loading="lazy" decoding="async" />}
-          </div>
-          <div class="mteam__text">
-            <h3 class="mteam__name">{member.name}</h3>
-            <p class="mteam__role">{member.role}</p>
-            <p class="mteam__focus">{member.focus}</p>
-            <p class="mteam__qual">{member.qualification}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-
-    {showLink && (
-      <a class="m-link mteam__link" href={formatInternalLink(team.link.href)}>
-        {team.link.label}
-        <span class="m-arrow m-arrow--ghost" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-      </a>
-    )}
-  </div>
+<section class:list={['crew m-wall', heading ? 'pt-8 lg:pt-10' : 'pt-4']} id="team" style={`--m-floor:url(${base}/images/motus/motus-floor.webp)`}>
+  {heading && (
+    <div class="m-head px-(--m-page)">
+      <h2 class="m-title">{team.title}</h2>
+      <p class="m-lead">{team.description} <a class="m-link" href={formatInternalLink(team.link.href)}>{team.link.label}</a></p>
+    </div>
+  )}
+  <ul class="crew__stage">
+    {team.members.map((member) => (
+      <li class="crew__member">
+        <div class="crew__figure">
+          <img src={member.image.src} alt={member.image.alt} loading="lazy" decoding="async" />
+        </div>
+        <div class="crew__text">
+          <Name class="m-name">{member.name}</Name>
+          <p class="mt-1.5 font-semibold">{member.role}</p>
+          <p class="mt-3 leading-snug text-pretty">{member.focus}</p>
+          <p class="mt-3 text-[0.9375rem] leading-snug text-pretty">{member.qualification}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <style is:global>
-  .mteam { padding-top: clamp(7rem, 5rem + 5vw, 11rem); }
-  .mteam__list { row-gap: 2rem; margin: clamp(2.5rem, 2rem + 2vw, 4.5rem) 0 0; padding: 0; list-style: none; }
-  /* Telefon: portret obok opisu, żeby trzy osoby nie zajmowały trzech ekranów. */
-  .mteam__member { grid-column: 1 / -1; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-  .mteam__photo { aspect-ratio: 4 / 5; border-radius: var(--ui-radius-lg); }
-  .mteam__photo > img { object-position: 50% 20%; transition: transform 0.9s var(--m-ease); }
-  .mteam__member:hover .mteam__photo > img { transform: scale(1.03); }
-  .mteam__text { display: grid; gap: 0.375rem; max-width: 34ch; }
-  .mteam__name { margin: 0; font-size: 1.375rem; font-weight: 620; letter-spacing: -0.02em; }
-  .mteam__role { margin: 0; font-family: var(--font-serif); font-size: 1.0625rem; color: var(--color-brand-primary); }
-  .mteam__focus { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ui-text-on-light-subtle); }
-  .mteam__qual { margin: 0.5rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--color-outline-variant); font-size: 0.8125rem; line-height: 1.45; color: var(--ui-text-on-light-subtle); }
-  .mteam__link { margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .crew__stage { display: grid; gap: 2.5rem; padding: 2.5rem var(--m-page) 4.5rem; }
+  .crew__member { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; align-items: end; }
+  .crew__figure { position: relative; height: 17rem; }
+  .crew__figure img { position: absolute; top: 0; left: 50%; width: auto; max-width: none; height: 30rem; translate: -50% 0; }
+  .crew__member { position: relative; overflow: hidden; padding-bottom: 1.5rem; }
+  .crew__member::after { content: ''; position: absolute; inset: auto 0 0; height: 1.5rem; border-radius: 0.375rem; background: var(--m-rung) 0 50% / max(100%, 66rem) 100%; }
+  .crew__text { padding-bottom: 1.25rem; }
 
-  @media (min-width: 48rem) {
-    /* Trzy równe portrety schodzą o stały krok, tym samym ruchem co schodek nagłówków. Szerokość jest
-       ograniczona, bo portrety mają 375 px i większe wyglądałyby na rozmyte. */
-    .mteam__list { max-width: 64rem; }
-    .mteam__member { grid-column: span 4; display: flex; flex-direction: column; }
-    /* align-items: start z układu telefonu zwężał pusty kontener zdjęcia do zera. */
-    .mteam__photo { align-self: stretch; }
-    .mteam__member--2 { margin-top: clamp(2rem, 1rem + 3vw, 4rem); }
-    .mteam__member--3 { margin-top: clamp(4rem, 2rem + 6vw, 8rem); }
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .crew__member { grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .mteam__photo > img { transition: none; }
+  @media (min-width: 64rem) {
+    .crew { position: relative; }
+    .crew::after { content: ''; position: absolute; inset: auto 0 0; height: 9rem; background: var(--m-floor) 50% 0 / auto 100% repeat-x; }
+    .crew__stage { position: relative; z-index: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-block: 3.5rem 2.25rem; }
+    .crew__member { grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 2; gap: 1.5rem; overflow: visible; padding: 0; }
+    .crew__member::after { content: none; }
+    .crew__figure { height: min(38rem, 44vw); }
+    .crew__figure img { position: static; height: 100%; translate: none; filter: drop-shadow(0.75rem 0.375rem 0.5rem color-mix(in oklab, var(--color-brand-dark) 34%, transparent)); }
+    /* Piotr jest wyższy od koleżanek, wspólna wysokość zdjęć zrównałaby wzrost całej trójki. */
+    .crew__member:not(:nth-child(2)) .crew__figure img { height: 93%; margin-top: calc(min(38rem, 44vw) * 0.07); }
+    .crew__text { order: -1; align-self: start; max-width: 19rem; padding: 0; }
+  }
+  /* Dopiero tu obok postaci mieści się czytelna kolumna tekstu. */
+  @media (min-width: 80rem) {
+    .crew__member { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto; grid-row: auto; gap: 1.25rem; align-items: end; }
+    .crew__text { order: 0; max-width: 17rem; padding-top: min(5rem, 5vw); }
   }
 </style>

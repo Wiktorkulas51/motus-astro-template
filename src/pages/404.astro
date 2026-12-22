@@ -1,0 +1,59 @@
+---
+// Why: hosting statyczny podaje jeden plik 404 dla całej strony, więc obie wersje językowe są w jednym pliku,
+// a adres decyduje, którą widać. Bez JavaScriptu zostaje angielska. Osoba sięga po szczebel, którego nie dosięgnie.
+import Layout from '@layouts/Layout.astro';
+import Logo from '@components/ui/atoms/Logo.astro';
+import { locales, type Locale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { moves, rungTop } from '@/scripts/reach-model';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { scale, left } = moves.reach;
+const copy: Record<Locale, { title: string; text: string; home: string; contact: string }> = {
+  en: { title: "This page is out of reach", text: 'The address may have changed or has a typo.', home: 'Back to the home page', contact: 'Contact the practice' },
+  pl: { title: 'Tej strony nie dosięgniesz', text: 'Adres mógł się zmienić albo ma literówkę.', home: 'Wróć na stronę główną', contact: 'Skontaktuj się z gabinetem' },
+};
+---
+
+<Layout title={copy.en.title} description={copy.en.text} noindex bare>
+  <div class="lost m-wall">
+    <div class="lost__room" aria-hidden="true">
+      <img class="absolute inset-0 size-full" src={`${base}/images/motus/motus-wall-bars.webp`} alt="" width="1536" height="1024" />
+      <span class="lost__rung" style={`top:${rungTop(17)}%`}></span>
+      <img class="lost__person" style={`height:${scale * 100}%;left:${left}%`} src={`${base}/images/motus/move-reach-6.webp`} alt="" width="800" height="1200" />
+      <span class="lost__tag" style={`top:${rungTop(17)}%`}>404</span>
+    </div>
+    {locales.map((locale) => (
+      <div class="lost__text" data-lost={locale} data-title={copy[locale].title} lang={locale} hidden={locale !== 'en'}>
+        <a class="inline-block rounded-md" href={routePath('home', locale)} aria-label="Motus"><Logo density="compact" /></a>
+        <h1 class="mt-6 font-heading text-balance text-[3rem] leading-[0.88] sm:text-[4rem] lg:text-[4.8vw] font-extrabold tracking-[-0.035em] lg:mt-auto">{copy[locale].title}</h1>
+        <p class="mt-4 text-lg lg:mt-6 lg:max-w-[24vw] lg:text-xl">{copy[locale].text}</p>
+        <a class="m-cta mt-6 self-start" href={routePath('home', locale)}>{copy[locale].home}</a>
+        <a class="m-link mt-5 self-start text-lg" href={routePath('contact', locale)}>{copy[locale].contact}</a>
+      </div>
+    ))}
+  </div>
+  <script is:inline>
+    if (/\/pl(\/|$)/.test(location.pathname)) {
+      document.querySelectorAll('[data-lost]').forEach((block) => { block.hidden = block.dataset.lost !== 'pl'; });
+      document.documentElement.lang = 'pl';
+      document.title = document.querySelector('[data-lost="pl"]').dataset.title;
+    }
+  </script>
+</Layout>
+
+<style>
+  .lost { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; min-height: 100svh; overflow: clip; }
+  .lost__text { position: relative; z-index: 1; display: flex; flex-direction: column; padding: 1rem var(--m-page) 0; }
+  .lost__text[hidden] { display: none; }
+  .lost__room { position: relative; flex: none; width: max(100%, 38rem); aspect-ratio: 3 / 2; margin-top: auto; margin-left: min(0px, 50% - 19rem); -webkit-mask-image: linear-gradient(transparent, #000 10%); mask-image: linear-gradient(transparent, #000 10%); }
+  .lost__person { position: absolute; bottom: 3.2%; width: auto; filter: drop-shadow(0.75rem 0.5rem 0.5rem color-mix(in oklab, var(--color-brand-dark) 32%, transparent)); }
+  .lost__rung { position: absolute; left: 30.6%; width: 38.8%; height: 1.95%; translate: 0 -50%; background: var(--color-tape); mix-blend-mode: multiply; }
+  .lost__tag { position: absolute; right: 29.2%; translate: 0 -50%; padding: 0.375rem 1rem; border-radius: 0.5rem; background: var(--color-brand-primary); color: var(--color-on-primary); font-family: var(--font-heading); font-size: clamp(1.5rem, 2.4vw, 2.5rem); font-weight: 800; line-height: 1.1; }
+  @media (min-width: 64rem) {
+    .lost { display: block; }
+    .lost__room { position: absolute; bottom: 0; left: 50%; width: auto; height: max(100%, 66.7vw); margin: 0; translate: -50% 0; -webkit-mask-image: none; mask-image: none; }
+    .lost__text { max-width: 28.5vw; min-height: 100svh; padding-block: 1.25rem 8vw; }
+    .lost__text a { width: fit-content; }
+  }
+</style>

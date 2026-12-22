@@ -1,0 +1,77 @@
+{
+  "title": "How far can you reach?",
+  "description": "Move the marker to where you stop. We will tell you which visit to start with.",
+  "movesLabel": "What is hard for you?",
+  "moves": [
+    {
+      "id": "reach",
+      "label": "Reach a shelf",
+      "goal": "shelf",
+      "missing": "to the shelf",
+      "done": "You can reach the shelf.",
+      "note": "Reaching a shelf",
+      "alt": "Woman in a red T-shirt raising a straight arm in front of wooden wall bars"
+    },
+    {
+      "id": "bend",
+      "label": "Tie my shoes",
+      "goal": "laces",
+      "missing": "to your laces",
+      "done": "You can reach your laces.",
+      "note": "Bending to my shoes",
+      "alt": "Man in a white T-shirt bending towards his shoes in front of wooden wall bars"
+    },
+    {
+      "id": "squat",
+      "label": "Squat to a cupboard",
+      "goal": "cupboard",
+      "missing": "to the low cupboard",
+      "done": "You can get down to the low cupboard.",
+      "note": "Squatting to a cupboard",
+      "alt": "Woman in red leggings squatting in front of wooden wall bars"
+    }
+  ],
+  "rung": "Rung",
+  "handle": "The rung where the movement stops",
+  "missing": {
+    "one": "{n} rung {goal}.",
+    "few": "{n} rungs {goal}.",
+    "many": "{n} rungs {goal}."
+  },
+  "doneNote": "If it hurts on the way, come in anyway.",
+  "causesLabel": "Where did it come from?",
+  "causes": [
+    {
+      "id": "unknown",
+      "label": "Not sure",
+      "service": 0,
+      "member": 0
+    },
+    {
+      "id": "injury",
+      "label": "Injury or surgery",
+      "service": 1,
+      "member": 0
+    },
+    {
+      "id": "sport",
+      "label": "Training",
+      "service": 2,
+      "member": 1
+    },
+    {
+      "id": "home",
+      "label": "Travel is hard for me",
+      "service": 5,
+      "member": 1
+    }
+  ],
+  "visitLabel": "Start with",
+  "with": "With",
+  "cta": {
+    "label": "Book this visit",
+    "href": "/contact/#contact-form"
+  },
+  "disclaimer": "This is not a diagnosis. A physiotherapist will assess your movement at the visit.",
+  "message": "{note}: I stop at rung {n}. Cause: {cause}. Please suggest a time for: {service}."
+}

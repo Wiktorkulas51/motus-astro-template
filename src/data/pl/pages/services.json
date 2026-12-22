@@ -1,44 +1,20 @@
 {
   "seo": {
-    "title": "Wybierz punkt wyjścia. Resztę omówimy.",
-    "description": "Terapia manualna, rehabilitacja, sport, fizjoterapia uroginekologiczna, masaż i wizyty domowe. Pierwsze spotkanie służy rozmowie o Twojej sytuacji i ocenie zasadności proponowanej usługi."
+    "title": "Usługi i ceny fizjoterapii w Poznaniu | Motus",
+    "description": "Terapia manualna, rehabilitacja, sport, uroginekologia, masaż i wizyty domowe. Czas i cena każdej wizyty."
   },
   "label": "Usługi",
   "heroImage": {
-    "alt": "Fizjoterapeutka ocenia ruch barku siedzącego mężczyzny w koszulce",
-    "src": "/images/motus/motus-manual.webp"
+    "alt": "Sala Motus z drabinkami, ławką i parkietem",
+    "src": "/images/motus/motus-hall.webp"
   },
   "tagline": "Usługi",
-  "title": "Wybierz punkt wyjścia. Resztę omówimy.",
-  "lead": "Terapia manualna, rehabilitacja, sport, fizjoterapia uroginekologiczna, masaż i wizyty domowe. Zacznij od rozmowy o swoich potrzebach. Zakres, czas i koszt omawiamy przed wizytą.",
+  "title": "Usługi i ceny",
+  "lead": "Sześć rodzajów wizyt. Nie wiesz, którą wybrać? Zacznij od terapii manualnej, a po badaniu powiemy, czy zmienić plan.",
   "sections": [
     {
-      "heading": "Terapia manualna",
-      "body": "Konsultacja i indywidualnie dobrana praca manualna."
-    },
-    {
-      "heading": "Rehabilitacja po urazach i operacjach",
-      "body": "Plan uwzględniający etap powrotu do aktywności i otrzymane zalecenia lekarskie."
-    },
-    {
-      "heading": "Fizjoterapia sportowa",
-      "body": "Dla osób uprawiających sport amatorsko. Rozmowa o ruchu, obciążeniach i powrocie do treningu."
-    },
-    {
-      "heading": "Fizjoterapia uroginekologiczna",
-      "body": "Dyskretna rozmowa i uzgodniona z Tobą ocena, również po porodzie."
-    },
-    {
-      "heading": "Masaż",
-      "body": "Obszar i rodzaj masażu omawiamy przed rozpoczęciem."
-    },
-    {
-      "heading": "Wizyty domowe",
-      "body": "Dla osób, którym trudno dojechać, i ich bliskich. Koszt dojazdu ustalamy indywidualnie."
-    },
-    {
-      "heading": "Jak ustalamy koszt?",
-      "body": "Ceny podajemy w złotych, za jedną wizytę. Przed rozpoczęciem omawiamy zakres, czas i koszt. Liczba oraz częstotliwość kolejnych spotkań zależą od oceny i są ustalane indywidualnie."
+      "heading": "Co dokładnie obejmuje cena?",
+      "body": "Rozmowę, badanie, pracę z ciałem i ćwiczenia do domu. Przy wizycie domowej koszt dojazdu podajemy przed potwierdzeniem terminu. Nie ma opłat za zapis."
     }
   ],
   "cta": {

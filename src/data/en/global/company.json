@@ -3,7 +3,7 @@
   "name": "Motus Fizjoterapia",
   "branding": {
     "icon": "activity",
-    "font": "Rethink Sans",
+    "font": "Gabarito",
     "tagline": "More confidence in everyday movement.",
     "logoImage": "/logo.svg",
     "favicon": "/favicon.svg",
@@ -19,5 +19,17 @@
   "socials": {
     "instagram": "https://www.instagram.com/motus.fizjo.studio/",
     "linkedin": "https://www.linkedin.com/company/motusfizjo-poznan/"
-  }
+  },
+  "openingHours": [
+    {
+      "days": "Monday to Friday",
+      "from": 8,
+      "to": 20
+    },
+    {
+      "days": "Saturday",
+      "from": 9,
+      "to": 14
+    }
+  ]
 }

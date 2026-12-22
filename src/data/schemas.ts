@@ -37,6 +37,8 @@ export const companySchema = z.object({
   zipCode: z.string().min(1),
   city: z.string().min(1),
   hours: z.string().min(1),
+  /** Pełne godziny, z których powstają szczeble otwarcia. */
+  openingHours: z.array(z.object({ days: z.string().min(1), from: z.number().int().min(0).max(24), to: z.number().int().min(0).max(24) })).min(1),
   socials: z.record(z.string(), z.url()),
 });
 
@@ -133,7 +135,7 @@ export const formMessagesSchema = z.object({
   heading: z.string().min(1),
   intro: z.string().min(1).optional(),
   rodoConsent: z.string().min(1),
-  /** Adres, na który formularz wysyła dane metodą POST. Pusty adres włącza tryb demo bez wysyłki. */
+  /** Adres, na który formularz wysyła dane metodą POST. Pusty adres włącza tryb podglądu bez wysyłki. */
   endpoint: z.string().optional(),
   demoMessage: z.string().min(1).optional(),
   /** Field messages in the page language; they replace the browser's own validation text. */
@@ -202,26 +204,6 @@ const imageSlotSchema = z.object({
   placeholder: z.string().min(1),
 });
 
-export const heroSchema = z.object({
-  title: z.string().min(1),
-  description: z.string().min(1),
-  primaryCta: ctaSchema,
-  secondaryCta: ctaSchema,
-  rating: z.object({ score: z.string().min(1), label: z.string().min(1) }),
-  image: imageSlotSchema,
-  imageNote: z.string().min(1),
-  gallery: z.array(imageSlotSchema).max(2).optional(),
-  visit: z
-    .object({
-      title: z.string().min(1),
-      price: z.string().min(1),
-      priceNote: z.string().min(1),
-      steps: z.array(z.object({ title: z.string().min(1), text: z.string().min(1) })).length(3),
-      ctaLabel: z.string().min(1),
-    })
-    .optional(),
-});
-
 export const servicesSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
@@ -249,13 +231,16 @@ export const proofSchema = z.object({
 export const processSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
-  steps: z.array(z.object({ title: z.string().min(1), description: z.string().min(1), image: imageSlotSchema.optional() })).min(2),
+  steps: z.array(z.object({ title: z.string().min(1), description: z.string().min(1), minutes: z.number().int().positive().optional(), image: imageSlotSchema.optional() })).min(2),
+  /** Przedział czasu etapu, np. „{from}. do {to}. minuty”. */
+  interval: z.string().min(1).optional(),
+  /** Objawy, z którymi pacjent nie powinien czekać na fizjoterapeutę. */
+  urgent: z.object({ title: z.string().min(1), text: z.string().min(1), label: z.string().min(1), href: z.string().min(1), source: linkSchema.optional() }).optional(),
 });
 
 export const teamSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
-  note: z.string().min(1),
   link: linkSchema,
   members: z.array(
     z.object({
@@ -276,8 +261,6 @@ export const testimonialsSchema = z.object({
       quote: z.string().min(1),
       author: z.string().min(1),
       role: z.string().min(1),
-      /** Zdjęcie autora opinii; bez niego karta pokazuje inicjał. */
-      avatar: z.string().optional(),
       /** Miesiąc wystawienia opinii, np. „wrzesień 2026”. */
       date: z.string().optional(),
     }),
@@ -333,4 +316,33 @@ export const pageSchema = z.object({
     }),
   ),
   cta: ctaSchema.optional(),
+});
+
+/** Hero z drabinkami. `service` i `member` to pozycje w services.json i team.json, żeby cena i nazwisko miały jedno źródło. */
+export const reachSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().min(1),
+  movesLabel: z.string().min(1),
+  moves: z.array(
+    z.object({
+      id: z.enum(['reach', 'bend', 'squat']),
+      label: z.string().min(1),
+      goal: z.string().min(1),
+      missing: z.string().min(1),
+      done: z.string().min(1),
+      note: z.string().min(1),
+      alt: z.string().min(1),
+    }),
+  ).min(1),
+  rung: z.string().min(1),
+  handle: z.string().min(1),
+  missing: z.object({ one: z.string().min(1), few: z.string().min(1), many: z.string().min(1) }),
+  doneNote: z.string().min(1),
+  causesLabel: z.string().min(1),
+  causes: z.array(z.object({ id: z.string().min(1), label: z.string().min(1), service: z.number().int().min(0), member: z.number().int().min(0) })).min(1),
+  visitLabel: z.string().min(1),
+  with: z.string().min(1),
+  cta: ctaSchema,
+  disclaimer: z.string().min(1),
+  message: z.string().min(1),
 });

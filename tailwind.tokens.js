@@ -50,7 +50,12 @@ export const tokens = {
     "brand-accent": "var(--color-brand-accent)",
     "brand-dark": "var(--color-brand-dark)",
     "brand-light": "var(--color-brand-light)",
-    "brand-cream": "var(--color-brand-cream)"
+    "brand-cream": "var(--color-brand-cream)",
+    "wall": "var(--color-wall)",
+    "tape": "var(--color-tape)",
+    "floor": "var(--color-floor)",
+    "beech": "var(--color-beech)",
+    "beech-pale": "var(--color-beech-pale)"
   },
   "spacing": {
     "base": "var(--spacing-base)",

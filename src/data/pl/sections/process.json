@@ -1,33 +1,47 @@
 {
-  "title": "Najpierw spokojnie poznajemy Twoją sytuację.",
-  "description": "Podczas pierwszej wizyty jest czas na rozmowę, ocenę i omówienie możliwych dalszych kroków. Przed badaniem lub terapią wyjaśniamy ich zakres i pytamy o Twoją zgodę.",
+  "title": "Pierwsza wizyta trwa 50 minut",
+  "description": "Przyjdź w wygodnym stroju. Jeśli masz wyniki badań albo wypis ze szpitala, weź je ze sobą.",
   "steps": [
     {
-      "title": "Powiedz, co jest dla Ciebie ważne",
-      "description": "Pytamy o codzienne aktywności, Twoje cele i otrzymane zalecenia medyczne. Jest też miejsce na Twoje pytania.",
+      "title": "Rozmowa",
+      "minutes": 15,
+      "description": "Mówisz, czego nie możesz zrobić i od kiedy. Pytamy o pracę, sen, leki i wcześniejsze urazy.",
       "image": {
-        "alt": "Fizjoterapeutka z notatkami rozmawia z pacjentką w gabinecie",
-        "placeholder": "Spokojna rozmowa przy stoliku w jasnym gabinecie.",
-        "src": "/images/motus/motus-pelvic-health.webp"
+        "alt": "Pacjentka pokazuje bark, a fizjoterapeutka słucha z notesem",
+        "placeholder": "Pacjentka pokazuje bark, a fizjoterapeutka słucha z notesem.",
+        "src": "/images/motus/motus-visit-talk.webp"
       }
     },
     {
-      "title": "Omówmy ocenę",
-      "description": "Fizjoterapeuta wyjaśnia proponowaną ocenę i jej cel. Decydujesz, na co się zgadzasz, i możesz przerwać wizytę.",
+      "title": "Badanie ruchu",
+      "minutes": 20,
+      "description": "Sprawdzamy, dokąd sięgasz i co Cię zatrzymuje. Mówimy, co robimy i po co. Możesz przerwać w każdej chwili.",
       "image": {
-        "alt": "Fizjoterapeutka omawia ocenę kostki z siedzącą pacjentką",
-        "placeholder": "Ocena ruchu kostki przy spokojnym tempie.",
-        "src": "/images/motus/motus-sport.webp"
+        "alt": "Fizjoterapeutka podtrzymuje łokieć pacjentki unoszącej rękę przy drabinkach",
+        "placeholder": "Fizjoterapeutka podtrzymuje łokieć pacjentki unoszącej rękę przy drabinkach.",
+        "src": "/images/motus/motus-visit-move.webp"
       }
     },
     {
-      "title": "Ustalmy kolejny krok",
-      "description": "Omawiamy możliwości, przewidywany koszt i zasadność kolejnych wizyt. Plan może się zmieniać i nie stanowi gwarancji efektu.",
+      "title": "Plan",
+      "minutes": 15,
+      "description": "Uczysz się pierwszych ćwiczeń do domu. Ustalamy cel, koszt i to, czy kolejna wizyta ma sens.",
       "image": {
-        "alt": "Fizjoterapeutka rozpoczyna uzgodnioną pracę przy barku pacjentki",
-        "placeholder": "Praca manualna uzgodniona z pacjentem.",
-        "src": "/images/motus/motus-massage.webp"
+        "alt": "Pacjentka ćwiczy przy drabinkach, a fizjoterapeutka wskazuje szczebel",
+        "placeholder": "Pacjentka ćwiczy przy drabinkach, a fizjoterapeutka wskazuje szczebel.",
+        "src": "/images/motus/motus-visit-plan.webp"
       }
     }
-  ]
+  ],
+  "urgent": {
+    "title": "Kiedy dzwonić po pogotowie, a nie do nas",
+    "text": "Wypadek komunikacyjny, upadek z dużej wysokości, uraz nogi, po którym nie możesz sam chodzić, albo nagłe pogorszenie stanu. Jeśli nie masz pewności, najpierw zapytaj lekarza.",
+    "label": "Zadzwoń pod 112",
+    "href": "tel:112",
+    "source": {
+      "label": "Na podstawie: pacjent.gov.pl",
+      "href": "https://pacjent.gov.pl/aktualnosc/kiedy-wezwac-karetke"
+    }
+  },
+  "interval": "Minuty {from} do {to}"
 }

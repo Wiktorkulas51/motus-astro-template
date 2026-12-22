@@ -1,0 +1,77 @@
+{
+  "title": "Dokąd sięgasz?",
+  "description": "Przesuń znacznik tam, gdzie Twój ruch się kończy. Powiemy, od jakiej wizyty zacząć.",
+  "movesLabel": "Co sprawia Ci trudność?",
+  "moves": [
+    {
+      "id": "reach",
+      "label": "Sięgnąć na półkę",
+      "goal": "półka",
+      "missing": "do półki",
+      "done": "Sięgasz do półki.",
+      "note": "Sięganie na półkę",
+      "alt": "Kobieta w czerwonej koszulce unosi wyprostowaną rękę przy drabinkach gimnastycznych"
+    },
+    {
+      "id": "bend",
+      "label": "Zawiązać buty",
+      "goal": "buty",
+      "missing": "do sznurówek",
+      "done": "Sięgasz do sznurówek.",
+      "note": "Schylanie się do butów",
+      "alt": "Mężczyzna w białej koszulce schyla się do butów przy drabinkach gimnastycznych"
+    },
+    {
+      "id": "squat",
+      "label": "Kucnąć przy szafce",
+      "goal": "szafka",
+      "missing": "do dolnej szafki",
+      "done": "Schodzisz do dolnej szafki.",
+      "note": "Kucanie przy szafce",
+      "alt": "Kobieta w czerwonych legginsach kuca przy drabinkach gimnastycznych"
+    }
+  ],
+  "rung": "Szczebel",
+  "handle": "Szczebel, na którym ruch się kończy",
+  "missing": {
+    "one": "Brakuje {n} szczebla {goal}.",
+    "few": "Brakuje {n} szczebli {goal}.",
+    "many": "Brakuje {n} szczebli {goal}."
+  },
+  "doneNote": "Jeśli przy tym boli, też przyjdź.",
+  "causesLabel": "Skąd ten problem?",
+  "causes": [
+    {
+      "id": "unknown",
+      "label": "Nie wiem",
+      "service": 0,
+      "member": 0
+    },
+    {
+      "id": "injury",
+      "label": "Uraz lub operacja",
+      "service": 1,
+      "member": 0
+    },
+    {
+      "id": "sport",
+      "label": "Trening",
+      "service": 2,
+      "member": 1
+    },
+    {
+      "id": "home",
+      "label": "Trudno mi dojechać",
+      "service": 5,
+      "member": 1
+    }
+  ],
+  "visitLabel": "Zacznij od wizyty",
+  "with": "Przyjmuje",
+  "cta": {
+    "label": "Umów tę wizytę",
+    "href": "/contact/#contact-form"
+  },
+  "disclaimer": "To nie diagnoza. Ruch oceni fizjoterapeuta na wizycie.",
+  "message": "{note}: kończę na szczeblu {n}. Przyczyna: {cause}. Proszę o termin: {service}."
+}

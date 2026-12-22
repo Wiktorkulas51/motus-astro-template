@@ -31,6 +31,7 @@ Change JSON first for copy, navigation, metadata, and section content. Read cont
 ## Visual changes
 
 - Read `design/default.md`, `src/styles/motus.css`, `src/styles/global.css`, the theme tokens, and the closest existing UI component before changing layout or styling.
+- The rung is the one recurring device: it is the marker in the hero, the stages of the first visit, the visit length in the price list and the opening hours. Its length always starts from zero, so equal times have equal rungs.
 - Use documented color and typography tokens. Keep layouts mobile first and preserve visible focus states and reduced-motion support.
 - Reuse the shared `Button`, `Heading`, `Text`, `Section`, and `Container` components where they fit.
 

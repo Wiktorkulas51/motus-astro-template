@@ -1,42 +1,42 @@
 {
   "seo": {
-    "title": "Różne potrzeby. Rozmowa o kolejnym kroku.",
-    "description": "Trzy krótkie historie pacjentów pokazują pytania, od których może zacząć się konsultacja. Nie obiecujemy efektu terapii ani powrotu do pełnej sprawności."
+    "title": "Historie pacjentów | Motus Fizjoterapia",
+    "description": "Biurko, schody i krzesło. Trzy historie o tym, z czym przychodzi się do fizjoterapeuty."
   },
   "label": "Historie pacjentów",
   "heroImage": {
-    "alt": "Spokojna rozmowa fizjoterapeuty z ubraną osobą",
-    "src": "/images/motus/motus-therapy-back.webp"
+    "alt": "Sala Motus z drabinkami, ławką i parkietem",
+    "src": "/images/motus/motus-hall.webp"
   },
   "tagline": "Historie pacjentów",
-  "title": "Różne potrzeby. Rozmowa o kolejnym kroku.",
-  "lead": "Trzy krótkie historie pokazują pytania, od których może zacząć się konsultacja. Każdy przypadek oceniamy osobno, a efekt zależy od wielu czynników. Nie obiecujemy wyleczenia.",
+  "title": "Po co do nas przyszli",
+  "lead": "Trzy osoby i trzy rzeczy, które chciały znów robić. Każdy plan był inny, bo każdy zaczął się od badania.",
   "sections": [
     {
-      "heading": "Powrót do codziennych zajęć",
-      "body": "Pan Tomasz, 41 lat, pracuje przy biurku. Od kilku miesięcy odczuwa ból pleców po całym dniu siedzenia. Na pierwszej rozmowie omówił swoje nawyki i dojazdy, a wspólnie ustaliliśmy, od czego warto zacząć.",
+      "heading": "Usiedzieć do końca dnia",
+      "body": "Pan Tomasz, 41 lat, pracuje przy biurku i po południu bolały go plecy. Na pierwszej wizycie sprawdziliśmy skłon i ustawienie krzesła. Wyszedł z trzema ćwiczeniami na przerwę w pracy.",
       "image": {
-        "alt": "Mężczyzna w ubraniu rozmawia z fizjoterapeutą o ruchu pleców",
-        "placeholder": "Spokojna rozmowa o ruchu i codziennych nawykach.",
-        "src": "/images/motus/motus-therapy-back.webp"
+        "src": "/images/motus/motus-story-desk.webp",
+        "alt": "Mężczyzna w koszuli ćwiczy skłon przy drabinkach, obok stoi fizjoterapeutka",
+        "placeholder": "Mężczyzna w koszuli ćwiczy skłon przy drabinkach, obok stoi fizjoterapeutka."
       }
     },
     {
-      "heading": "Ruch po zabiegu",
-      "body": "Pan Krzysztof, 58 lat, przyszedł z zaleceniami chirurga po zabiegu kolana. Chciał wiedzieć, jak bezpiecznie wracać do spacerów. Plan ustalamy krok po kroku i przeglądamy go podczas kolejnych wizyt.",
+      "heading": "Wejść po schodach",
+      "body": "Pan Krzysztof, 58 lat, przyszedł po zabiegu kolana z zaleceniami chirurga. Zaczęliśmy od jednego niskiego stopnia. Co wizytę sprawdzamy, czy pora na wyższy.",
       "image": {
-        "alt": "Osoba w ubraniu podczas pracy nad ruchem kolana z fizjoterapeutą",
-        "placeholder": "Ćwiczenia ruchu kolana pod okiem fizjoterapeuty.",
-        "src": "/images/motus/motus-therapy-knee.webp"
+        "src": "/images/motus/motus-story-knee.webp",
+        "alt": "Mężczyzna w szortach stawia stopę na niskim drewnianym stopniu",
+        "placeholder": "Mężczyzna w szortach stawia stopę na niskim drewnianym stopniu."
       }
     },
     {
-      "heading": "Samodzielność na co dzień",
-      "body": "Pan Edward, 72 lata, chciał znów sam wstawać z krzesła i bez obaw wychodzić na zakupy. Na pierwszej wizycie omówił, co jest dla niego najważniejsze, i ustaliliśmy, jak córka może go wspierać między wizytami.",
+      "heading": "Wstać z krzesła",
+      "body": "Pan Edward, 72 lata, chciał wstawać bez pomocy i sam chodzić po zakupy. Ćwiczy wstawanie w domu, a córka wie, kiedy pomóc, a kiedy tylko stać obok.",
       "image": {
-        "alt": "Senior ćwiczy wstawanie z krzesła z fizjoterapeutą w gabinecie",
-        "placeholder": "Ćwiczenie wstawania z krzesła w spokojnym tempie.",
-        "src": "/images/motus/motus-therapy-senior.webp"
+        "src": "/images/motus/motus-story-chair.webp",
+        "alt": "Starszy mężczyzna wstaje z krzesła, obok stoi jego córka",
+        "placeholder": "Starszy mężczyzna wstaje z krzesła, obok stoi jego córka."
       }
     }
   ],

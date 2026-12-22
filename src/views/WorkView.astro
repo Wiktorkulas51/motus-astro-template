@@ -1,57 +1,39 @@
 ---
-// Why: historie czyta się jak krótkie reportaże: duże zdjęcie na przemian z tekstem, z numerem
-// historii w serii. Klasa `work-gallery` zostaje dla testów treści.
+// Why: historię czyta się przy zdjęciu na całą wysokość ekranu, na przemian z lewej i prawej, bez przerw między
+// ujęciami. Klasa `work-gallery` zostaje dla testów treści.
 import Layout from '@layouts/Layout.astro';
 import MotusPageHeader from '@components/ui/molecules/MotusPageHeader.astro';
 import StoriesPreview from '@components/ui/sections/StoriesPreview.astro';
 import VisitBooking from '@components/ui/sections/VisitBooking.astro';
 import { getContent } from '@data';
 import { getLocale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/ui';
 
-const locale = getLocale(Astro);
-const t = useTranslations(locale);
-const { workPage } = getContent(locale);
+const { workPage } = getContent(getLocale(Astro));
 ---
 
 <Layout title={workPage.seo.title} description={workPage.seo.description}>
-  <MotusPageHeader title={workPage.title} label={workPage.label} lead={workPage.lead} compact />
-  <section class="m-section mwork">
-    <div class="m-shell m-shell--bleed">
-      <ul class="work-gallery mwork__list">
-        {workPage.sections.map((story, index) => (
-          <li class:list={['mwork__item', index % 2 === 1 && 'mwork__item--flip']}>
-            <div class="m-photo mwork__photo">
-              {story.image?.src && <img src={story.image.src} alt={story.image.alt ?? story.heading} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />}
-            </div>
-            <div class="mwork__text">
-              <span class="m-note">{t('stories.count')} {index + 1}/{workPage.sections.length}</span>
-              <h2 class="mwork__name">{story.heading}</h2>
-              <p class="mwork__body">{story.body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <MotusPageHeader title={workPage.title} label={workPage.label} lead={workPage.lead} />
+  <ul class="work-gallery bg-beech">
+    {workPage.sections.map((story, index) => (
+      <li class:list={['grid', index % 2 === 1 ? 'md:grid-cols-[7fr_5fr]' : 'md:grid-cols-[5fr_7fr]']}>
+        {story.image?.src && (
+          <img
+            class:list={['aspect-4/5 w-full object-cover object-[50%_15%] md:aspect-auto md:h-[min(46rem,56vw)]', index % 2 === 1 && 'md:order-2']}
+            src={story.image.src}
+            alt={story.image.alt}
+            width="960"
+            height="1440"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        )}
+        <div class="self-end px-(--m-page) pt-7 pb-12 lg:pb-16 xl:px-20 xl:pb-20">
+          <h2 class="m-title">{story.heading}</h2>
+          <p class="mt-5 max-w-[42ch] text-lg leading-normal text-pretty xl:text-xl xl:leading-normal">{story.body}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
   <StoriesPreview variant="quotes" />
-  <VisitBooking action={workPage.cta} />
+  <VisitBooking />
 </Layout>
-
-<style is:global>
-  .mwork { padding-top: clamp(1rem, 0.5rem + 2vw, 2rem); }
-  .mwork__list { display: grid; gap: clamp(4rem, 3rem + 4vw, 8rem); margin: 0; padding: 0; list-style: none; }
-  .mwork__item { display: grid; gap: 1.5rem; align-items: center; }
-  .mwork__photo { aspect-ratio: 3 / 2; border-radius: clamp(2rem, 1rem + 3vw, 5rem) 0 0 clamp(2rem, 1rem + 3vw, 5rem); }
-  .mwork__text { display: grid; gap: 0.75rem; max-width: 44ch; padding-right: var(--m-edge); }
-  .mwork__name { margin: 0; font-family: var(--font-serif); font-size: clamp(1.875rem, 1.4rem + 1.6vw, 3rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; }
-  .mwork__body { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--ui-text-on-light-subtle); }
-  @media (min-width: 64rem) {
-    .mwork__item { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 3vw, 5rem); }
-    .mwork__text { grid-column: 1; grid-row: 1; padding-right: 0; }
-    .mwork__photo { grid-column: 2; grid-row: 1; }
-    .mwork__item--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-right: var(--m-edge); }
-    .mwork__item--flip .mwork__photo { grid-column: 1; border-radius: var(--ui-radius-lg) clamp(2rem, 1rem + 3vw, 5rem) var(--ui-radius-lg) var(--ui-radius-lg); }
-    .mwork__item--flip .mwork__text { grid-column: 2; }
-  }
-</style>

@@ -1,39 +1,14 @@
-# Motus T007, asset sources and licenses
+# Motus, asset sources and licenses
 
 ## Motus demonstration photographs
 
-The twelve original `public/images/motus/motus-*.webp` photographs were generated specifically for this fictional physiotherapy template on 2026-10-23 with OpenAI's built-in image generation tool. They are AI-generated illustrations of fictional people and situations, not patient records, medical evidence or portraits of real staff. No reference-library image was copied into this project. No third-party stock source or real clinic supplied these photographs.
+All photographs were generated for this template on 2026-12-22 with the OpenAI image generator built into Codex. They are AI-generated illustrations of fictional people and situations, not patient records, medical evidence or portraits of real staff. No stock library, client material or real clinic supplied them. They do not show how to perform therapy.
 
-The source PNGs were retained separately as requested. The WebP versions were produced with the imagegen optimization script at quality 85, preserving dimensions and removing embedded provenance and other non-color metadata. This source declaration remains the record of AI origin.
+AI generation is a source declaration, not a guarantee of copyright ownership or exclusive rights. Review the applicable provider terms and local rights before redistributing or publishing. Replace the photographs with consented clinic materials when adapting the template for a real business.
 
-Each of the twelve original photographs is 1536 by 1024 pixels. Final file sizes range from 101.5 to 166.5 KiB, below the 350 KB per-image limit.
+Typefaces: Gabarito (headings and figures) and Atkinson Hyperlegible Next (text), both under the SIL Open Font License 1.1, installed from the `@fontsource-variable/gabarito` and `@fontsource-variable/atkinson-hyperlegible-next` packages and bundled locally at build time.
 
-| File in `public/images/motus/` | Subject | Intended slot |
-| --- | --- | --- |
-| `motus-hero.webp` | Physiotherapist and client discussing a visit | Home introduction |
-| `motus-manual.webp` | Clothed shoulder movement assessment | Manual therapy |
-| `motus-rehabilitation.webp` | Supported balance assessment | Rehabilitation |
-| `motus-sport.webp` | Amateur runner discussing ankle movement | Sports physiotherapy |
-| `motus-pelvic-health.webp` | Private, fully clothed consultation | Pelvic health |
-| `motus-massage.webp` | Clothed arm and shoulder care | Massage |
-| `motus-home-visits.webp` | Senior, family member and physiotherapist at home | Home visits |
-| `motus-team.webp` | Three fictional clinic team members | About and team |
-| `motus-clinic.webp` | Empty treatment room | Clinic and contact |
-| `motus-therapy-back.webp` | Shoulder and back movement discussion | Fictional scenario |
-| `motus-therapy-knee.webp` | Knee movement discussion | Fictional scenario |
-| `motus-therapy-senior.webp` | Supported standing from a chair | Fictional scenario |
-
-Common generation direction: natural editorial photography in a modest Polish physiotherapy practice in Poznań, warm diffused daylight, pale plaster walls, oak, deep teal professional clothing and a muted coral accent. Everyone is fully clothed and shown respectfully, without suffering, nudity, written text, logos or watermarks. One scene per photograph, no collage. These are illustrative scenes and are not instructions for performing therapy.
-
-AI generation is a source declaration, not a guarantee of copyright ownership or exclusive rights. Review the applicable provider terms and local rights before redistributing or publishing. Do not identify a generated person as a real practitioner or patient. Replace the photographs with consented clinic materials when adapting this demo for a real business.
-
-## Review avatars
-
-The three small portraits in `public/images/motus/avatars/` depict fictional people and are used only next to fictional reviews. Replace them, together with the reviews, with real reviews and consented photos or initials before publishing a real clinic website.
-
-Typefaces: Rethink Sans (text and structure) and Literata (serif accent), both under the SIL Open Font License 1.1, installed from the `@fontsource-variable/rethink-sans` and `@fontsource-variable/literata` packages and bundled locally at build time.
-
-The Motus logo (`public/logo-motus.svg`, `public/logo-motus-light.svg`) and `public/favicon.svg` were drawn for this template. The wordmark is Literata converted to outlines, so the files render without a web font.
+The Motus logo (`public/logo-motus.svg`, `public/logo-motus-light.svg`) and `public/favicon.svg` were drawn for this template. The wordmark is converted to outlines, so the files render without a web font.
 
 The assets in `public/assets/placeholders/` are neutral demonstration assets from the base starter. Before using Motus in a commercial website, replace them with assets for which you or the final client have documented usage rights.
 
@@ -45,12 +20,7 @@ You are responsible for checking the license of every image, font, icon and vide
 
 | File | Dimensions | Slot and description | Source |
 | --- | --- | --- | --- |
-| `public/images/motus/motus-team-anna.webp` | 1200 × 1500 | Team, Anna portrait | OpenAI image generator built into Codex, 2026-10-29 |
-| `public/images/motus/motus-team-marta.webp` | 1200 × 1500 | Team, Marta portrait | OpenAI image generator built into Codex, 2026-10-29 |
-| `public/images/motus/motus-team-piotr.webp` | 1200 × 1500 | Team, Piotr portrait | OpenAI image generator built into Codex, 2026-10-29 |
-| `public/images/motus/avatars/anna-k.webp` | 256 × 256 | Review, fictional woman with long hair | OpenAI image generator built into Codex, 2026-10-29 |
-| `public/images/motus/avatars/ewa-s.webp` | 256 × 256 | Review, fictional woman with short hair | OpenAI image generator built into Codex, 2026-10-29 |
-| `public/images/motus/avatars/michal-w.webp` | 256 × 256 | Review, fictional man with short beard | OpenAI image generator built into Codex, 2026-10-29 |
+| `public/images/motus/` | see the inventory below | All photographs | OpenAI image generator built into Codex, 2026-12-22 |
 
 - [ ] Hero image replaced.
 - [ ] Project images replaced.
@@ -60,35 +30,35 @@ You are responsible for checking the license of every image, font, icon and vide
 - [ ] Font licenses checked.
 - [ ] No private client asset remains in the project.
 
-## Open Graph image
+## Open Graph images
 
-`public/og-image.png` was generated on 2026-10-29 using the built-in OpenAI image generator in Codex, with the template hero image as a visual reference.
+`public/og-image-en.jpg` and `public/og-image-pl.jpg` (1200 x 630) are composed from the hero scene and the page title.
 
-## Complete photography inventory, verified 2026-11-07
+## Photography inventory, 2026-12-22
 
-All 19 photographic files already have an AI source declaration above. No photography replacement was necessary during this audit. The dates below record the original generation, not the audit date. All image paths and dimensions are unchanged.
+Every file in `public/images/motus/` is AI-generated by WebScale (OpenAI image generator built into Codex), 2026-12-22, free to use in the template.
 
-| File | Dimensions | Source and template usage |
+| File | Dimensions | Usage |
 | --- | --- | --- |
-| `public/images/motus/motus-hero.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-manual.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-rehabilitation.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-sport.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-pelvic-health.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-massage.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-home-visits.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-team.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-clinic.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-therapy-back.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-therapy-knee.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-therapy-senior.webp` | 1536 x 1024 | AI-generated by WebScale (OpenAI image model), 2026-10-23, free to use in template |
-| `public/images/motus/motus-team-anna.webp` | 1200 x 1500 | AI-generated by WebScale (OpenAI image model), 2026-10-29, free to use in template |
-| `public/images/motus/motus-team-marta.webp` | 1200 x 1500 | AI-generated by WebScale (OpenAI image model), 2026-10-29, free to use in template |
-| `public/images/motus/motus-team-piotr.webp` | 1200 x 1500 | AI-generated by WebScale (OpenAI image model), 2026-10-29, free to use in template |
-| `public/images/motus/avatars/anna-k.webp` | 256 x 256 | AI-generated by WebScale (OpenAI image model), 2026-10-29, free to use in template |
-| `public/images/motus/avatars/ewa-s.webp` | 256 x 256 | AI-generated by WebScale (OpenAI image model), 2026-10-29, free to use in template |
-| `public/images/motus/avatars/michal-w.webp` | 256 x 256 | AI-generated by WebScale (OpenAI image model), 2026-10-29, free to use in template |
-| `public/og-image.png` | 1200 x 630 | AI-generated by WebScale (OpenAI image model), 2026-10-29, free to use in template |
+| `motus-floor.webp` | 1536 x 230 | Parquet under the team |
+| `motus-hall.webp` | 1536 x 1024 | Empty hall, page data |
+| `motus-person-anna.webp` | 362 x 1428 | Team |
+| `motus-person-marta.webp` | 434 x 1411 | Team |
+| `motus-person-piotr.webp` | 533 x 1481 | Team |
+| `motus-rung.webp` | 1536 x 52 | Rung texture |
+| `motus-service-home.webp` | 1536 x 1024 | Service page |
+| `motus-service-manual.webp` | 1536 x 1024 | Service page |
+| `motus-service-pelvic.webp` | 1536 x 1024 | Service page |
+| `motus-service-sport.webp` | 1536 x 1024 | Service page |
+| `motus-story-chair.webp` | 960 x 1440 | Patient story |
+| `motus-story-desk.webp` | 960 x 1440 | Patient story |
+| `motus-story-knee.webp` | 960 x 1440 | Patient story |
+| `motus-visit-move.webp` | 1536 x 1024 | First visit |
+| `motus-visit-plan.webp` | 1536 x 1024 | First visit |
+| `motus-visit-talk.webp` | 1536 x 1024 | First visit |
+| `motus-wall-bars.webp` | 1536 x 1024 | Hero and 404 scene |
+| `motus-wall.webp` | 600 x 1680 | Wall texture |
+| `move-reach-1..7`, `move-bend-1..6`, `move-squat-2..6` | 800 x 1200 | Movement frames in the hero |
 
 ### Other image assets
 

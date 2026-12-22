@@ -1,9 +1,8 @@
 {
-  "title": "Know who you are meeting.",
-  "description": "Three people, three areas of work. Before choosing a time you can check who leads the visit and their background.",
-  "note": "Qualifications as shown on each therapist's diplomas and certificates.",
+  "title": "Who will treat you",
+  "description": "You can name a person when you book. If you are not sure, we will match one to the problem.",
   "link": {
-    "label": "Meet the team and visit principles",
+    "label": "About the team and visit rules",
     "href": "/about/"
   },
   "members": [
@@ -11,33 +10,33 @@
       "name": "Anna Nowak",
       "role": "Manual therapy and rehabilitation",
       "qualification": "MSc in physiotherapy, manual therapy course",
-      "focus": "A calm conversation about everyday movement and what matters to you.",
+      "focus": "She assesses before she touches. She asks what you want to do again and starts the plan there.",
       "image": {
-        "alt": "Portrait of physiotherapist Anna Nowak in dark green scrubs",
-        "placeholder": "Team member portrait in a bright clinic.",
-        "src": "/images/motus/motus-team-anna.webp"
+        "alt": "Physiotherapist Anna Nowak in a white polo shirt",
+        "placeholder": "Physiotherapist Anna Nowak in a white polo shirt.",
+        "src": "/images/motus/motus-person-anna.webp"
       }
     },
     {
       "name": "Piotr Zieliński",
       "role": "Sport, massage and home visits",
       "qualification": "MSc in physiotherapy, training in working with active people",
-      "focus": "Starts with how you move at work, at home and in training.",
+      "focus": "He watches how you move at work, at home and in training. He also visits patients at home.",
       "image": {
-        "alt": "Portrait of physiotherapist Piotr Zieliński with folded arms",
-        "placeholder": "Team member portrait in a bright clinic.",
-        "src": "/images/motus/motus-team-piotr.webp"
+        "alt": "Physiotherapist Piotr Zieliński with a red exercise band",
+        "placeholder": "Physiotherapist Piotr Zieliński with a red exercise band.",
+        "src": "/images/motus/motus-person-piotr.webp"
       }
     },
     {
       "name": "Marta Wiśniewska",
       "role": "Pelvic health physiotherapy",
       "qualification": "MSc in physiotherapy, pelvic health training",
-      "focus": "Discusses the scope of assessment, your comfort and consent to each step.",
+      "focus": "She speaks plainly about things that are hard to ask. Nothing happens without your consent.",
       "image": {
-        "alt": "Portrait of physiotherapist Marta Wiśniewska in a bright clinic",
-        "placeholder": "Team member portrait in a bright clinic.",
-        "src": "/images/motus/motus-team-marta.webp"
+        "alt": "Physiotherapist Marta Wiśniewska with a notebook",
+        "placeholder": "Physiotherapist Marta Wiśniewska with a notebook.",
+        "src": "/images/motus/motus-person-marta.webp"
       }
     }
   ]

@@ -2,7 +2,7 @@
 
 **Industry:** Physiotherapy
 
-Motus is a website template for physiotherapy practices, with a first visit told step by step beside a sticky photo, a price list with visit lengths, the team with their areas of work and short patient stories. A movement line running down the margin, deep teal with a coral accent and the Literata serif give the website a calm, caring character.
+Motus is a website template for physiotherapy practices built around gym wall bars. Visitors move a marker to the rung where their movement stops, and the person in the photo moves with it. The rung then measures everything else: the stages of the first visit, the length of each visit in the price list and the opening hours.
 
 [![Motus homepage](docs/screenshot.webp)](https://webscale.pl/preview/motus/)
 
@@ -13,15 +13,13 @@ Built with Astro, Tailwind CSS v4 and TypeScript. English is served at `/` and P
 
 ## What is included
 
-- Hero with a first visit card: price, three stages and booking
-- Movement line in the margin that follows the page
-- First visit step by step beside a sticky photo
-- Team portraits with areas of work and qualifications
-- Price list with visit length and thumbnails
-- Patient stories with photos
-- Client reviews, to be replaced with genuine testimonials
-- FAQ and booking form
-- App-style bottom bar on mobile
+- Interactive hero: three everyday movements, a draggable marker (mouse, touch and keyboard) and a suggested visit
+- First visit as one rung divided into real minutes
+- Price list where the length of the rung is the length of the visit
+- Full-length team photos with areas of work and qualifications
+- Patient stories and reviews, to be replaced with genuine ones
+- FAQ, opening hours and a booking form that receives the marked rung
+- Subpages for services, team, stories, contact and legal documents, plus a 404 page
 - Polish and English versions
 - Desktop, tablet and mobile layouts
 
@@ -69,7 +67,6 @@ Everything in this template is fictional and must be replaced or verified before
 - Reviews, numbers, prices, team names and qualifications.
 - Photographs. They are AI generated and show fictional people and places.
 - Privacy policy, terms and cookie policy. Have a lawyer prepare or review them.
-- The Booksy link opens the general directory. Replace it with the clinic booking page or remove it.
 
 ## Checks
 
